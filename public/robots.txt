@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Gerado automaticamente pelo @astrojs/sitemap
+Sitemap: https://www.criasiteseo.com.br/sitemap-index.xml

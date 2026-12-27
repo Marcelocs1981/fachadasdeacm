@@ -1,0 +1,386 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+
+const faqs = [
+  {
+    question: "O que é a resposta de IA do Google (Overviews e Modo IA)?",
+    answer:
+      "É a resposta gerada por inteligência artificial do Google, exibida no topo dos resultados de busca: as Visões gerais criadas por IA (AI Overviews) e o Modo IA. Trata-se de uma versão do Gemini criada especialmente para o algoritmo do Google Search, que resume informações de vários sites e cita os links de origem.",
+  },
+  {
+    question: "Como aparecer nas respostas da IA do Google?",
+    answer:
+      "Invista em SEO e conteúdo de valor de forma constante: garanta rastreamento e indexação, responda à pergunta logo no início da página, demonstre E-E-A-T, use estrutura escaneável (listas, FAQs, dados estruturados), seja especialista no seu tema, construa menções e reputação e cuide do SEO local.",
+  },
+  {
+    question: "A IA do Google garante que meu site será citado?",
+    answer:
+      "Não. Cumprir os requisitos técnicos não assegura aparição nem posição fixa, porque as respostas mudam conforme a pergunta, o contexto e o usuário. O SEO aumenta as chances, mas não há garantia de citação.",
+  },
+  {
+    question: "O SEO morreu com a IA do Google?",
+    answer:
+      "Não. A IA generativa é, na prática, uma versão aprimorada do SEO: quem investiu em conteúdo pensado no usuário, na estrutura certa e nos termos pesquisados tende a aparecer também nas respostas de IA. O SEO continua muito vivo.",
+  },
+];
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Como aparecer nas respostas da IA do Google",
+  description:
+    "Entenda como a IA do Google (AI Overviews e Modo IA) escolhe os sites que cita e o que fazer para aumentar suas chances de aparecer nas respostas.",
+  datePublished: "2026-12-16",
+  dateModified: "2026-12-16",
+  author: { "@type": "Organization", name: "CRIASITESEO" },
+  publisher: { "@type": "Organization", name: "CRIASITESEO" },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.criasiteseo.com.br/como-aparecer-respostas-ia-google/",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
+const jsonLd = [articleJsonLd, faqJsonLd];
+const coverAlt = "Como aparecer nas respostas da IA do Google";
+const coverDesktop =
+  "/images/blog/como-aparecer-respostas-ia-google-1200x630.webp";
+const coverMobile =
+  "/images/blog/como-aparecer-respostas-ia-google-640x336.webp";
+const ogImage =
+  "/images/blog/como-aparecer-respostas-ia-google-og-image.jpg";
+---
+
+<Layout
+  variant="blog"
+  title="Como aparecer nas respostas da IA do Google"
+  description="Entenda como a IA do Google (AI Overviews e Modo IA) escolhe os sites que cita e o que fazer para aumentar suas chances de aparecer nas respostas."
+  image={ogImage}
+  {jsonLd}
+>
+  <section class="article-hero">
+    <div class="article-hero-lead">
+      <nav class="article-breadcrumb" aria-label="Navegação estrutural">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/geo/">GEO</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Como aparecer nas respostas da IA do Google</span>
+      </nav>
+      <h1>Como aparecer nas respostas da IA do Google</h1>
+      <p>
+        Entenda como a IA do Google (AI Overviews e Modo IA) escolhe os sites que
+        cita e o que fazer para que o seu seja um deles.
+      </p>
+      <div class="article-time-date">
+        <span>
+          <Icon name="clock" class="ico-xs" /> 8 minutos de leitura
+        </span>
+        <span>
+          <svg
+            class="article-time-date-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M8 2v4" />
+            <path d="M16 2v4" />
+          </svg>{" "}
+          <time datetime="2026-12-16">16 de dezembro de 2026</time>
+        </span>
+      </div>
+      <figure class="article-cover">
+        <picture>
+          <!-- Mobile: entrega o arquivo leve de 640x336 -->
+          <source
+            media="(max-width: 768px)"
+            srcset={coverMobile}
+            type="image/webp"
+          />
+
+          <!-- Desktop: entrega o arquivo nítido de 1200x630 -->
+          <source
+            media="(min-width: 769px)"
+            srcset={coverDesktop}
+            type="image/webp"
+          />
+
+          <!-- Fallback e referência exata para o Google Imagens -->
+          <img
+            src={ogImage}
+            alt={coverAlt}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            style="width: 100%; height: auto;"
+          />
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <article class="article-content">
+    <p class="article-lead">
+      Quer saber como funciona aquele texto, no topo da busca do Google que já
+      entrega a resposta pronta, com os links dos sites em destaque à direita e
+      até no meio do texto? Ela é a resposta gerada por inteligência artificial
+      do Google (as Visões gerais criadas por IA - Overviews e o Modo IA).
+      Trata-se de uma versão do Gemini criada especialmente para o algorítmo do
+      Google Search.
+    </p>
+
+    <p>
+      Neste artigo, você vai entender como a IA do Google escolhe os sites que
+      cita e o que fazer para que o seu seja um deles.
+    </p>
+
+    <nav class="article-toc" aria-label="Sumário">
+      <details open>
+        <summary>O que veremos neste artigo</summary>
+        <ol>
+          <li>
+            <a href="#como-era-antes-da-resposta-da-ia-a-antiga-posicao-zero">
+              1. Como era antes da resposta da IA: a antiga posição zero
+            </a>
+          </li>
+          <li>
+            <a href="#a-ia-do-google-recompensa-o-esforco-de-seo">
+              2. A IA do Google recompensa o esforço de SEO
+            </a>
+          </li>
+          <li>
+            <a href="#autoridade-e-especializacao-pesam-mais-que-volume">
+              3. Autoridade e especialização pesam mais que volume
+            </a>
+          </li>
+          <li>
+            <a href="#o-que-fazer-no-seu-site">4. O que fazer no seu site</a>
+          </li>
+          <li>
+            <a href="#o-que-fazer-fora-do-site">5. O que fazer fora do site</a>
+          </li>
+          <li>
+            <a href="#uma-tatica-para-testar">6. Uma tática para testar</a>
+          </li>
+          <li>
+            <a href="#o-que-esperar-e-o-que-evitar">
+              7. O que esperar e o que evitar
+            </a>
+          </li>
+          <li>
+            <a href="#o-seo-nao-morreu">8. O SEO não morreu</a>
+          </li>
+          <li>
+            <a href="#perguntas-frequentes">9. Perguntas frequentes</a>
+          </li>
+        </ol>
+      </details>
+    </nav>
+
+    <h2 id="como-era-antes-da-resposta-da-ia-a-antiga-posicao-zero">
+      Como era antes da resposta da IA: a antiga posição zero
+    </h2>
+    <p>
+      Antes da IA generativa, os profissionais de SEO já conheciam um recurso
+      parecido: a posição zero — também chamada de posição de destaque. Nela, o
+      Google escolhia um único site e exibia a resposta específica dele em uma
+      caixa acima dos resultados orgânicos, o que dava enorme visibilidade ao
+      projeto escolhido.
+    </p>
+    <p>
+      A resposta da IA assumiu esse papel e o ampliou. Em vez de destacar uma só
+      página, ela resume o que o Google já estudou de vários sites e entrega a
+      resposta pronta no topo, com links de apoio ao lado e no meio do texto.
+    </p>
+    <p>
+      A lógica de fundo, porém, é a mesma da posição zero: o Google premia quem
+      fez o dever de casa. Conteúdo bem estruturado, que responde à pergunta com
+      clareza e vem de um site com autoridade no assunto, continua sendo o que
+      leva uma marca a ser escolhida. A diferença está no risco: como a resposta
+      já aparece pronta, muita gente lê o resumo e sai da busca sem clicar, o
+      que pode reduzir os acessos da maioria dos sites.
+    </p>
+
+    <h2 id="a-ia-do-google-recompensa-o-esforco-de-seo">
+      A IA do Google recompensa o esforço de SEO
+    </h2>
+    <p>
+      A IA generativa parece uma novidade para a maioria das pessoas, mas, na
+      prática, ela é uma versão aprimorada do SEO. Ela pega o trabalho que os
+      sites já fizeram durante anos e resume em respostas resumidas. Ou seja:
+      quem aparece ali é, em geral, quem investiu em SEO e conteúdo de valor de
+      forma constante durante muito tempo.
+    </p>
+    <p>
+      Imagine a busca por uma clínica odontológica para implantes no ABC
+      Paulista. Uma clínica que, ao longo de anos, publicou um guia completo
+      sobre implantes, outro sobre pós-operatório e manteve o Perfil da Empresa
+      no Google atualizado tende a ser a fonte que a IA condensa e destaca na
+      resposta. Nada disso é feito de última hora: o resultado vem de conteúdo
+      que já estava no ar muito antes da pergunta ser feita.
+    </p>
+    <p>
+      Outro detalhe curioso: ao clicar no link de origem, é possível ver de onde
+      a IA tirou a informação principal. Ela resume vários sites, mas valida
+      como mais completo aquele de onde extraiu a maior parte da resposta.
+    </p>
+
+    <h2 id="autoridade-e-especializacao-pesam-mais-que-volume">
+      Autoridade e especialização pesam mais que volume
+    </h2>
+    <p>
+      Pense em uma pergunta mais longa, como “qual é a melhor forma de começar
+      a correr do zero?”. Nesse caso, a IA tende a citar um site especializado
+      em corrida, com um guia completo e atualizado, e não um portal generalista
+      que fala de tudo um pouco, mesmo que ele tenha muito mais páginas.
+    </p>
+    <p>
+      O fato de um megaportal de saúde, com centenas de milhares de conteúdos
+      diferentes, não aparecer na frente também ensina algo. Ele fala de tudo,
+      funcionando como um grande banco de dados de informação. Já o site de uma
+      clínica especializada em cardiologia é cirúrgico: trata de um assunto
+      específico e, por isso, o Google o entende como maior autoridade.
+      Continuam valendo os critérios de experiência, especialidade, autoridade
+      e confiança (o famoso E-E-A-T).
+    </p>
+    <p>
+      A IA, portanto, sabe identificar um bom trabalho de SEO que várias pessoas
+      já fizeram em conteúdos bem pensados para serem lidos pelo Google. Ainda
+      sim existem erros, como sites que parecem fora de lugar, e a IA também
+      pode errar, porque aprende com uma internet que nem sempre está certa — é
+      por isso que você já deve ter visto o aviso ao usar alguma IA: A IA pode
+      cometer erros, confira as informações. Mas, no geral, os critérios de
+      avaliação seguem os mesmos.
+    </p>
+
+    <h2 id="o-que-fazer-no-seu-site">O que fazer no seu site</h2>
+    <ul>
+      <li>
+        <strong>Garanta rastreamento e indexação.</strong> Não adianta ter um
+        ótimo texto se o Google não consegue ler e indexar a página.
+      </li>
+      <li>
+        <strong>Responda logo no início.</strong> Abra artigos e páginas
+        respondendo à pergunta nas primeiras linhas, com subtítulos objetivos e
+        parágrafos curtos, que façam sentido mesmo isolados.
+      </li>
+      <li>
+        <strong>Demonstre E-E-A-T na prática.</strong> Mostre quem escreveu,
+        qual é a experiência real, apresente dados verificáveis e mantenha o
+        conteúdo atualizado. A IA não substitui repertório próprio.
+      </li>
+      <li>
+        <strong>Use estrutura escaneável.</strong> Listas, tabelas comparativas,
+        FAQs e dados estruturados (schema) ajudam, quando fazem sentido para o
+        conteúdo.
+      </li>
+      <li>
+        <strong>Seja especialista no seu tema.</strong> Aprofundar em um assunto
+        específico, vale muito mais do que falar superficialmente de tudo
+        (generalista).
+      </li>
+    </ul>
+
+    <h2 id="o-que-fazer-fora-do-site">O que fazer fora do site</h2>
+    <ul>
+      <li>
+        <strong>Construa menções e reputação.</strong> Ser citado em redes
+        sociais, portais confiáveis, análises, comunidades e veículos do seu
+        nicho ajuda o Google a entender que seu site é relevante.
+      </li>
+      <li>
+        <strong>Cuide do SEO local.</strong> Se você atende presencialmente com
+        endereço fixo, mantenha o Perfil da Empresa no Google completo,
+        otimizado e atualizado: categoria correta, horários atualizados, fotos
+        reais, postagens e respostas às avaliações.
+      </li>
+    </ul>
+
+    <h2 id="a-ia-do-google-esta-cada-vez-mais-exigente">A IA do Google está cada vez mais exigente</h2>
+    <p>
+      Não basta apenas produzir conteúdo como em 2010: a IA do Google está cada vez mais inteligente. Ela
+      avalia profundidade do conteúdo, a experiência do autor, a autoridade do site e a confiabilidade das informações. Sites que não se adaptarem a essas exigências podem perder relevância nas respostas da IA.
+    </p>
+
+    <h2 id="o-que-esperar-e-o-que-evitar">
+      O que esperar e o que evitar
+    </h2>
+    <ul>
+      <li>
+        <strong>Não há garantia de citação.</strong> Cumprir os requisitos
+        técnicos não assegura aparição nem posição fixa, porque as respostas
+        mudam conforme a pergunta, o contexto e o usuário.
+      </li>
+      <li>
+        <strong>Fuja de truques vazios.</strong> Encher a página de
+        palavras-chave ou publicar textos genéricos só para ganhar volume
+        costuma pesar contra no longo prazo.
+      </li>
+    </ul>
+    <h2 id="como-criar-conteudo-para-aparecer-na-ia-do-google"></h2>
+    <p>Antes de produzir qualquer conteúdo, pesquise em todas IAS que puder, ChatGPT, Claude, Gemini e Perplxity.</p>
+    <p>Leia livros, blogs, se possível faça cursos e se aprofunde no tema que quer escrever, reúna todo esse conhecimento e crie algo melhor, com certeza o Google vai te recompensar.</p>
+    <h2 id="o-seo-nao-morreu">O SEO não morreu</h2>
+    <p>
+      A IA do Google, na essência, não criou nada totalmente novo. Ela mudou o
+      visual da busca e passou a dar uma resposta automática baseada em tudo que
+      já estudou, lembrando a antiga posição zero, quando o Google escolhia um
+      site para exibir a resposta em destaque.
+    </p>
+    <p>
+      Por isso, quem levou o SEO a sério nos últimos anos agora colhe os
+      frutos: quem produziu conteúdo pensado no usuário, na estrutura certa e
+      nos termos que as pessoas realmente pesquisam tende a aparecer também nas
+      respostas de IA. Ao contrário do que alguns dizem, o SEO está mais vivo
+      do que nunca, e quem sabe fazer conteúdo com estratégia continua tendo
+      espaço na busca orgânica, sem depender só de Google Ads.
+    </p>
+
+    <div class="article-cta">
+      <h2>Quer aparecer nas respostas da IA do Google?</h2>
+      <p>
+        Desenvolvemos conteúdos e sites preparados para SEO, GEO e novas formas
+        de pesquisa.
+      </p>
+      <a href="/orcamento/" class="btn btn--primary btn--md">
+        Solicitar orçamento <Icon name="arrow" class="ico-sm" />
+      </a>
+    </div>
+
+    <section id="faq" class="article-faq">
+      <h2 id="perguntas-frequentes">
+        Perguntas frequentes sobre como aparecer nas respostas da IA do Google
+      </h2>
+      {faqs.map((faq, index) => (
+        <details class="toc-faq">
+          <summary>
+            {index + 1}. {faq.question}
+          </summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Layout>

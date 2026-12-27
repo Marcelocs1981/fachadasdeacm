@@ -1,9 +1,618 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import {
+  problems,
+  services,
+  gains,
+  losses,
+  advantages,
+  steps,
+  testimonials,
+  stats,
+} from '../data/home';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'FA Comunicação Visual',
+  url: site.url,
+  description:
+    'Fachadas em ACM, totens, lonas e letreiros iluminados. Projeto, fabricação e instalação com garantia.',
+  email: site.email,
+  telephone: site.phone,
+};
 ---
 
-<BaseLayout>
- <h1 style="contain: layout;">
-  Fachadas em ACM em São Paulo
- </h1>
-</BaseLayout>
+<Layout
+  title="FA Comunicação Visual: Fachadas em ACM e Letreiros"
+  description="Fachadas em ACM, totens, lonas e letreiros iluminados que transformam vitrines em ímãs de clientes. Projeto, fabricação e instalação com garantia de 5 anos."
+  titleSuffix={false}
+  jsonLd={jsonLd}
+  variant="home"
+>
+  <section class="hero" id="inicio">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-ring hero-ring--1" aria-hidden="true"></div>
+    <div class="hero-ring hero-ring--2" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--3" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-badge">
+        <span class="hero-badge-dot"></span>+500 fachadas entregues em todo o Brasil
+      </p>
+      <h1>
+        Fachadas de ACM para loja, galpão e empresas que querem atrair mais
+        <span class="hero-highlight"> clientes.</span>
+      </h1>
+      <p class="hero-lead">
+        Fachadas em ACM, totens, lonas e letreiros iluminados que transformam
+        vitrines esquecidas em ímãs de clientes. Projeto, fabricação e instalação
+        com garantia.
+      </p>
+      <div class="hero-actions">
+        <a href="#orcamento" class="btn btn--primary btn--lg">Quero meu orçamento agora</a>
+      </div>
+      <ul class="hero-trust">
+        <li>
+          <span class="hero-trust-icon"><Icon name="check" class="ico-sm" /></span>
+          Garantia de 5 anos
+        </li>
+        <li>
+          <span class="hero-trust-icon"><Icon name="star" class="ico-sm" /></span>
+          4.9/5 — 280+ avaliações
+        </li>
+        <li>
+          <span class="hero-trust-icon"><Icon name="thumbsUp" class="ico-sm" /></span>
+          +15 anos de mercado
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="section problems" id="problema">
+    <div class="wrap">
+      <div class="problems-head">
+        <p class="eyebrow">O problema real</p>
+        <h2>
+          Uma fachada sem cuidado, parece amadora e faz
+          <span class="text-blue"> você perde dinheiro.</span>
+        </h2>
+        <p class="problems-lead">
+          Em segundos o cliente decide se confia no seu negócio. E essa decisão
+          acontece <strong>antes mesmo de ele entrar</strong>.
+        </p>
+      </div>
+      <div class="problems-grid">
+        {
+          problems.map((p, i) => (
+            <article class="problem-card">
+              <span class="problem-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section solution" id="servicos">
+    <div class="wrap">
+      <div class="solution-head">
+        <p class="eyebrow">A solução</p>
+        <h2>
+          Uma fachada que vende por você <span class="text-blue">24h por dia.</span>
+        </h2>
+        <p class="solution-lead">
+          Projeto técnico, fabricação própria e equipe certificada para instalação
+          em altura. Tudo com nota fiscal, ART e garantia.
+        </p>
+      </div>
+      <div class="solution-grid">
+        {
+          services.map((s) => (
+            <article class="solution-card">
+              <div class="solution-media">
+                <img src={s.image} alt={s.alt} width="720" height="540" loading="lazy" decoding="async" />
+              </div>
+              <div class="solution-body">
+                <span class="solution-badge">{s.badge}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section transform" id="transformacao">
+    <div class="wrap">
+      <div class="transform-head">
+        <p class="eyebrow eyebrow--center">Transformação real</p>
+        <h2>Arraste e veja a diferença de <span class="text-blue">7 dias de obra.</span></h2>
+        <p>
+          O mesmo ponto. Os mesmos clientes passando na rua. Resultado:
+          <strong>+38% de movimento</strong> no primeiro mês após a entrega.
+        </p>
+      </div>
+      <div class="ba" id="comparador">
+        <div class="ba-after">
+          <img class="ba-img" src={services[0].image} alt="Fachada renovada em ACM após a obra" width="1280" height="800" loading="lazy" decoding="async" />
+        </div>
+        <div class="ba-before">
+          <img class="ba-img" src={services[0].image} alt="" aria-hidden="true" width="1280" height="800" loading="lazy" decoding="async" />
+        </div>
+        <span class="ba-label ba-label--before">Antes</span>
+        <span class="ba-label ba-label--after">Depois</span>
+        <div class="ba-handle" aria-hidden="true"><span></span></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois" />
+      </div>
+      <p class="transform-hint">👆 Toque e arraste o controle para comparar</p>
+    </div>
+  </section>
+  <section class="section choice" id="escolha">
+    <div class="wrap">
+      <div class="choice-head">
+        <p class="eyebrow eyebrow--center">A escolha é sua</p>
+        <h2>
+          O que você <span class="text-blue">ganha.</span> O que você
+          <span class="text-blue"> perde.</span>
+        </h2>
+      </div>
+      <div class="choice-grid">
+        <div class="choice-card choice-card--gain">
+          <p class="choice-kicker">Contratando especialistas</p>
+          <h3>Você ganha</h3>
+          <ul>
+            {
+              gains.map((g) => (
+                <li>
+                  <span class="choice-icon choice-icon--gain"><Icon name="check" class="ico-sm" /></span>
+                  <span>{g}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="choice-card choice-card--loss">
+          <p class="choice-kicker">Adiando a decisão</p>
+          <h3>Você perde</h3>
+          <ul>
+            {
+              losses.map((l) => (
+                <li>
+                  <span class="choice-icon choice-icon--loss"><Icon name="x" class="ico-sm" /></span>
+                  <span>{l}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section why" id="vantagens">
+    <div class="wrap">
+      <div class="why-head">
+        <p class="eyebrow eyebrow--center">Por que nos escolher</p>
+        <h2>
+          Vantagens de escolher nossos serviços de
+          <span class="text-blue"> montagem de fachadas</span>
+        </h2>
+      </div>
+      <div class="why-grid">
+        {
+          advantages.map((a) => (
+            <article class="why-card">
+              <span class="why-icon"><Icon name={a.icon} class="ico" /></span>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section how" id="como-funciona">
+    <div class="wrap">
+      <div class="how-head">
+        <p class="eyebrow eyebrow--center">Como funciona</p>
+        <h2>Do primeiro contato à <span class="text-blue">entrega final.</span></h2>
+      </div>
+      <div class="how-steps">
+        <div class="how-line"></div>
+        {
+          steps.map(([num, title, text]) => (
+            <div class="how-step">
+              <span class="how-num">{num}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section testimonials" id="depoimentos">
+    <div class="wrap">
+      <div class="testimonials-head">
+        <p class="eyebrow eyebrow--center">Quem já confiou</p>
+        <h2>Histórias reais de fachadas que <span class="text-blue">viraram vendas.</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        {
+          testimonials.map((t) => (
+            <article class="testimonial-card">
+              <div class="testimonial-stars" aria-label="Avaliação cinco estrelas">
+                {[1, 2, 3, 4, 5].map(() => <Icon name="star" class="ico-sm ico-fill" />)}
+              </div>
+              <p class="testimonial-quote">“{t.quote}”</p>
+              <div class="testimonial-author">
+                <span class="testimonial-avatar">{t.initial}</span>
+                <div>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="stats" id="numeros">
+    <div class="wrap">
+      <div class="stats-bar">
+        {
+          stats.map(([value, label]) => (
+            <div class="stat">
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section cta" id="orcamento">
+    <div class="wrap">
+      <div class="cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow">Última chamada</p>
+          <h2>Sua próxima fachada começa com <span class="text-blue">1 mensagem.</span></h2>
+          <p class="cta-lead">
+            Resposta em até 24h. Sem compromisso. Sem enrolação. Visita técnica e
+            projeto 3D <strong>por nossa conta</strong>.
+          </p>
+          <ul class="cta-bullets">
+            <li><Icon name="clock" class="ico-sm" /> Resposta em <strong>menos de 24h</strong></li>
+            <li><Icon name="check" class="ico-sm" /> Garantia de <strong>5 anos</strong> em todos os serviços</li>
+            <li><Icon name="check" class="ico-sm" /> Equipe certificada <strong>NR-35 e NR-18</strong></li>
+          </ul>
+        </div>
+        <div class="cta-form-card">
+          <form class="form js-cta-form" data-email={site.email}>
+            <div class="form-row">
+              <label class="form-field">
+                Nome completo
+                <input required name="Nome" autocomplete="name" class="form-input" placeholder="Seu nome" />
+              </label>
+              <label class="form-field">
+                WhatsApp
+                <input required type="tel" name="WhatsApp" autocomplete="tel" class="form-input" placeholder="(00) 00000-0000" />
+              </label>
+            </div>
+            <label class="form-field">
+              E-mail
+              <input required type="email" name="E-mail" autocomplete="email" class="form-input" placeholder="voce@email.com" />
+            </label>
+            <label class="form-field">
+              Qual serviço você precisa?
+              <select name="Serviço" class="form-input">
+                <option value="" disabled selected>Selecione</option>
+                <option>Fachadas em ACM</option>
+                <option>Totens iluminados</option>
+                <option>Letreiros iluminados</option>
+                <option>Lonas para fachadas</option>
+                <option>Outro / não sei ainda</option>
+              </select>
+            </label>
+            <label class="form-field">
+              Conte um pouco sobre o projeto
+              <textarea required name="Projeto" rows="4" class="form-input" placeholder="O que você precisa, endereço, prazo..."></textarea>
+            </label>
+            <button type="submit" class="btn btn--primary btn--lg btn--block">
+              Quero meu orçamento agora
+            </button>
+            <p class="cta-privacy">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+            <p role="status" class="form-success js-cta-status" hidden>
+              Seu aplicativo de e-mail foi aberto com as informações preenchidas.
+              Revise e envie a mensagem por lá.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+<script>
+  // Formulário -> mailto (sem backend, mesmo padrão do componente MailForm)
+  const ctaForm = document.querySelector<HTMLFormElement>('.js-cta-form');
+  if (ctaForm) {
+    const status = ctaForm.querySelector<HTMLElement>('.js-cta-status');
+    ctaForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(ctaForm);
+      const fields = Array.from(data.entries())
+        .map(([key, value]) => `${key}: ${value}`)
+        .join('\n');
+      const email = ctaForm.dataset.email ?? 'contato@fachadasdeacm.com.br';
+      const subject = 'Solicitação de orçamento — fachada';
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fields)}`;
+      if (status) status.hidden = false;
+    });
+  }
+
+  // Comparador antes/depois (arraste o controle)
+  const comparador = document.getElementById('comparador');
+  if (comparador) {
+    const range = comparador.querySelector<HTMLInputElement>('.ba-range');
+    const handle = comparador.querySelector<HTMLElement>('.ba-handle');
+    if (range) {
+      const update = () => {
+        const value = Number(range.value);
+        comparador.style.setProperty('--pos', `${value}%`);
+        if (handle) handle.style.left = `${value}%`;
+      };
+      range.addEventListener('input', update);
+      update();
+    }
+  }
+</script>
+<style>
+/* --- Hero --- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--grafite-4);
+  padding-top: 4rem;
+  color: #fff;
+}
+.hero-grid { position: absolute; inset: 0; opacity: 0.2; }
+.hero-ring { position: absolute; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50%; }
+.hero-ring--1 { right: -9rem; top: 2.5rem; width: 520px; height: 520px; }
+.hero-ring--2 { right: -3.5rem; top: 8rem; width: 350px; height: 350px; }
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.hero-blob--1 { top: -12%; right: -6%; width: 520px; height: 520px; background: radial-gradient(circle, rgba(214, 106, 44, 0.42), transparent 70%); }
+.hero-blob--2 { top: 30%; right: 16%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(168, 78, 30, 0.45), transparent 70%); }
+.hero-blob--3 { bottom: -18%; left: -8%; width: 440px; height: 440px; background: radial-gradient(circle, rgba(236, 138, 79, 0.3), transparent 70%); }
+
+.hero-inner {
+  position: relative;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding: 4rem 1.25rem 7rem;
+  text-align: center;
+}
+@media (min-width: 640px) { .hero-inner { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .hero-inner { padding: 5rem 2.5rem 9rem; } }
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2rem;
+  background: var(--areia-2);
+  border-radius: 50% 100% 0 0;
+}
+@media (min-width: 640px) { .hero::after { height: 3rem; } }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--cobre-claro);
+}
+.hero-badge-dot {
+  width: 0.4rem; height: 0.4rem;
+  border-radius: 50%;
+  background: var(--cobre-claro);
+  box-shadow: 0 0 0 5px rgba(214, 106, 44, 0.2);
+}
+.hero h1 {
+  margin: 0 auto;
+  max-width: 56rem;
+  font-size: clamp(2rem, 5.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.hero-highlight {
+  background: var(--grad-cobre);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero-lead { margin: 1.5rem auto 0; max-width: 44rem; font-size: 1.15rem; line-height: 1.6; color: rgba(255, 255, 255, 0.7); }
+.hero-actions { margin-top: 2.25rem; display: flex; justify-content: center; }
+.hero-actions .btn { font-size: 1.05rem; padding: 1rem 2rem; }
+.hero-trust {
+  margin: 3rem auto 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+.hero-trust li { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+.hero-trust-icon {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--cor-secundaria);
+  color: var(--grafite-4);
+  flex-shrink: 0;
+}
+/* --- Problemas --- */
+.problems-head { max-width: 56rem; }
+.problems-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.problems-lead { margin-top: 1.5rem; max-width: 42rem; font-size: 1.2rem; line-height: 1.7; color: var(--texto-suave); }
+.problems-grid { margin-top: 3rem; display: grid; gap: 1rem; }
+@media (min-width: 768px) { .problems-grid { grid-template-columns: 1fr 1fr; } }
+.problem-card { position: relative; border-radius: 24px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; }
+.problem-num { font-size: 0.8rem; font-weight: 700; color: var(--cobre-texto); }
+.problem-card h3 { margin-top: 1rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.problem-card p { margin-top: 0.75rem; line-height: 1.6; color: var(--texto-suave); }
+
+/* --- Solução (serviços) --- */
+.solution { background: var(--areia); }
+.solution-head { max-width: 52rem; }
+.solution-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.solution-lead { margin-top: 1.5rem; max-width: 40rem; font-size: 1.2rem; line-height: 1.7; color: var(--texto-suave); }
+.solution-grid { margin-top: 3.5rem; display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .solution-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .solution-grid { grid-template-columns: repeat(4, 1fr); } }
+.solution-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; border: 1px solid var(--linha-clara); background: var(--branco); box-shadow: var(--sombra); transition: transform 0.3s ease; }
+.solution-card:hover { transform: translateY(-6px); }
+.solution-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--grafite-3); }
+.solution-media img { width: 100%; height: 100%; object-fit: cover; }
+.solution-body { padding: 1.5rem; }
+.solution-badge { display: inline-block; border-radius: 999px; background: var(--grad-cobre); color: #fff; padding: 0.3rem 0.75rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.solution-body h3 { margin-top: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.solution-body p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
+/* --- Transformação (antes/depois) --- */
+.transform-head { max-width: 56rem; margin-inline: auto; text-align: center; }
+.transform-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.transform-head p { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.7; color: var(--texto-suave); }
+.ba { position: relative; margin: 3rem auto 0; max-width: 880px; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; box-shadow: var(--sombra); cursor: ew-resize; user-select: none; }
+.ba-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ba-after { position: absolute; inset: 0; }
+.ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+.ba-before .ba-img { filter: grayscale(0.9) sepia(0.3) brightness(0.78) contrast(0.95); }
+.ba-label { position: absolute; top: 1rem; z-index: 3; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.ba-label--before { left: 1rem; background: rgba(0, 0, 0, 0.55); color: #fff; }
+.ba-label--after { right: 1rem; background: var(--cobre); color: #fff; }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: #fff; z-index: 4; transform: translateX(-50%); pointer-events: none; }
+.ba-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--sombra);
+  display: grid;
+  place-items: center;
+}
+.ba-handle span::before,
+.ba-handle span::after {
+  content: "";
+  position: absolute;
+  height: 12px;
+  width: 2px;
+  background: var(--grafite-4);
+}
+.ba-handle span::before { transform: rotate(90deg); }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; }
+.transform-hint { margin: 1.25rem auto 0; text-align: center; font-size: 0.95rem; color: var(--texto-suave); }
+
+/* --- Escolha --- */
+.choice { background: var(--areia); }
+.choice-head { text-align: center; }
+.choice-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.choice-grid { margin-top: 3rem; display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
+.choice-card { border-radius: 26px; padding: 2rem; border: 1px solid var(--linha-clara); }
+.choice-card--gain { background: var(--branco); }
+.choice-card--loss { background: var(--grafite-2); color: #fff; border-color: var(--grafite-2); }
+.choice-kicker { margin: 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+.choice-card--gain .choice-kicker { color: var(--cobre-texto); }
+.choice-card--loss .choice-kicker { color: var(--cobre-claro); }
+.choice-card h3 { margin-top: 1rem; font-size: 1.6rem; font-weight: 700; }
+.choice-card ul { margin: 1.75rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.choice-card li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.98rem; line-height: 1.5; }
+.choice-card--gain li { color: var(--texto-suave); }
+.choice-card--loss li { color: rgba(255, 255, 255, 0.78); }
+.choice-icon { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; flex-shrink: 0; margin-top: 0.125rem; }
+.choice-icon--gain { background: var(--areia); color: var(--cobre-texto); }
+.choice-icon--loss { background: rgba(255, 255, 255, 0.12); color: #ff8f8f; }
+
+/* --- Por que nos escolher --- */
+.why-head { text-align: center; max-width: 60rem; margin-inline: auto; }
+.why-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.why-grid { margin-top: 3rem; display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+.why-card { border-radius: 22px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease; }
+.why-card:hover { transform: translateY(-4px); background: var(--grafite-2); color: #fff; border-color: var(--grafite-2); }
+.why-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--areia); color: var(--cobre-texto); transition: background-color 0.25s ease, color 0.25s ease; }
+.why-card:hover .why-icon { background: var(--grad-cobre); color: #fff; }
+.why-card h3 { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 700; }
+.why-card p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.55; color: var(--texto-suave); transition: color 0.25s ease; }
+.why-card:hover p { color: rgba(255, 255, 255, 0.7); }
+
+/* --- Como funciona --- */
+.how-head { text-align: center; }
+.how-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.how-steps { position: relative; margin-top: 4rem; display: grid; gap: 1.75rem; }
+@media (min-width: 768px) { .how-steps { grid-template-columns: repeat(4, 1fr); } }
+.how-line { position: absolute; left: 12.5%; right: 12.5%; top: 1.5rem; display: none; border-top: 1px dashed var(--claro-suave); }
+@media (min-width: 768px) { .how-line { display: block; } }
+.how-step { position: relative; text-align: center; }
+.how-num { position: relative; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; margin-inline: auto; border-radius: 50%; border: 1px solid var(--linha-clara); background: var(--grafite-4); color: #fff; font-size: 0.75rem; font-weight: 700; }
+.how-step h3 { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 700; }
+.how-step p { margin: 0.75rem auto 0; max-width: 250px; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
+/* --- Depoimentos --- */
+.testimonials { background: var(--areia); }
+.testimonials-head { text-align: center; max-width: 56rem; margin-inline: auto; }
+.testimonials-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.testimonials-grid { margin-top: 3rem; display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+.testimonial-card { display: flex; flex-direction: column; border-radius: 24px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; }
+.testimonial-stars { display: flex; gap: 0.15rem; color: #fbbc04; }
+.testimonial-quote { margin: 1.25rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--texto-suave); flex: 1; }
+.testimonial-author { margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid var(--linha-clara); padding-top: 1.25rem; }
+.testimonial-avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--grad-cobre); color: #fff; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+.testimonial-author strong { display: block; font-size: 0.95rem; }
+.testimonial-author span { display: block; margin-top: 0.125rem; font-size: 0.8rem; color: var(--texto-suave); }
+
+/* --- Números --- */
+.stats { padding-block: 4rem; background: var(--grafite-4); }
+.stats-bar { display: grid; gap: 1.5rem; text-align: center; }
+@media (min-width: 640px) { .stats-bar { grid-template-columns: repeat(3, 1fr); } }
+.stat strong { display: block; font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -0.02em; background: var(--grad-cobre); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { display: block; margin-top: 0.35rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.6); }
+
+/* --- CTA final / formulário --- */
+.cta-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; } }
+.cta-copy h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.cta-lead { margin-top: 1.5rem; max-width: 40rem; font-size: 1.15rem; line-height: 1.7; color: var(--texto-suave); }
+.cta-bullets { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.cta-bullets li { display: flex; align-items: center; gap: 0.6rem; font-size: 1rem; color: var(--texto-suave); }
+.cta-bullets .ico-sm { color: var(--cobre); flex-shrink: 0; }
+.cta-form-card { border-radius: 26px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; box-shadow: var(--sombra); }
+@media (min-width: 640px) { .cta-form-card { padding: 2.25rem; } }
+.btn--block { width: 100%; }
+.cta-privacy { margin: 1rem 0 0; text-align: center; font-size: 0.8rem; color: var(--texto-suave); }
+</style>

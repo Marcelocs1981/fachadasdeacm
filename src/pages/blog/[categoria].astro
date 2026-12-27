@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { blogCategories, postsByCategory } from '../../data/blog-posts';
+
+export function getStaticPaths() {
+  return blogCategories.map((cat) => ({
+    params: { categoria: cat.slug },
+    props: { cat },
+  }));
+}
+
+const { cat } = Astro.props;
+
+// Artigos da categoria, ordenados por mais recentes
+const posts = postsByCategory(cat.slug).sort(
+  (a, b) => +new Date(b.published) - +new Date(a.published),
+);
+
+const pageTitle = `${cat.label} — Blog`;
+const pageDescription = `Artigos sobre ${cat.label} no blog da CriasiteSEO.`;
+
+const publishedDate = posts.length
+  ? posts.map((p) => p.published).sort()[0]
+  : undefined;
+const modifiedDate = posts.length
+  ? posts.map((p) => p.updated).sort().slice(-1)[0]
+  : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `https://www.criasiteseo.com.br/blog/${cat.slug}/`,
+  ...(publishedDate ? { datePublished: publishedDate } : {}),
+  ...(modifiedDate ? { dateModified: modifiedDate } : {}),
+};
+---
+
+<Layout
+  variant="home"
+  title={pageTitle}
+  description={pageDescription}
+  publishedTime={publishedDate ? `${publishedDate}T00:00:00Z` : undefined}
+  modifiedTime={modifiedDate ? `${modifiedDate}T00:00:00Z` : undefined}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Blog"
+    title={cat.label}
+    text={`Todos os artigos sobre ${cat.label} para ajudar você a aplicar no seu negócio.`}
+    image="/images/banner_blog_1920x750px.webp"
+    imageMobile="/images/banner_blog_768x1024px.webp"
+  />
+  <section class="blog-page">
+    <div class="wrap">
+      <BlogListing posts={posts} active={cat.slug} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .blog-page { padding-block: 3rem 6rem; }
+</style>

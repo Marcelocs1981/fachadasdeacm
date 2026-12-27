@@ -1,0 +1,1368 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+
+const faqs = [
+  {
+    question: "O que significa SEO?",
+    answer:
+      "SEO significa Search Engine Optimization (Otimização para Mecanismos de Busca). É o conjunto de estratégias e técnicas usadas para que um site apareça bem posicionado nos resultados orgânicos (não pagos) de buscadores como Google, Bing e YouTube, para as pesquisas que interessam ao negócio.",
+  },
+  {
+    question: "Quanto tempo o SEO leva para dar resultado?",
+    answer:
+      "Depende da concorrência, da autoridade do domínio e da qualidade do conteúdo. Em geral, os primeiros sinais aparecem em poucos meses, e resultados mais consistentes levam de 6 a 12 meses. Quem promete o primeiro lugar em poucos dias não é confiável.",
+  },
+  {
+    question: "O SEO ainda funciona com a chegada da IA e dos AI Overviews?",
+    answer:
+      "Sim. Os fundamentos continuam os mesmos: conteúdo claro, correto, bem estruturado, com autoridade e marca forte. As respostas geradas por IA (AI Overviews, ChatGPT, Gemini e Perplexity) usam fontes rastreadas e confiáveis, então um bom trabalho de SEO também ajuda a ser citado nesses mecanismos (GEO e AEO).",
+  },
+  {
+    question: "Qual é a diferença entre SEO e Google Ads?",
+    answer:
+      "SEO busca posicionar o site nos resultados orgânicos (gratuitos) por mérito e relevância. O Google Ads compra espaço nos resultados patrocinados, cobrando por clique. As duas frentes se complementam: os anúncios dão velocidade e dados, e o SEO constrói um ativo duradouro.",
+  },
+  {
+    question: "O que é E-E-A-T?",
+    answer:
+      "É um conjunto de critérios que o Google usa para avaliar a qualidade do conteúdo: Experience (experiência), Expertise (especialização), Authoritativeness (autoridade) e Trustworthiness (confiança). É especialmente importante em temas YMYL (saúde, finanças, direito e segurança).",
+  },
+  {
+    question: "O que são DA e PA? São métricas do Google?",
+    answer:
+      "Não. Domain Authority (DA) e Page Authority (PA) são métricas criadas pela Moz, em uma escala de 1 a 100, para estimar a força de um domínio e o potencial de ranqueamento de uma página. O Google não as utiliza em seu algoritmo; elas servem como um termômetro comparativo de mercado.",
+  },
+  {
+    question: "O que é Spam Score no SEO?",
+    answer:
+      "É uma métrica desenvolvida pela Moz que indica a porcentagem de sites com características semelhantes ao seu que foram penalizados ou banidos pelo Google. Quanto maior a pontuação, maior o risco de o domínio ser considerado spam.",
+  },
+  {
+    question: "SEO é algo que se faz uma vez e pronto?",
+    answer:
+      "Não. SEO é um processo contínuo: algoritmos mudam, concorrentes publicam conteúdo e o comportamento de busca evolui. É preciso monitorar resultados e atualizar conteúdo e páginas com frequência.",
+  },
+  {
+    question: "Preciso ter um blog para fazer SEO?",
+    answer:
+      "Não é obrigatório, mas um blog ajuda muito. Artigos que respondem dúvidas do público atraem buscas informacionais, ampliam o número de páginas indexadas e ajudam a construir autoridade temática.",
+  },
+  {
+    question: "Quais ferramentas usar para acompanhar o SEO?",
+    answer:
+      "O Google Search Console é a ferramenta mais importante e gratuita. Somam-se o Google Analytics 4, o Google Trends e o PageSpeed Insights. Para palavras-chave, concorrência e backlinks, destacam-se Semrush, Ahrefs e Moz; para auditoria técnica, o Screaming Frog.",
+  },
+];
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline:
+    "O que é SEO? Como surgiu, como funciona e por que seu site precisa estar otimizado para os mecanismos de busca",
+  description:
+    "Guia completo sobre o que é SEO: história, como os buscadores funcionam, pilares da otimização, palavras-chave, E-E-A-T, métricas, ferramentas e muito mais.",
+  datePublished: "2026-12-18",
+  dateModified: "2026-12-18",
+  author: {
+    "@type": "Organization",
+    name: "CRIASITESEO",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "CRIASITESEO",
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.criasiteseo.com.br/blog/o-que-e-seo/",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
+const jsonLd = [articleJsonLd, faqJsonLd];
+
+const coverAlt = "O que é SEO: como surgiu, como funciona e como otimizar seu site";
+const coverDesktop = "/images/blog/o-que-e-seo-1200x630.webp";
+const coverMobile = "/images/blog/o-que-e-seo-640x336.webp";
+const ogImage = "/images/blog/o-que-e-seo-og-image.jpg";
+---
+
+<Layout
+  variant="blog"
+  title="O que é SEO? Como surgiu, como funciona e por que seu site precisa estar otimizado"
+  description="Entenda o que é SEO, como surgiu, como os buscadores funcionam e como otimizar seu site para aparecer nas pesquisas do Google, Bing e YouTube."
+  image={ogImage}
+  {jsonLd}
+>
+  <article aria-labelledby="article-title">
+    <section class="article-hero">
+      <div class="article-hero-lead">
+        <nav class="article-breadcrumb" aria-label="Navegação estrutural">
+          <a href="/">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog/">Blog</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog/seo/">SEO</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">O que é SEO?</span>
+        </nav>
+        <h1 id="article-title">
+          O que é SEO? Como surgiu, como funciona e por que seu site precisa estar
+          otimizado para os mecanismos de buscas
+        </h1>
+        <p>
+          Um guia completo, da história do SEO até os dias de hoje: entenda como os
+          buscadores funcionam, os pilares da otimização e como aplicar SEO no seu
+          site.
+        </p>
+        <div class="article-time-date">
+          <span>
+            <Icon name="clock" class="ico-xs" /> 25 minutos de leitura
+          </span>
+          <span>
+            <svg
+              class="article-time-date-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+            </svg>{" "}
+            <time datetime="2026-12-18">18 de dezembro de 2026</time>
+          </span>
+        </div>
+        <figure class="article-cover">
+          <picture>
+            <!-- Mobile: entrega o arquivo leve de 640x336 -->
+            <source
+              media="(max-width: 768px)"
+              srcset={coverMobile}
+              type="image/webp"
+            />
+
+            <!-- Desktop: entrega o arquivo nítido de 1200x630 -->
+            <source
+              media="(min-width: 769px)"
+              srcset={coverDesktop}
+              type="image/webp"
+            />
+
+            <!-- Fallback e referência exata para o Google Imagens -->
+            <img
+              src={ogImage}
+              alt={coverAlt}
+              width="1200"
+              height="630"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              style="width: 100%; height: auto;"
+            />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <div class="article-content">
+    <p class="article-lead">
+      <strong>SEO</strong> é o conjunto de estratégias, técnicas e otimizações
+      usadas para que um site, página ou perfil apareça bem posicionado nos resultados orgânicos
+      (não pagos) de buscadores como
+      <a href="https://www.google.com/" target="_blank" rel="noopener"> Google</a>,
+      <a href="https://www.bing.com/" target="_blank" rel="noopener"> Bing</a> e
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener"> YouTube</a>,
+      para as pesquisas que interessam ao negócio.
+    </p>
+
+    <nav class="article-toc" aria-label="Sumário">
+      <details open>
+        <summary>O que veremos neste artigo</summary>
+        <ol>
+          <li><a href="#o-que-e-seo">1. O que é SEO?</a></li>
+          <li><a href="#como-surgiu-o-seo-e-sua-historia">2. Como surgiu o SEO e sua história</a></li>
+          <li><a href="#como-os-buscadores-online-funcionam">3. Como os buscadores online funcionam</a></li>
+          <li><a href="#os-pilares-do-seo">4. Os pilares do SEO</a></li>
+          <li><a href="#pesquisa-de-palavras-chave">5. Pesquisa de palavras-chave</a></li>
+          <li><a href="#autoridade-e-confianca-e-e-a-t">6. Autoridade e confiança: E-E-A-T</a></li>
+          <li><a href="#metricas-e-ferramentas">7. Métricas e ferramentas</a></li>
+          <li><a href="#algoritmos-e-atualizacoes">8. Algoritmos e atualizações</a></li>
+          <li><a href="#tecnicas-de-seo-white-hat-black-hat-e-gray-hat">9. Técnicas de SEO: white hat, black hat e gray hat</a></li>
+          <li><a href="#seo-x-google-ads-sem">10. SEO x Google Ads (SEM)</a></li>
+          <li><a href="#o-seo-moderno-e-as-novas-formas-de-busca">11. O SEO moderno e as novas formas de busca</a></li>
+          <li><a href="#o-que-e-spam-score-no-seo">12. O que é Spam Score no SEO?</a></li>
+          <li><a href="#o-que-e-da-domain-authority-e-pa-page-authority">13. O que é DA (Domain Authority) e PA (Page Authority)?</a></li>
+          <li><a href="#o-que-e-trust-flow-tf-e-citation-flow-cf">14. O que é Trust Flow (TF) e Citation Flow (CF)?</a></li>
+          <li><a href="#como-funciona-um-projeto-de-seo-passo-a-passo">15. Como funciona um projeto de SEO (passo a passo)</a></li>
+          <li><a href="#mitos-comuns-do-mercado-de-seo">16. Mitos comuns espalhados no mercado de SEO</a></li>
+          <li><a href="#glossario-rapido">17. Glossário rápido</a></li>
+          <li><a href="#perguntas-frequentes">18. Perguntas frequentes</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <h2 id="o-que-e-seo">O que é SEO?</h2>
+    <p>
+      O termo <strong>SEO</strong> significa <strong>Search Engine Optimization</strong> (ou
+      <em> otimização para mecanismos de busca</em>). É o conjunto de estratégias, técnicas
+      e otimizações usadas para que um site, página ou perfil apareça bem
+      posicionado nos resultados orgânicos (não pagos) de buscadores como{" "}
+      <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>,{" "}
+      <a href="https://www.bing.com/" target="_blank" rel="noopener">Bing</a> e{" "}
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>,
+      para as pesquisas que interessam ao negócio.
+    </p>
+    <p>
+      O objetivo central de uma empresa não deveria ser apenas "aparecer na
+      primeira página do Google" por apenas aparecer. É atrair as pessoas certas,
+      no momento em que elas estão procurando uma solução, e transformar essas
+      visitas em contatos, vendas ou outro resultado de negócio.
+    </p>
+    <p>Duas ideias sustentam tudo:</p>
+    <ul>
+      <li>
+        <strong>Tráfego orgânico é demanda existente.</strong> Quem pesquisa
+        "dentista em Belo Horizonte" já tem a necessidade. O SEO coloca você na
+        frente dessa pessoa.
+      </li>
+      <li>
+        <strong>O Google quer entregar a melhor resposta.</strong> Todo o SEO se
+        resume a ser, de forma comprovável, a melhor resposta para uma busca.
+      </li>
+    </ul>
+
+    <h2 id="como-surgiu-o-seo-e-sua-historia">
+      Como surgiu o SEO e sua história
+    </h2>
+
+    <h3>Antes do Google: a web e o surgimento dos primeiros motores de busca (1990 a 1995)</h3>
+    <p>
+      Para existir SEO, primeiro precisou existir as buscas. Com a web crescendo,
+      surgiu o problema de encontrar as coisas.
+    </p>
+    <ul>
+      <li>
+        <strong>1990, Archie:</strong> criado por{" "}
+        <a href="https://en.wikipedia.org/wiki/Alan_Emtage" target="_blank" rel="noopener">Alan Emtage</a>,
+        na{" "}
+        <a href="https://www.mcgill.ca/" target="_blank" rel="noopener">Universidade McGill</a>{" "}
+        (Canadá), é considerado o primeiro buscador. Ele ainda não buscava páginas
+        web, e sim arquivos em servidores FTP.
+      </li>
+      <li>
+        <strong>1991 a 1993:</strong> vêm o{" "}
+        <a href="https://en.wikipedia.org/wiki/Gopher_(protocol)" target="_blank" rel="noopener">Gopher</a>{" "}
+        e ferramentas associadas (
+        <a href="https://en.wikipedia.org/wiki/Veronica_(search_engine)" target="_blank" rel="noopener">Veronica</a>{" "}
+        e{" "}
+        <a href="https://en.wikipedia.org/wiki/Jughead_(search_engine)" target="_blank" rel="noopener">Jughead</a>),
+        além de diretórios como o{" "}
+        <a href="https://en.wikipedia.org/wiki/W3Catalog" target="_blank" rel="noopener">W3Catalog</a>{" "}
+        e o{" "}
+        <a href="https://en.wikipedia.org/wiki/Aliweb" target="_blank" rel="noopener">Aliweb</a>.
+      </li>
+      <li>
+        <strong>1993:</strong> surge o primeiro crawler (rastreador) da web, o{" "}
+        <a href="https://en.wikipedia.org/wiki/World_Wide_Web_Wanderer" target="_blank" rel="noopener">World Wide Web Wanderer</a>,
+        e o{" "}
+        <a href="https://en.wikipedia.org/wiki/JumpStation" target="_blank" rel="noopener">JumpStation</a>.
+      </li>
+      <li>
+        <strong>1994:</strong> surgem o{" "}
+        <a href="https://en.wikipedia.org/wiki/WebCrawler" target="_blank" rel="noopener">WebCrawler</a>{" "}
+        (um dos primeiros a indexar o texto completo das páginas), o{" "}
+        <a href="https://en.wikipedia.org/wiki/Lycos" target="_blank" rel="noopener">Lycos</a>,
+        o{" "}
+        <a href="https://en.wikipedia.org/wiki/Infoseek" target="_blank" rel="noopener">Infoseek</a>{" "}
+        e o{" "}
+        <a href="https://www.yahoo.com/" target="_blank" rel="noopener">Yahoo!</a>,
+        que começou como um diretório organizado por pessoas (criado por{" "}
+        <a href="https://en.wikipedia.org/wiki/Jerry_Yang" target="_blank" rel="noopener">Jerry Yang</a>{" "}
+        e{" "}
+        <a href="https://en.wikipedia.org/wiki/David_Filo" target="_blank" rel="noopener">David Filo</a>).
+      </li>
+      <li>
+        <strong>1995:</strong> lançamento do{" "}
+        <a href="https://en.wikipedia.org/wiki/AltaVista" target="_blank" rel="noopener">AltaVista</a>,
+        muito rápido e poderoso para a época.
+      </li>
+    </ul>
+    <p>
+      Nessa fase, os buscadores olhavam principalmente o conteúdo da própria
+      página: quantas vezes a palavra aparecia, o título e as meta tags.
+    </p>
+
+    <h3>O nascimento do SEO (meados dos anos 1990)</h3>
+    <p>
+      Os donos de sites perceberam que, se a posição nos resultados na busca
+      dependia do que estava escrito na página, bastava controlar essa escrita.
+      Assim nasceu a prática que no futuro os profissionais de SEO nomearam de
+      Black Hat, pois os próprios buscadores iriam penalizar estas práticas.
+    </p>
+    <ul>
+      <li>
+        Por volta de 1995 a 1997, webmasters já otimizavam páginas para aparecer
+        melhor.
+      </li>
+      <li>
+        Técnicas comuns da época: repetir a palavra-chave dezenas de vezes
+        (keyword stuffing), encher as meta tags de termos e esconder texto com a
+        mesma cor do fundo.
+      </li>
+      <li>
+        <strong>Origem do termo:</strong> a expressão "search engine optimization"
+        começou a circular por volta de 1997. A autoria é disputada: o jornalista{" "}
+        <a href="https://en.wikipedia.org/wiki/Danny_Sullivan_(technologist)" target="_blank" rel="noopener">Danny Sullivan</a>{" "}
+        investigou o assunto e indicou um uso em 1997, mas profissionais como{" "}
+        <a href="https://www.bruceclay.com/" target="_blank" rel="noopener">Bruce Clay</a>{" "}
+        também reivindicam ter usado o termo cedo. Por isso, o mais seguro é dizer
+        que a expressão se popularizou nessa época, sem cravar um único
+        "inventor".
+      </li>
+      <li>
+        <strong>1997:</strong> Danny Sullivan lança o{" "}
+        <a href="https://www.searchenginewatch.com/" target="_blank" rel="noopener">Search Engine Watch</a>,
+        um dos primeiros sites dedicados a explicar buscadores e SEO. Ele é
+        considerado uma das figuras fundadoras do setor, e o seu trabalho deu
+        origem a conferências como a Search Engine Strategies e, depois, a
+        veículos como o{" "}
+        <a href="https://searchengineland.com/" target="_blank" rel="noopener">Search Engine Land</a>.
+      </li>
+    </ul>
+
+    <h3>A virada: o Google e o PageRank (1996 a 2000)</h3>
+    <ul>
+      <li>
+        <strong>1996:</strong>{" "}
+        <a href="https://en.wikipedia.org/wiki/Larry_Page" target="_blank" rel="noopener">Larry Page</a>{" "}
+        e{" "}
+        <a href="https://en.wikipedia.org/wiki/Sergey_Brin" target="_blank" rel="noopener">Sergey Brin</a>,
+        na{" "}
+        <a href="https://www.stanford.edu/" target="_blank" rel="noopener">Universidade Stanford</a>,
+        desenvolvem o projeto BackRub, que analisava os links entre páginas.
+      </li>
+      <li>
+        A ideia central era o algoritmo{" "}
+        <a href="https://en.wikipedia.org/wiki/PageRank" target="_blank" rel="noopener">PageRank</a>:
+        um link para uma página funciona como um "voto de confiança", e votos de
+        páginas importantes valem mais. Isso resolveu um grande problema, porque
+        não bastava mais "escrever bastante" a palavra-chave.
+      </li>
+      <li>
+        <strong>1998:</strong> o{" "}
+        <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>{" "}
+        é fundado (setembro), Page e Brin publicam o artigo{" "}
+        <a href="https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/" target="_blank" rel="noopener">"The Anatomy of a Large-Scale Hypertextual Web Search Engine"</a>,
+        que descrevia o sistema.
+      </li>
+      <li>
+        O Google rapidamente superou os concorrentes pela qualidade dos
+        resultados. Com isso, os links passaram a ser o centro do SEO, e nasceu o
+        link building.
+      </li>
+      <li>
+        <strong>2000:</strong> lançamento do Google AdWords (hoje{" "}
+        <a href="https://ads.google.com/" target="_blank" rel="noopener">Google Ads</a>),
+        que criou o modelo de anúncios por leilão e separou de vez o tráfego pago
+        do orgânico. Também surgiu a barra de ferramentas do Google com o PageRank
+        visível, que virou obsessão entre profissionais de SEO da época.
+      </li>
+    </ul>
+
+    <h3>A era da manipulação com Black Hat e das primeiras grandes atualizações (2000 a 2010)</h3>
+    <p>
+      Como os links nesta época ainda valiam muito, surgiram fazendas de
+      manipulação de links, troca excessiva de links, diretórios de baixa
+      qualidade e comentários de spam em blogs. O Google investiu pesado em
+      aprimoramento de algoritmos e respondeu com atualizações:
+    </p>
+    <ul>
+      <li>
+        <strong>2003, Florida:</strong> considerada a primeira grande atualização
+        que derrubou muitos sites que usavam técnicas agressivas, e um marco que
+        "assustou" o mercado.
+      </li>
+      <li>
+        <strong>2003, AdSense:</strong> possibilitou monetizar sites com anúncios
+        (veja o{" "}
+        <a href="https://adsense.google.com/" target="_blank" rel="noopener">Google AdSense</a>),
+        incentivando uma enxurrada de sites feitos só para ranquear e ganhar com
+        cliques.
+      </li>
+      <li>
+        <strong>2005, atributo nofollow:</strong> criado por Google, Yahoo e
+        Microsoft para combater spam de links em comentários. Nesse ano também
+        surgem o{" "}
+        <a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a>{" "}
+        e o suporte a sitemaps.
+      </li>
+      <li>
+        <strong>2005, Google no Brasil:</strong> o Google abre seu escritório no
+        país, e o mercado brasileiro de SEO e de agências cresce de forma
+        consistente a partir daí.
+      </li>
+      <li>
+        <strong>2007, Universal Search:</strong> o Google passa a misturar
+        imagens, vídeos, notícias e mapas aos resultados da pesquisa.
+      </li>
+      <li>
+        <strong>2009:</strong> lançamento do{" "}
+        <a href="https://www.bing.com/" target="_blank" rel="noopener">Bing</a>, da{" "}
+        <a href="https://www.microsoft.com/" target="_blank" rel="noopener">Microsoft</a>,
+        substituindo o{" "}
+        <a href="https://en.wikipedia.org/wiki/Windows_Live_Search" target="_blank" rel="noopener">Live Search</a>.
+        No mesmo período, o Yahoo passa a usar a mesma tecnologia do Bing.
+      </li>
+    </ul>
+
+    <h3>Os primeiros livros sobre SEO e referências</h3>
+    <p>
+      O SEO começou a ser ensinado por sites e fóruns, e só depois ganhou livros.
+      Algumas obras importantes e conhecidas, em ordem aproximada:
+    </p>
+    <ul>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=Search+Engine+Visibility+Shari+Thurow" target="_blank" rel="noopener">Search Engine Visibility</a>,
+        de Shari Thurow (2002): uma das primeiras obras dedicadas ao tema, com
+        foco em visibilidade e usabilidade.
+      </li>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=Search+Engine+Optimization+For+Dummies+Peter+Kent" target="_blank" rel="noopener">Search Engine Optimization For Dummies</a>,
+        de Peter Kent (2003): uma das introduções mais populares da época.
+      </li>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=Search+Engine+Marketing+Inc+Mike+Moran+Bill+Hunt" target="_blank" rel="noopener">Search Engine Marketing, Inc.</a>,
+        de Mike Moran e Bill Hunt (2005): visão ampla de marketing em buscadores.
+      </li>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=Search+Engine+Optimization+An+Hour+a+Day" target="_blank" rel="noopener">Search Engine Optimization: An Hour a Day</a>,
+        de Jennifer Grappone e Gradiva Couzin (2006): abordagem prática, passo a
+        passo.
+      </li>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=The+Art+of+SEO+Eric+Enge" target="_blank" rel="noopener">The Art of SEO</a>,
+        de{" "}
+        <a href="https://www.stonetemple.com/" target="_blank" rel="noopener">Eric Enge</a>,{" "}
+        <a href="https://www.stephanspencer.com/" target="_blank" rel="noopener">Stephan Spencer</a>,{" "}
+        <a href="https://sparktoro.com/about" target="_blank" rel="noopener">Rand Fishkin</a>{" "}
+        e Jessie Stricchiola (primeira edição em 2009, pela O'Reilly): considerado
+        um dos livros de referência do setor, atualizado em edições posteriores.
+      </li>
+      <li>
+        <a href="https://www.amazon.com.br/s?k=Search+Engine+Optimization+Secrets+Danny+Dover" target="_blank" rel="noopener">Search Engine Optimization Secrets</a>,
+        de Danny Dover (2011): popularizou o tema com linguagem acessível.
+      </li>
+    </ul>
+    <p>Outras referências do mercado de SEO importantes:</p>
+    <ul>
+      <li>
+        <a href="https://moz.com/" target="_blank" rel="noopener">Moz</a>: fundada
+        por{" "}
+        <a href="https://sparktoro.com/about" target="_blank" rel="noopener">Rand Fishkin</a>{" "}
+        e{" "}
+        <a href="https://www.linkedin.com/in/gillianmuessig/" target="_blank" rel="noopener">Gillian Muessig</a>{" "}
+        (começou como SEOmoz, em 2004), com o{" "}
+        <a href="https://moz.com/beginners-guide-to-seo" target="_blank" rel="noopener">Beginner's Guide to SEO</a>,
+        material gratuito muito usado por iniciantes.
+      </li>
+      <li>
+        <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">Google SEO Starter Guide</a>{" "}
+        (Guia de Introdução ao SEO), publicado pelo próprio Google a partir de
+        2008.
+      </li>
+      <li>
+        <a href="https://searchengineland.com/" target="_blank" rel="noopener">Search Engine Land</a>,{" "}
+        <a href="https://www.searchenginejournal.com/" target="_blank" rel="noopener">Search Engine Journal</a>{" "}
+        e{" "}
+        <a href="https://www.seroundtable.com/" target="_blank" rel="noopener">Search Engine Roundtable</a>,
+        veículos que acompanham o mercado.
+      </li>
+    </ul>
+
+    <h3>A era da qualidade e da produção de conteúdo (2011 a 2018)</h3>
+    <p>
+      O Google passou a combater de forma mais pesada a manipulação e a premiar
+      conteúdo útil e relevante.
+    </p>
+    <ul>
+      <li>
+        <strong>2011, Panda:</strong> penaliza conteúdo raso, duplicado e de
+        baixa qualidade.
+      </li>
+      <li>
+        <strong>2012, Penguin:</strong> penaliza fazenda de links, links
+        artificiais e manipulação de âncoras.
+      </li>
+      <li>
+        <strong>2013, Hummingbird:</strong> o Google passa a entender melhor o
+        significado da busca, e não só as palavras exatas. Impulsiona a busca por
+        voz e conversacional.
+      </li>
+      <li>
+        <strong>2015, "Mobilegeddon":</strong> a compatibilidade com celular passa
+        a pesar no ranqueamento mobile.
+      </li>
+      <li>
+        <strong>2015, RankBrain:</strong> uso de aprendizado de máquina para
+        interpretar buscas inéditas.
+      </li>
+      <li>
+        <strong>2018:</strong> início do mobile-first indexing, em que o Google
+        passa a usar principalmente a versão mobile como referência.
+      </li>
+    </ul>
+    <p>
+      Nessa fase o SEO deixa de ser "truque técnico com manipulações" e passa a
+      ser estratégia de marca, conteúdo e experiência.
+    </p>
+
+    <h3>A era da linguagem natural, experiência e IA (2019 até hoje)</h3>
+    <ul>
+      <li>
+        <strong>2019, BERT:</strong> melhora a compreensão de linguagem natural
+        nas buscas.
+      </li>
+      <li>
+        <strong>2021, MUM e Page Experience:</strong> o Google passa a considerar
+        os{" "}
+        <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">Core Web Vitals</a>{" "}
+        (experiência de página) e anuncia o MUM, modelo capaz de entender
+        informações em vários formatos e idiomas.
+      </li>
+      <li>
+        <strong>2022, Helpful Content:</strong> estímulo a conteúdo escrito para
+        pessoas, não para buscadores. Também em 2022, o E-A-T ganha um "E" de
+        Experience e vira E-E-A-T, e o Google Meu Negócio passa a se chamar{" "}
+        <a href="https://www.google.com/intl/pt-BR/business/" target="_blank" rel="noopener">Perfil da Empresa no Google</a>.
+      </li>
+      <li>
+        <strong>2023 em diante, IA generativa:</strong> com o avanço do{" "}
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>{" "}
+        e de outras ferramentas, o Google passa a testar e lançar respostas
+        geradas por IA nos resultados (como os AI Overviews), e surgem os
+        conceitos de GEO e AEO.
+      </li>
+    </ul>
+    <p>
+      O mercado de SEO continua mudando muito rápido, então vale acompanhar
+      fontes atualizadas para os acontecimentos mais recentes.
+    </p>
+
+    <h3>Linha do tempo da história do SEO resumida</h3>
+    <div class="article-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ano</th>
+            <th scope="col">Marco</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1990</th><td>Archie, o primeiro buscador</td></tr>
+          <tr><th scope="row">1994</th><td>WebCrawler, Lycos e Yahoo!</td></tr>
+          <tr><th scope="row">1995</th><td>AltaVista</td></tr>
+          <tr><th scope="row">1996</th><td>Início do BackRub (Page e Brin)</td></tr>
+          <tr><th scope="row">1997</th><td>Termo "SEO" se populariza; Search Engine Watch</td></tr>
+          <tr><th scope="row">1998</th><td>Fundação do Google e o PageRank</td></tr>
+          <tr><th scope="row">2000</th><td>Lançamento do AdWords (links patrocinados)</td></tr>
+          <tr><th scope="row">2003</th><td>Atualização Florida; AdSense</td></tr>
+          <tr><th scope="row">2005</th><td>Nofollow, Google Analytics e sitemaps; Google no Brasil</td></tr>
+          <tr><th scope="row">2009</th><td>Bing; primeira edição de The Art of SEO</td></tr>
+          <tr><th scope="row">2011</th><td>Panda</td></tr>
+          <tr><th scope="row">2012</th><td>Penguin</td></tr>
+          <tr><th scope="row">2013</th><td>Hummingbird</td></tr>
+          <tr><th scope="row">2015</th><td>Mobilegeddon e RankBrain</td></tr>
+          <tr><th scope="row">2018</th><td>Mobile-first indexing</td></tr>
+          <tr><th scope="row">2019</th><td>BERT</td></tr>
+          <tr><th scope="row">2021</th><td>Core Web Vitals e MUM</td></tr>
+          <tr><th scope="row">2022</th><td>Helpful Content e E-E-A-T</td></tr>
+          <tr><th scope="row">2023 em diante</th><td>IA generativa nas buscas (GEO e AEO)</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+    <h3>O que essa história ensina</h3>
+    <ul>
+      <li>
+        Todo atalho e brechas acabam sendo fechados com penalizações. Keyword stuffing, fazendas de links e
+        conteúdo raso funcionaram por um tempo e depois foram punidos.
+      </li>
+      <li>
+        O objetivo do Google nunca mudou: entregar a melhor resposta ao usuário.
+        O que muda é a forma de medir isso.
+      </li>
+      <li>
+        O SEO evoluiu de técnica para estratégia: de "enganar o robô" para
+        construir conteúdo relevante, autoridade e experiência.
+      </li>
+      <li>
+        Quem se esforça, estuda, e dispõe várias horas ou dias para produzir conteúdos com foco em qualidade, sofre menos a cada nova atualização e é recompensado pelo Google.
+      </li>
+    </ul>
+
+    <h2 id="como-os-buscadores-online-funcionam">
+      Como os buscadores online funcionam
+    </h2>
+    <p>
+      Entender o funcionamento dos buscadores web como{" "}
+      <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>,{" "}
+      <a href="https://www.bing.com/" target="_blank" rel="noopener">Bing</a>,{" "}
+      <a href="https://www.yahoo.com/" target="_blank" rel="noopener">Yahoo!</a>,{" "}
+      <a href="https://yandex.com/" target="_blank" rel="noopener">Yandex</a>,{" "}
+      <a href="https://duckduckgo.com/" target="_blank" rel="noopener">DuckDuckGo</a>{" "}
+      e{" "}
+      <a href="https://www.baidu.com/" target="_blank" rel="noopener">Baidu</a> é
+      a base do SEO. Eles operam em três etapas:
+    </p>
+
+    <h3>2.1 Rastreamento (crawling)</h3>
+    <p>
+      Robôs chamados de crawlers (o do Google é o{" "}
+      <a href="https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers" target="_blank" rel="noopener">Googlebot</a>)
+      percorrem toda a internet, seguindo os links de página em página. Se o robô
+      não consegue acessar uma página, ela nem entra em seu banco de dados.
+      Fatores que influenciam:
+    </p>
+    <ul>
+      <li>links internos e externos que levam até a página;</li>
+      <li>
+        o arquivo{" "}
+        <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">robots.txt</a>,
+        que orienta o que pode ou não ser rastreado;
+      </li>
+      <li>
+        o{" "}
+        <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">sitemap.xml</a>,
+        uma lista das páginas que você quer que o Google conheça;
+      </li>
+      <li>velocidade e estabilidade do servidor.</li>
+    </ul>
+
+    <h3>2.2 Indexação (indexing)</h3>
+    <p>
+      Depois de rastrear, o Google analisa o conteúdo (texto, imagens, vídeos,
+      dados estruturados) e decide se armazena a página no seu índice, uma enorme
+      base de dados. Páginas duplicadas, de baixa qualidade ou bloqueadas (por
+      exemplo, com a tag{" "}
+      <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener">noindex</a>)
+      podem ficar de fora.
+    </p>
+
+    <h3>2.3 Ranqueamento (ranking)</h3>
+    <p>
+      Quando alguém pesquisa, o Google consulta o índice e ordena as páginas
+      usando centenas de algoritmos. Ele considera, entre outros:
+    </p>
+    <ul>
+      <li>relevância do conteúdo para a busca;</li>
+      <li>intenção do usuário;</li>
+      <li>qualidade e autoridade do site;</li>
+      <li>experiência na página (velocidade, usabilidade no celular);</li>
+      <li>localização e contexto da pessoa;</li>
+      <li>personalização e histórico.</li>
+    </ul>
+    <p>
+      O algoritmo exato é secreto e está sempre atualizando. Por isso, o bom SEO
+      é construir qualidade natural, e não ficar tentando "enganar" o sistema.
+    </p>
+
+    <h2 id="os-pilares-do-seo">Os pilares do SEO</h2>
+
+    <h3>3.1 SEO técnico</h3>
+    <p>
+      Garante que o site possa ser rastreado, indexado e usado sem obstáculos.
+      Inclui:
+    </p>
+    <ul>
+      <li>Velocidade de carregamento e desempenho;</li>
+      <li>
+        Versão mobile bem feita (o Google usa a versão mobile como referência
+        principal);
+      </li>
+      <li>HTTPS (segurança);</li>
+      <li>Estrutura de URLs limpas e lógicas;</li>
+      <li>Sitemap e robots.txt corretos;</li>
+      <li>
+        Dados estruturados (<a href="https://schema.org/" target="_blank" rel="noopener">Schema</a>),
+        que ajudam o Google a entender o conteúdo (avaliações, FAQ, produtos,
+        empresa local);
+      </li>
+      <li>Tags canônicas, para evitar conteúdo duplicado;</li>
+      <li>Redirecionamentos (301) bem configurados e correção de erros 404;</li>
+      <li>
+        <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">Core Web Vitals</a>,
+        métricas de experiência: carregamento do conteúdo principal (LCP),
+        responsividade (INP) e estabilidade visual (CLS).
+      </li>
+    </ul>
+
+    <h3>3.2 SEO on-page (dentro da página)</h3>
+    <p>
+      É a otimização do código e conteúdo que está nas páginas do site:
+    </p>
+    <ul>
+      <li>
+        <strong>Title tag</strong> (título que aparece no Google): deve conter a
+        palavra-chave e despertar o clique;
+      </li>
+      <li>
+        <strong>Meta description:</strong> resumo que influencia o clique, embora
+        não seja fator direto de ranqueamento;
+      </li>
+      <li>
+        <strong>Headings (H1, H2, H3):</strong> organizam o conteúdo de forma
+        hierárquica;
+      </li>
+      <li>Conteúdo completo, claro e que responda à intenção da busca;</li>
+      <li>Palavras-chave e termos relacionados usados de forma natural;</li>
+      <li>
+        Imagens otimizadas, com nome de arquivo, texto alternativo (alt) e peso
+        adequado;
+      </li>
+      <li>
+        Links internos, que organizam conteúdo, criam autoridade e ajudam na
+        navegação;
+      </li>
+      <li>Chamadas para ação (CTA) claras.</li>
+    </ul>
+
+    <h3>3.3 SEO off-page (fora do site)</h3>
+    <p>Sinais externos que mostram ao Google que seu site é confiável:</p>
+    <ul>
+      <li>
+        <strong>Backlinks legítimos:</strong> links de outros sites relevantes
+        para o seu. Funcionam como "votos de confiança". Qualidade importa muito
+        mais que quantidade: um link de um portal relevante com mais de 10 anos
+        vale muito mais que dezenas de sites aleatórios;
+      </li>
+      <li>Menções à marca na internet;</li>
+      <li>
+        Presença e reputação em redes sociais, diretórios e veículos do seu
+        segmento;
+      </li>
+      <li>Avaliações de clientes.</li>
+    </ul>
+
+    <h3>3.4 SEO de conteúdo</h3>
+    <p>
+      O coração da estratégia. Envolve planejar, produzir e atualizar conteúdos
+      que atendam às dúvidas do público em cada etapa da jornada de compra.
+      Inclui artigos de blog, páginas de serviço, guias, comparativos, estudos de
+      caso, vídeos e FAQs.
+    </p>
+
+    <h3>3.5 SEO local/regional</h3>
+    <p>
+      Voltado a negócios com endereço fixo, que atendem uma região (lojas,
+      clínicas, escritórios, prestadores de serviço). Foca em aparecer no mapa do
+      Google e em buscas como "perto de mim". Pontos principais:
+    </p>
+    <ul>
+      <li>
+        <a href="https://www.google.com/intl/pt-BR/business/" target="_blank" rel="noopener">Perfil da Empresa no Google</a>{" "}
+        completo e atualizado (antigo Google Meu Negócio);
+      </li>
+      <li>
+        consistência de informações como nome, endereço e telefone (NAP) iguais
+        em todos os lugares;
+      </li>
+      <li>avaliações e respostas a elas;</li>
+      <li>conteúdo e páginas com foco geográfico;</li>
+      <li>citações em diretórios locais.</li>
+    </ul>
+
+    <h2 id="pesquisa-de-palavras-chave">Pesquisa de palavras-chave</h2>
+    <p>
+      Palavra-chave é o termo que as pessoas digitam na caixa de pesquisa nos buscadores. A pesquisa
+      de palavras-chave é a etapa que define o que otimizar.
+    </p>
+
+    <h3>4.1 O que analisar</h3>
+    <ul>
+      <li>Volume de busca: quantas pessoas pesquisam por mês;</li>
+      <li>Dificuldade (concorrência): quão difícil é ranquear;</li>
+      <li>Intenção de busca: o que a pessoa quer de fato;</li>
+      <li>Valor para o negócio: a palavra atrai gente com potencial de compra?</li>
+    </ul>
+
+    <h3>4.2 Tipos de palavra-chave</h3>
+    <ul>
+      <li>
+        <strong>Head tail:</strong> curtas e genéricas ("SEO"). Alto volume, alta
+        concorrência, alta dificuldade e baixa conversão.
+      </li>
+      <li>
+        <strong>Torso (middle tail):</strong> intermediárias ("agência de SEO").
+      </li>
+      <li>
+        <strong>Long tail:</strong> específicas ("quanto custa reforma completa de apartamento"). Menos volume, menos concorrência e maior taxa de
+        conversão.
+      </li>
+    </ul>
+
+    <h3>4.3 Intenção de busca</h3>
+    <p>
+      É um dos conceitos mais importantes do SEO. As buscas se dividem, em geral,
+      em:
+    </p>
+    <ul>
+      <li>
+        <strong>Informacional:</strong> a pessoa quer aprender algo ("o que é
+        SEO");
+      </li>
+      <li>
+        <strong>Navegacional:</strong> quer chegar a um site específico
+        ("otimização de sites Criasiteseo");
+      </li>
+      <li>
+        <strong>Comercial (investigação):</strong> está comparando ("melhor
+        agência de SEO");
+      </li>
+      <li>
+        <strong>Transacional:</strong> quer comprar ou contratar ("contratar
+        serviço de SEO").
+      </li>
+    </ul>
+    <p>
+      Um conteúdo só ranqueia bem se entregar o formato que o Google identifica
+      como ideal para aquela intenção de busca. Se todos os resultados da
+      primeira página são listas e você escreve um texto institucional,
+      dificilmente vai ranquear.
+    </p>
+
+    <h2 id="autoridade-e-confianca-e-e-a-t">
+      Autoridade e confiança: E-E-A-T
+    </h2>
+    <p>
+      O Google orienta seus algoritmos, para verificação da qualidade do site
+      pelo conceito chamado <strong>E-E-A-T</strong>:
+    </p>
+    <ul>
+      <li>
+        <strong>Experience (experiência):</strong> o autor vivenciou o assunto na
+        prática?
+      </li>
+      <li>
+        <strong>Expertise (especialização):</strong> tem conhecimento comprovado?
+      </li>
+      <li>
+        <strong>Authoritativeness (autoridade):</strong> é referência reconhecida
+        no tema?
+      </li>
+      <li>
+        <strong>Trustworthiness (confiança):</strong> o site é seguro, transparente
+        e honesto?
+      </li>
+    </ul>
+    <p>
+      Não é um fator de posicionamento isolado, mas um conjunto de critérios que
+      orienta como o Google avalia qualidade. É especialmente crítico em temas{" "}
+      <strong>YMYL</strong> (Your Money or Your Life): saúde, finanças, direito e
+      segurança, em que informação errada pode causar dano real. Como reforçar na
+      prática:
+    </p>
+    <ul>
+      <li>autor identificado, com mini-biografia e credenciais;</li>
+      <li>página "Sobre" e contatos claros;</li>
+      <li>depoimentos, cases e dados reais;</li>
+      <li>fontes citadas e conteúdo atualizado;</li>
+      <li>política de privacidade e informações da empresa visíveis.</li>
+    </ul>
+
+    <h2 id="metricas-e-ferramentas">Métricas e ferramentas</h2>
+
+    <h3>6.1 Principais métricas</h3>
+    <ul>
+      <li>Tráfego orgânico: visitas vindas de busca não paga;</li>
+      <li>Impressões e cliques (Search Console);</li>
+      <li>CTR (taxa de cliques): cliques ÷ impressões;</li>
+      <li>Posição média das palavras-chave;</li>
+      <li>Taxa de conversão: visitantes que viram contatos ou clientes;</li>
+      <li>Páginas indexadas e erros de rastreamento;</li>
+      <li>Backlinks e domínios de referência;</li>
+      <li>
+        Resultado de negócio: orçamentos, ligações, vendas e receita atribuídos
+        ao orgânico.
+      </li>
+    </ul>
+
+    <h3>6.2 Ferramentas essenciais</h3>
+    <ul>
+      <li>
+        <strong>
+          <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener">Google Search Console</a>
+          (gratuita):
+        </strong>{" "}
+        mostra como o Google vê seu site, as buscas que geram impressões e
+        cliques, e erros de indexação. É a ferramenta mais importante;
+      </li>
+      <li>
+        <strong>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics 4</a>:
+        </strong>{" "}
+        comportamento e conversões dos visitantes;
+      </li>
+      <li>
+        <strong>
+          <a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends</a>:
+        </strong>{" "}
+        tendências de busca;
+      </li>
+      <li>
+        <strong>
+          <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a>:
+        </strong>{" "}
+        desempenho e Core Web Vitals;
+      </li>
+      <li>
+        <strong>
+          <a href="https://www.semrush.com/" target="_blank" rel="noopener">Semrush</a>,
+          <a href="https://ahrefs.com/" target="_blank" rel="noopener"> Ahrefs</a> e
+          <a href="https://moz.com/" target="_blank" rel="noopener"> Moz</a>:
+        </strong>{" "}
+        palavras-chave, concorrência e backlinks (pagas);
+      </li>
+      <li>
+        <strong>
+          <a href="https://www.screamingfrog.co.uk/" target="_blank" rel="noopener">Screaming Frog</a>:
+        </strong>{" "}
+        auditoria técnica do site;
+      </li>
+      <li>
+        <strong>
+          <a href="https://ads.google.com/home/tools/keyword-planner/" target="_blank" rel="noopener">Google Keyword Planner</a>:
+        </strong>{" "}
+        volume de busca (vinculado ao Google Ads).
+      </li>
+    </ul>
+
+    <h2 id="algoritmos-e-atualizacoes">Algoritmos e atualizações</h2>
+    <p>
+      O Google faz milhares de ajustes por ano e algumas atualizações maiores
+      (core updates) várias vezes ao ano. Marcos históricos conhecidos:
+    </p>
+    <ul>
+      <li>
+        <strong>Panda:</strong> combate conteúdo fraco e duplicado;
+      </li>
+      <li>
+        <strong>Penguin:</strong> penaliza links artificiais;
+      </li>
+      <li>
+        <strong>Hummingbird e RankBrain:</strong> foco no significado da busca, não
+        só em palavras exatas;
+      </li>
+      <li>
+        <strong>BERT e MUM:</strong> compreensão avançada de linguagem natural;
+      </li>
+      <li>
+        <strong>Helpful Content:</strong> valoriza conteúdo feito para pessoas, e
+        não para buscadores.
+      </li>
+    </ul>
+    <p>
+      A lição é constante: o Google evolui para premiar conteúdo útil, confiável
+      e com boa experiência, e punir manipulação. Sites construídos com base
+      sólida sofrem menos com as oscilações.
+    </p>
+
+    <h2 id="tecnicas-de-seo-white-hat-black-hat-e-gray-hat">
+      Técnicas de SEO white hat, black hat e gray hat
+    </h2>
+    <ul>
+      <li>
+        <strong>White hat:</strong> técnicas de SEO que seguem as diretrizes do
+        Google, como conteúdo útil, boa estrutura, links conquistados
+        naturalmente. Resultado mais lento, porém sustentável.
+      </li>
+      <li>
+        <strong>Black hat:</strong> tentativas de manipular o ranqueamento, como
+        compra de links em massa, cloaking (mostrar conteúdo diferente ao robô e
+        ao usuário), textos copiados ou gerados por IA, repetição abusiva de
+        palavras-chave (keyword stuffing) e redes de sites falsos (PBN). Práticas
+        que ativam o alerta para revisão com penalização manual ou algorítmica,
+        que pode derrubar o site permanentemente.
+      </li>
+      <li>
+        <strong>Gray hat:</strong> zona cinzenta, com práticas que não são
+        claramente proibidas mas carregam riscos reais de punições.
+      </li>
+    </ul>
+
+    <h2 id="seo-x-google-ads-sem">SEO x Google Ads (SEM)</h2>
+    <div class="article-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Critério</th>
+            <th scope="col">SEO</th>
+            <th scope="col">Google Ads</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Natureza</th>
+            <td>Orgânico (sem custos com publicidade)</td>
+            <td>Pago</td>
+          </tr>
+          <tr>
+            <th scope="row">Custo por clique</th>
+            <td>Não há</td>
+            <td>Paga-se a cada clique</td>
+          </tr>
+          <tr>
+            <th scope="row">Tempo para resultado</th>
+            <td>Médio e longo prazo</td>
+            <td>Imediato</td>
+          </tr>
+          <tr>
+            <th scope="row">Duração</th>
+            <td>Tende a ser duradouro se bem construído e mantido</td>
+            <td>Desaparece quando o saldo de crédito da plataforma Ads acaba</td>
+          </tr>
+          <tr>
+            <th scope="row">Confiança do usuário</th>
+            <td>Em geral maior</td>
+            <td>Marcado como "Patrocinado"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>SEM</strong> (Search Engine Marketing) é o termo mais amplo, que
+      engloba SEO e anúncios pagos. As duas frentes se complementam: anúncios dão
+      velocidade e dados, o SEO constrói um ativo duradouro e reduz a dependência
+      de mídia paga.
+    </p>
+
+    <h2 id="o-seo-moderno-e-as-novas-formas-de-busca">
+      O SEO moderno e as novas formas de busca
+    </h2>
+    <p>
+      As buscas estão mudando. Hoje, além dos "dez links azuis", existem:
+    </p>
+    <ul>
+      <li>
+        Resultados enriquecidos (rich results), como estrelas de avaliação,
+        perguntas e respostas e mapas;
+      </li>
+      <li>
+        Respostas geradas por IA dentro do próprio Google e em assistentes como{" "}
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>,{" "}
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>{" "}
+        e{" "}
+        <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a>;
+      </li>
+      <li>Busca por voz e por imagem;</li>
+      <li>
+        Buscas em redes e plataformas (
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>,{" "}
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>,{" "}
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>,
+        marketplaces).
+      </li>
+    </ul>
+    <p>
+      Isso deu origem a novos termos como <strong>GEO</strong> (Generative Engine
+      Optimization) e <strong>AEO</strong> (Answer Engine Optimization): adaptar o
+      conteúdo do seu site para ser citado pelas IAs e usado como fonte por
+      mecanismos de resposta. Na prática, os fundamentos continuam os mesmos:
+      conteúdo claro, correto, bem estruturado, com autoridade e marca forte.
+      Respostas diretas no início do texto, dados bem estruturados e reputação
+      ajudam em todos os cenários. Como esse campo muda rápido, vale sempre
+      acompanhar fontes atualizadas.
+    </p>
+
+    <h2 id="o-que-e-spam-score-no-seo">O que é Spam Score no SEO?</h2>
+    <p>
+      O Spam Score (Pontuação de Spam) é uma métrica de SEO desenvolvida pela
+      plataforma{" "}
+      <a href="https://moz.com/" target="_blank" rel="noopener">Moz</a> que indica
+      a porcentagem de sites com características semelhantes ao seu que foram
+      penalizados ou banidos pelo Google.
+    </p>
+
+    <h2 id="o-que-e-da-domain-authority-e-pa-page-authority">
+      O que é DA (Domain Authority) e PA (Page Authority)?
+    </h2>
+    <p>
+      DA e PA são métricas de SEO criadas pela empresa{" "}
+      <a href="https://moz.com/" target="_blank" rel="noopener">Moz</a> para
+      prever a capacidade de um site ou página em aparecer nos primeiros
+      resultados da pesquisa nos mecanismos de busca. Ambas variam em uma escala
+      logarítmica de 1 a 100 (quanto maior a nota, maior o potencial de
+      ranqueamento).
+    </p>
+    <h3>Diferença entre DA e PA</h3>
+    <div class="article-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Métrica</th>
+            <th scope="col">Sigla</th>
+            <th scope="col">O que avalia</th>
+            <th scope="col">Foco principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Domain Authority</th>
+            <td>DA</td>
+            <td>
+              A força e relevância do domínio inteiro (ex.: seusite.com.br)
+            </td>
+            <td>
+              Quantidade e qualidade total de links apontando para todo o site
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Page Authority</th>
+            <td>PA</td>
+            <td>
+              O potencial de ranqueamento de uma única página específica (ex.:
+              seusite.com.br/artigo-x)
+            </td>
+            <td>
+              Links externos e internos que apontam diretamente para aquela URL
+              específica
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Pontos importantes sobre essas métricas</h3>
+    <ul>
+      <li>
+        <strong>Não são fatores oficiais do Google.</strong> O Google não utiliza
+        DA ou PA em seu algoritmo. Elas servem como um termômetro comparativo
+        criado por ferramentas terceiras no mercado de SEO para estimar como o
+        Google enxerga a autoridade de um site frente aos concorrentes.
+      </li>
+      <li>
+        <strong>Escala logarítmica.</strong> É muito mais fácil sair de uma
+        pontuação 10 para 20 do que ir de 70 para 80. Grandes portais de notícias
+        e redes sociais costumam ter notas acima de 80 ou 90.
+      </li>
+      <li>
+        <strong>Uso prático.</strong> Profissionais de marketing e SEO usam essas
+        notas para analisar a força da concorrência em uma palavra-chave e para
+        avaliar a qualidade de sites parceiros antes de traçar estratégias mais
+        complexas de SEO.
+      </li>
+    </ul>
+
+    <h2 id="o-que-e-trust-flow-tf-e-citation-flow-cf">
+      O que é Trust Flow (TF) e Citation Flow (CF)?
+    </h2>
+    <p>
+      Criados pela{" "}
+      <a href="https://majestic.com/" target="_blank" rel="noopener">Majestic</a>,
+      TF e CF são duas métricas (de 0 a 100) para avaliar o perfil de backlinks de
+      um site ou URL: o TF mede a qualidade/confiança dos links recebidos e o CF
+      mede o volume/popularidade dessas citações. Na prática, elas funcionam como
+      um termômetro de terceiros para ajudar em auditorias e link building — não
+      são fatores diretos de ranqueamento do Google.
+    </p>
+    <h3>Como cada métrica funciona</h3>
+    <ul>
+      <li>
+        <strong>Trust Flow (TF — Fluxo de Confiança):</strong> avalia o peso e a
+        proximidade de domínios confiáveis que apontam para a página
+        (considerando links internos e externos, e ficando mais difícil de subir
+        conforme se aproxima de 100). Há também o recorte temático (Topical
+        Trust Flow), que categoriza a confiança por nicho.
+      </li>
+      <li>
+        <strong>Citation Flow (CF — Fluxo de Citação):</strong> reflete o volume e
+        a influência bruta dos links que chegam ao site, sem filtrar sozinho se
+        eles vêm de fontes realmente sérias.
+      </li>
+    </ul>
+    <h3>Relação TF/CF e uso prático</h3>
+    <p>Olhar os dois números juntos importa mais do que mirar um valor isolado:</p>
+    <ul>
+      <li>
+        <strong>Proporção saudável:</strong> uma relação equilibrada (próxima ou
+        com TF acompanhando bem o CF) costuma indicar um perfil mais limpo.
+      </li>
+      <li>
+        <strong>Sinal de alerta:</strong> quando o CF é bem maior que o TF (por
+        exemplo, TF muito baixo para um CF alto), isso costuma sugerir excesso de
+        links fracos, irrelevantes ou de spam.
+      </li>
+      <li>
+        <strong>Comparação com o PageRank:</strong> o antigo PageRank público do
+        Google foi descontinuado em 2016; TF e CF ocuparam parte do espaço de
+        leitura rápida de links em ferramentas de mercado, mas continuam sendo
+        estimativas da Majestic.
+      </li>
+    </ul>
+
+    <h2 id="como-funciona-um-projeto-de-seo-passo-a-passo">
+      Como funciona um projeto de SEO (passo a passo)
+    </h2>
+    <ol>
+      <li>
+        <strong>Diagnóstico:</strong> auditoria técnica, análise de conteúdo,
+        concorrência e situação atual.
+      </li>
+      <li><strong>Estudo da concorrência.</strong></li>
+      <li>
+        <strong>Planejamento:</strong> objetivos, público, palavras-chave
+        prioritárias e cronograma.
+      </li>
+      <li>
+        <strong>Correções técnicas:</strong> velocidade, mobile, indexação,
+        estrutura.
+      </li>
+      <li>
+        <strong>Otimização on-page:</strong> títulos, descrições, headings, textos
+        e links internos.
+      </li>
+      <li>
+        <strong>Produção de conteúdo:</strong> páginas de serviço, artigos e
+        materiais de apoio.
+      </li>
+      <li>
+        <strong>Construção de autoridade:</strong> links, menções, reputação e SEO
+        local.
+      </li>
+      <li>
+        <strong>Monitoramento e relatórios:</strong> acompanhamento mensal de
+        métricas.
+      </li>
+      <li>
+        <strong>Otimização contínua:</strong> ajustes com base nos dados. SEO nunca
+        está "terminado".
+      </li>
+    </ol>
+
+    <h2 id="mitos-comuns-do-mercado-de-seo">
+      Mitos comuns espalhados no mercado de SEO
+    </h2>
+    <ul>
+      <li>
+        <strong>"SEO é só colocar palavras-chave."</strong> Falso. Palavra-chave é
+        uma parte pequena. Conteúdo, técnica, autoridade e experiência do usuário
+        pesam muito mais.
+      </li>
+      <li>
+        <strong>"Dá para garantir o primeiro lugar rapidinho na SERP."</strong>
+        Falso. Ninguém controla o algoritmo.
+      </li>
+      <li>
+        <strong>"SEO dá resultado em poucos dias."</strong> Falso. Em geral leva
+        meses, ou semanas no mínimo (depende da concorrência).
+      </li>
+      <li>
+        <strong>"Quanto mais links melhor."</strong> Falso. Links ruins podem
+        prejudicar e aumentar a pontuação de spam score do domínio.
+      </li>
+      <li>
+        <strong>"SEO é feito uma vez só."</strong> Falso. É um processo contínuo,
+        porque concorrentes e algoritmo mudam.
+      </li>
+      <li>
+        <strong>"Quanto mais texto, melhor."</strong> Falso. O melhor texto é o
+        que resolve a dúvida de forma completa, e não o mais longo.
+      </li>
+      <li>
+        <strong>"Estar na primeira página garante mais vendas."</strong> Falso.
+        Depois do clique, entram design, oferta, comunicação e confiança.
+      </li>
+      <li>
+        <strong>"Anúncios pagos melhoram o ranking orgânico."</strong> Falso. São
+        sistemas independentes.
+      </li>
+    </ul>
+
+    <h2 id="glossario-rapido">Glossário rápido</h2>
+    <ul>
+      <li>
+        <strong>SERP:</strong> Search Engine Result Pages (página de resultados do
+        mecanismo de buscas).
+      </li>
+      <li><strong>Backlink:</strong> link de outro site para o seu.</li>
+      <li><strong>Anchor text:</strong> texto clicável de um link.</li>
+      <li>
+        <strong>Canonical:</strong> tag que indica a versão principal de uma
+        página.
+      </li>
+      <li><strong>Indexação:</strong> inclusão da página no índice do Google.</li>
+      <li><strong>CTR:</strong> taxa de cliques.</li>
+      <li>
+        <strong>Bounce rate / taxa de rejeição:</strong> visitas em que a pessoa
+        sai sem interagir (no GA4, o conceito foi reformulado como
+        "engajamento").
+      </li>
+      <li>
+        <strong>Domain Authority (DA):</strong> métrica de terceiros (Moz) que
+        estima a força de um domínio. Não é métrica do Google.
+      </li>
+      <li>
+        <strong>Featured snippet:</strong> resposta em destaque no topo da busca.
+      </li>
+      <li>
+        <strong>Core Web Vitals:</strong> métricas de experiência de página.
+      </li>
+      <li>
+        <strong>Schema markup:</strong> código que descreve o conteúdo ao Google.
+      </li>
+      <li>
+        <strong>Conteúdo evergreen:</strong> conteúdo perene, que continua
+        relevante ao longo do tempo.
+      </li>
+      <li>
+        <strong>Canibalização:</strong> duas páginas do mesmo site disputando a
+        mesma palavra-chave.
+      </li>
+    </ul>
+
+    <div class="article-cta">
+      <h2>Quer um site preparado para ranquear no Google?</h2>
+      <p>
+        Desenvolvemos sites rápidos, com <strong>SEO técnico</strong>,
+        <em>conteúdo otimizado</em> e estrutura pronta para os mecanismos de busca
+        e para as respostas de IA.
+      </p>
+      <a href="/orcamento/" class="btn btn--primary btn--md">
+        Solicitar orçamento <Icon name="arrow" class="ico-sm" />
+      </a>
+    </div>
+
+    <section id="faq" class="article-faq">
+      <h2 id="perguntas-frequentes">
+        Perguntas frequentes sobre SEO
+      </h2>
+      {faqs.map((faq, index) => (
+        <details class="toc-faq">
+          <summary>
+            {index + 1}. {faq.question}
+          </summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </section>
+  </div>
+  </article>
+</Layout>

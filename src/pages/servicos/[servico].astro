@@ -1,0 +1,207 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { servicePages } from '../../data/service-pages';
+import type { ServicePage } from '../../data/service-pages';
+
+interface Props {
+  service: ServicePage;
+}
+
+export function getStaticPaths() {
+  return servicePages.map((service) => ({
+    params: { servico: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<Layout variant="internal" title={service.title} description={service.description}>
+  <PageHero
+    eyebrow={`Serviços · ${service.title}`}
+    title={service.heroTitle}
+    accent={service.heroAccent}
+    text={service.intro}
+  />
+
+  <section class="section">
+    <div class="wrap-sm service-page">
+      <div class="service-summary">
+        <h2>{service.summaryHeading}</h2>
+        <p>{service.summary}</p>
+      </div>
+
+      <div class="service-feature-grid">
+        {service.features.map((feature) => (
+          <article class="service-feature">
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <section class="service-process" aria-labelledby="service-process-title">
+        <h2 id="service-process-title">Como funciona</h2>
+        <ol>
+          {service.steps.map((step, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="service-cta">
+        <div>
+          <p class="service-kicker">Vamos conversar</p>
+          <h2>{service.ctaHeading}</h2>
+          <p>Conte seus objetivos e receba uma recomendação adequada ao seu negócio.</p>
+        </div>
+        <a href="/orcamento/" class="btn btn--primary btn--md">
+          Solicitar orçamento <Icon name="arrow" class="ico-sm" />
+        </a>
+      </section>
+
+      <p class="service-back"><a href="/servicos/">← Conheça todos os serviços</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .service-page {
+    color: var(--cor-texto);
+  }
+
+  .service-summary {
+    max-width: 52rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .service-summary h2,
+  .service-process h2,
+  .service-cta h2 {
+    color: var(--cor-texto);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .service-summary p {
+    margin-top: 1rem;
+    color: var(--cor-texto-suave);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .service-feature-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .service-feature {
+    border: 1px solid var(--cor-borda);
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1.5rem;
+  }
+
+  .service-feature h3 {
+    color: var(--cor-texto);
+    font-size: 1.125rem;
+  }
+
+  .service-feature p {
+    margin-top: 0.75rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.65;
+  }
+
+  .service-process {
+    margin-top: 4rem;
+    border-top: 1px solid var(--cor-borda);
+    padding-top: 2.5rem;
+  }
+
+  .service-process ol {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-process li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .service-process li > span {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--areia);
+    color: var(--cobre-texto);
+    font-weight: 700;
+  }
+
+  .service-process li p {
+    padding-top: 0.35rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.6;
+  }
+
+  .service-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    border-radius: 1.5rem;
+    background: var(--areia-2);
+    padding: 1.5rem;
+  }
+
+  .service-cta > div > p:last-child {
+    margin-top: 0.75rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+  }
+
+  .service-kicker {
+    margin-bottom: 0.5rem;
+    color: var(--cor-primaria);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .service-back {
+    margin-top: 2rem;
+  }
+
+  .service-back a {
+    color: var(--cor-primaria);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .service-feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem;
+    }
+  }
+</style>

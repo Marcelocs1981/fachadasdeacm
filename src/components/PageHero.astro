@@ -1,0 +1,42 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  text: string;
+  /** Imagem de fundo do hero (banner). Ex.: /images/banner_servicos_1920x750px.webp */
+  image?: string;
+  /** Variante mobile do banner (opcional). Ex.: /images/banner_servicos_768x1024px.webp */
+  imageMobile?: string;
+}
+
+const { eyebrow, title, accent, text, image, imageMobile } = Astro.props;
+---
+
+<section class:list={['page-hero', { 'page-hero--overlay': Boolean(image) }]}>
+  {image && (
+    <picture class="page-hero-bg">
+      {imageMobile && (
+        <source media="(max-width: 767px)" srcset={imageMobile} />
+      )}
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        width="1920"
+        height="750"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  )}
+  <div class="hero-grid"></div>
+  <div class="page-hero-inner">
+    <p class="page-hero-eyebrow">{eyebrow}</p>
+    <h1>
+      {title}{accent && <span class="accent"> {accent}</span>}
+    </h1>
+    <p class="page-hero-lead">{text}</p>
+  </div>
+</section>

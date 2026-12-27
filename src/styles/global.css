@@ -1,148 +1,827 @@
-/* =========================
-   RESET (IMPORTANTE)
-========================= */
+/* ============================================================
+   Fachadas de ACM — CSS global (puro, sem frameworks)
+   Fonte: padrão do sistema (Windows / Apple / Android).
+   Estilos compartilhados por todas as páginas.
+   ============================================================ */
+
+/* --- Tokens ---------------------------------------------- */
+:root {
+  --grafite: #181818;
+  --grafite-2: #1f1f1f;
+  --grafite-3: #2a2a2a;
+  --grafite-4: #111111;
+  --cobre: #D66A2C;
+  --cobre-claro: #EC8A4F;
+  --cobre-texto: #A8491A;
+  --areia: #E9E2D5;
+  --areia-2: #F3EFE7;
+  --branco: #FFFFFF;
+  --texto: #181818;
+  --texto-suave: #55504a;
+  --claro: #F3EFE7;
+  --claro-suave: #b9b2a6;
+  --linha-clara: rgba(24,24,24,.12);
+  --linha-escura: rgba(233,226,213,.12);
+  --grad-cobre: linear-gradient(120deg, #F0A06A 0%, #D66A2C 45%, #A84E1E 100%);
+  --raio: 18px;
+  --raio-sm: 10px;
+  --sombra: 0 1px 2px rgba(24,24,24,.05), 0 18px 40px -12px rgba(24,24,24,.18);
+  --sombra-cobre: 0 14px 34px -10px rgba(214,106,44,.55);
+  --largura-max: 1320px;
+  --altura-cabecalho: 80px;
+  --fonte-titulo: Bahnschrift, "Arial Nova", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --fonte-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --transicao: .35s var(--ease);
+
+  /* Aliases mantidos para os componentes existentes. */
+  --cor-primaria: var(--cobre);
+  --cor-primaria-escura: #A84E1E;
+  --cor-secundaria: var(--cobre-claro);
+  --cor-acento: var(--cobre);
+  --cor-texto: var(--texto);
+  --cor-texto-suave: var(--texto-suave);
+  --cor-fundo: var(--areia-2);
+  --cor-fundo-alt: var(--areia);
+  --cor-borda: var(--linha-clara);
+  --cor-escuro: var(--grafite-4);
+  --cor-escuro-2: var(--grafite);
+  --cor-sucesso: var(--cobre);
+  --cor-sucesso-escuro: var(--cobre-texto);
+  --cor-erro: #ef4444;
+
+  --fonte-destaque: var(--fonte-base);
+  --fonte-citacao: var(--fonte-base);
+
+  /* Espaçamentos */
+  --espaco-xs: 0.5rem;
+  --espaco-sm: 0.75rem;
+  --espaco-md: 1rem;
+  --espaco-lg: 1.5rem;
+  --espaco-xl: 2.5rem;
+  --espaco-2xl: 4rem;
+
+  /* Layout */
+  --largura: var(--largura-max);
+  /* Largura secundária = largura principal (padroniza header/main/footer
+     em todas as páginas). Mantida por compatibilidade. */
+  --largura-sm: var(--largura);
+  --raio-pill: 999px;
+}
+
+/* --- Reset / base ---------------------------------------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
-
-/* =========================
-   INTER FONT OTIMIZADO (apenas pesos essenciais)
-========================= */
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter/inter-v20-latin-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* =========================
-   BASE
-========================= */
 
 html {
-  font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
-  font-family: 'Inter', Arial, sans-serif;
-  font-weight: 300;
+  margin: 0;
+  font-family: var(--fonte-base);
+  font-size: 1rem;
   line-height: 1.6;
-  color: #111;
-  background: #fff;
-
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* =========================
-   TIPOGRAFIA
-========================= */
-
-h1 {
-  font-size: 2.5rem; /* 40px */
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  margin-bottom: 1rem;
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--espaco-md);
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+  color: inherit;
+  font-weight: 400;
 }
 
-h2 {
-  font-size: 2rem; /* 32px */
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 0.9rem;
+h1, h2, h3 {
+  font-family: var(--fonte-titulo) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
 }
-
-h3 {
-  font-size: 1.5rem; /* 24px */
-  font-weight: 600;
-  line-height: 1.3;
-  margin-bottom: 0.8rem;
-}
-
-h4 {
-  font-size: 1.25rem; /* 20px */
-  font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 0.7rem;
-}
-
-h5 {
-  font-size: 1.125rem; /* 18px */
-  font-weight: 500;
-  line-height: 1.4;
-  margin-bottom: 0.6rem;
-}
-
-h6 {
-  font-size: 1rem; /* 16px */
-  font-weight: 500;
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-}
-
-/* TEXTO */
 
 p {
-  font-size: 1rem;
-  margin-bottom: 1rem;
+  margin: 0 0 var(--espaco-md);
+  font-size: 1.0625rem;
+  font-family: var(--fonte-base) !important;
+  line-height: 1.6 !important;
 }
 
-small {
-  font-size: 0.875rem;
-  color: #555;
-}
-
-strong {
-  font-weight: 700;
-}
-
-em {
-  font-style: italic;
-}
-
-/* LINKS */
+label { font-family: var(--fonte-base); line-height: 1.6; }
 
 a {
+  color: var(--cobre-texto);
   text-decoration: none;
+}
+
+a:hover,
+a:focus,
+a:visited,
+a:active {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  display: block;
+}
+
+/* --- Layout / containers ---------------------------------
+   PADRÃO DE LARGURA DO SITE:
+   Header (.header-inner), main (.wrap / .wrap-sm /
+   .page-hero-inner) e Footer (.footer-container) compartilham a
+   MESMA largura (var(--largura)) e o mesmo padding-inline em todas
+   as páginas. Para novas páginas, use .wrap ou .wrap-sm como
+   container do conteúdo — ambos já estão padronizados aqui. ----- */
+.wrap {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* .wrap-sm mantido por compatibilidade, mas com a MESMA largura do
+   header/footer para padronizar todas as páginas institucionais. */
+.wrap-sm {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .wrap,
+  .wrap-sm {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrap,
+  .wrap-sm {
+    padding-inline: 2.5rem;
+  }
+}
+
+.section {
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 7rem;
+  }
+}
+
+/* --- Utilitários de texto -------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--cor-primaria);
+}
+
+.eyebrow--center {
+  justify-content: center;
+}
+
+.text-blue {
+  color: var(--cor-acento);
+}
+
+.text-sky {
+  color: var(--cor-secundaria);
+}
+
+/* --- Grade decorativa do hero ---------------------------- */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(233, 226, 213, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 226, 213, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* --- "G" do Google --------------------------------------- */
+.google-g {
+  background: conic-gradient(from -45deg, #ea4335, #4285f4, #34a853, #fbbc05, #ea4335);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+/* --- Acessibilidade -------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 var(--raio) 0;
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* --- Ícones ---------------------------------------------- */
+.ico {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ico-xs { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
+.ico-sm { width: 1rem; height: 1rem; flex-shrink: 0; }
+.ico-lg { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+.ico-xl { width: 2.25rem; height: 2.25rem; flex-shrink: 0; }
+.ico-fill { fill: currentColor; }
+
+/* --- Botões ---------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pill);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease,
+    color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(214, 106, 44, 0.45);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--grad-cobre);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--cobre-texto);
+  color: #fff;
+}
+
+.btn--light {
+  background: var(--grafite-3);
+  color: #fff;
+}
+
+.btn--light:hover {
+  background: var(--grafite-2);
+  color: #fff;
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn--outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn--sm { padding: 0.625rem 1.25rem; font-size: 0.9rem; }
+.btn--md { padding: 0.75rem 1.5rem; font-size: 0.95rem; font-weight: 700; }
+.btn--lg { padding: 1rem 1.75rem; font-size: 1.125rem; font-weight: 500; }
+
+/* (Header styles movidos para Header.astro) */
+
+/* (Footer styles movidos para Footer.astro) */
+
+/* --- Botão flutuante do WhatsApp ------------------------ */
+.whatsapp-float {
+  --max-width-site: 1200px;
+  --container-padding: 64px;
+  font-family: var(--fonte-base);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   color: inherit;
-  transition: opacity 0.2s ease;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  position: fixed;
+  right: 5px;
+  bottom: 80px;
+  width: 90px;
+  height: 90px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  animation: whatsappFloat 4s ease-in-out infinite;
+  transform: translateY(-3.84984px);
 }
 
-a:hover {
-  opacity: 0.7;
-}
-
-/* =========================
-   LAYOUT
-========================= */
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* =========================
-   RESPONSIVO
-========================= */
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2rem;
+@keyframes whatsappFloat {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-
-  h2 {
-    font-size: 1.75rem;
+  50% {
+    transform: translateY(-8px);
   }
+}
 
-  h3 {
-    font-size: 1.375rem;
+.whatsapp-float svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.wa-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waPulse 2.4s ease-out infinite;
+}
+@keyframes waPulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.phone-shake {
+  --max-width-site: 1200px;
+  --container-padding: 64px;
+  font-family: var(--fonte-base);
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transform-origin: center center;
+  transform-box: fill-box;
+  animation: whatsappPhoneShake 2.2s infinite;
+  transform: rotate(0deg);
+}
+
+@keyframes whatsappPhoneShake {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-12deg);
+  }
+  90% {
+    transform: rotate(12deg);
+  }
+  92% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(9deg);
+  }
+  96% {
+    transform: rotate(-5deg);
+  }
+  98% {
+    transform: rotate(5deg);
+  }
+}
+
+/* (tamanho do botão definido acima, único para todos os breakpoints) */
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float, .wa-pulse, .phone-shake { animation: none; }
+}
+
+/* (Os estilos do BackToTop ficam no próprio componente BackToTop.astro) */
+
+/* --- PageHero (páginas internas) ------------------------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--cor-escuro-2);
+  color: #fff;
+  padding: 5rem 0;
+}
+
+@media (min-width: 1024px) { .page-hero { padding-block: 7rem; } }
+
+.page-hero-inner {
+  position: relative;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) { .page-hero-inner { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .page-hero-inner { padding-inline: 2.5rem; } }
+.page-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 0.375rem 0.8rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3.6px;
+  color: var(--cobre-claro);
+}
+
+.page-hero-eyebrow::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cobre-claro);
+  box-shadow: 0 0 0 5px rgba(214, 106, 44, 0.2);
+  flex-shrink: 0;
+}
+.page-hero h1 {
+  margin-top: 1.25rem;
+  max-width: 56rem;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.page-hero h1 .accent { font-weight: 700; color: var(--cor-secundaria); }
+.page-hero-lead { margin-top: 1.75rem; max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.65); }
+
+/* Hero com banner de fundo (ex.: /servicos) + header overlay por cima,
+   no mesmo estilo do hero da home */
+.page-hero--overlay {
+  isolation: isolate;
+  padding-top: 8rem;
+}
+@media (min-width: 1024px) {
+  .page-hero--overlay { padding-top: 10rem; }
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.page-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Gradiente sutil para garantir contraste do texto sobre o banner */
+.page-hero--overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.55) 0%,
+    rgba(17, 17, 17, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+/* --- Formulários ----------------------------------------- */
+.form { display: grid; gap: 1.25rem; }
+.form-row { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+.form-field { display: block; font-size: 0.875rem; font-weight: 700; }
+
+.form-input {
+  margin-top: 0.5rem;
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--linha-clara);
+  background: #fff;
+  padding-inline: 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--cor-texto);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus {
+  border-color: var(--cobre);
+  box-shadow: 0 0 0 3px rgba(214, 106, 44, 0.15);
+}
+
+textarea.form-input { padding-block: 0.75rem; resize: vertical; }
+
+.form-success { font-size: 0.875rem; color: var(--cor-texto-suave); }
+.form-success[hidden] { display: none; }
+
+/* --- Prose (políticas / termos) -------------------------- */
+.prose { max-width: 820px; margin-inline: auto; padding-block: 5rem; }
+.prose section { margin-bottom: 2.5rem; }
+.prose h2 { font-size: 1.5rem; font-weight: 700; }
+.prose p { margin-top: 0.75rem; line-height: 1.7; color: var(--cor-texto-suave); }
+
+@media (min-width: 640px) {
+  .prose { padding-inline: 2rem; }
+}
+
+/* --- Ajustes pontuais ------------------------------------ */
+.footer-inner { max-width: var(--largura); margin-inline: auto; }
+.page-hero .hero-grid { position: absolute; inset: 0; opacity: 0.2; }
+
+/* ============================================================
+   ARTIGO DE BLOG (páginas de artigo)
+   Estilos compartilhados pelos artigos do blog.
+   Centralizados aqui (e não no arquivo da página) para evitar
+   repetição de CSS nos próximos artigos.
+   ============================================================ */
+
+/* Cabeçalho (hero) do artigo */
+.article-hero {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  padding: 1rem 0;
+}
+.article-hero-lead {
+  max-width: calc(820px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.article-hero-lead > p {
+  color: var(--cor-texto-suave);
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  line-height: 1.3;
+}
+.article-hero h1 {
+  margin: 1.25rem 0 1rem;
+  color: var(--cor-texto);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.article-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  color: var(--cor-texto-suave);
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: 500;
+}
+.article-breadcrumb a {
+  color: var(--cor-primaria);
+}
+.article-category {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: var(--cor-fundo-alt);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.article-time-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 1rem;
+  color: var(--cor-texto-suave);
+  font-size: clamp(0.75rem, 3vw, 1rem);
+}
+.article-time-date span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.article-cover {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin: 2.5rem auto 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--areia);
+}
+.article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Corpo do artigo */
+.article-content {
+  min-width: 0;
+  width: 100%;
+  max-width: calc(820px + 2.5rem);
+  margin-inline: auto;
+  padding: 2rem 1.25rem;
+  overflow-wrap: break-word;
+}
+.article-content h2 {
+  margin-top: 3.5rem;
+  scroll-margin-top: 7rem;
+  color: var(--cor-texto);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  font-weight: 500;
+}
+.article-content h3 {
+  margin-top: 2rem;
+  color: var(--cor-texto);
+  font-size: 1.25rem;
+}
+.article-content li {
+  color: var(--cor-texto-suave);
+  font-size: clamp(1.1rem, 3vw, 1.2rem);
+  line-height: 1.65;
+}
+.article-content p {
+  margin-top: 1rem;
+  color: var(--cor-texto-suave);
+  font-size: clamp(1.1rem, 3vw, 1.2rem);
+  line-height: 1.4;
+  font-weight: 400;
+}
+.article-content ul {
+  margin: 1.25rem 0;
+  padding-left: 1.25rem;
+}
+.article-content li + li {
+  margin-top: 0.45rem;
+}
+.article-content code {
+  border-radius: 6px;
+  background: var(--areia);
+  padding: 0.15rem 0.35rem;
+  color: var(--cor-primaria);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.article-lead {
+  margin: 0 0 2rem;
+  border-left: 4px solid var(--cobre);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  color: var(--cor-texto) !important;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 650;
+}
+
+/* Tabelas do artigo */
+.article-table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+}
+.article-content th,
+.article-content td {
+  border: 1px solid var(--cor-borda);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+  background: var(--areia-2);
+}
+.article-content th {
+  
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+/* Bloco de CTA */
+.article-cta {
+  margin-top: 4rem;
+  border-radius: 24px;
+  background: #fff;
+  padding: 2.25rem;
+}
+.article-cta h2 {
+  margin-top: 0;
+}
+.article-cta p {
+  margin-bottom: 1.5rem;
+}
+
+/* FAQ do artigo */
+.article-faq {
+  margin-top: 4rem;
+}
+.article-faq h2 {
+  margin-bottom: 1.5rem;
+}
+
+/* Caixas recolhíveis (TOC do artigo e itens do FAQ) */
+.article-toc,
+.toc-faq {
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+}
+.article-toc {
+  margin: 2rem 0;
+}
+.toc-faq {
+  margin: 0.75rem 0;
+}
+.article-toc summary,
+.toc-faq summary {
+  cursor: pointer;
+  margin: 0;
+  color: var(--cor-texto);
+  font-weight: 400;
+}
+.article-toc summary {
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+.toc-faq summary {
+  font-size: clamp(1.1rem, 3vw, 1.2rem);
+}
+.article-toc details[open] summary,
+.toc-faq[open] summary {
+  margin-bottom: 0.85rem;
+}
+.article-toc ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+}
+.article-toc li {
+  color: var(--cor-texto-suave);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.article-toc li + li {
+  margin-top: 0;
+}
+.article-toc a {
+  color: var(--cor-texto-suave);
+}
+.article-toc a:hover {
+  color: var(--cor-primaria);
+}
+
+/* Responsividade do artigo */
+@media (min-width: 640px) {
+  .article-hero-lead,
+  .article-content {
+    max-width: calc(820px + 4rem);
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .article-hero {
+    padding: 2rem 0;
+  }
+}
+@media (min-width: 1320px) {
+  .article-hero-lead,
+  .article-content {
+    max-width: var(--largura);
+    padding-left: 250px;
+    padding-right: 250px;
   }
 }

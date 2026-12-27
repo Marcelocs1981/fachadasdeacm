@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { blogPosts } from '../../data/blog-posts';
+
+/*
+ * LISTAGEM DE ARTIGOS — /blog/
+ * HTML semântico + CSS nativo + JS vanilla (<script is:inline>).
+ * Sem bibliotecas, sem pushState (URL sempre /blog/), foco em PageSpeed 100.
+ */
+
+// Ordenação no build: mais recentes primeiro
+const posts = [...blogPosts].sort((a, b) => +new Date(b.published) - +new Date(a.published));
+
+const pageTitle = 'Blog';
+const pageDescription =
+  'Artigos sobre criação de sites, SEO, GEO, AEO e marketing digital para empresas que querem crescer na internet.';
+
+// Datas do conteúdo (para <head> e JSON-LD)
+const dateFmt = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const fmtDate = (iso) => dateFmt.format(new Date(iso));
+
+const publishedDate = blogPosts.map((p) => p.published).sort()[0]; // mais antiga
+const modifiedDate = blogPosts.map((p) => p.updated).sort().slice(-1)[0]; // mais recente
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog CriasiteSEO',
+  description: pageDescription,
+  url: 'https://www.criasiteseo.com.br/blog/',
+  datePublished: publishedDate,
+  dateModified: modifiedDate,
+};
+---
+<Layout
+  variant="home"
+  title={pageTitle}
+  description={pageDescription}
+  publishedTime={`${publishedDate}T00:00:00Z`}
+  modifiedTime={`${modifiedDate}T00:00:00Z`}
+  jsonLd={blogJsonLd}
+>
+  <PageHero
+    eyebrow="Blog"
+    title="Conteúdos que ajudam sua empresa a"
+    accent="vender todos os dias."
+    text="Dicas, estratégias e novidades sobre criação de sites, SEO e presença digital para o seu negócio."
+    image="/images/banner_blog_1920x750px.webp"
+    imageMobile="/images/banner_blog_768x1024px.webp"
+  />
+  <section class="blog-page">
+    <div class="wrap">
+      <BlogListing posts={posts} active={null} />
+    </div>
+  </section>
+
+  <script is:inline>
+    // A filtragem agora é por URL (/blog/<categoria>/). Sem JS de filtro.
+  </script>
+</Layout>
+
+<style>
+  .blog-page { padding-block: 3rem 6rem; }
+
+</style>
+
+

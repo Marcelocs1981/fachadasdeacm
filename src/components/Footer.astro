@@ -1,81 +1,470 @@
 ---
-import '../styles/footer.css';
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+
+// Telefones ilustrativos (números aleatórios)
+const phones = [{ label: "Telefone (11) 1234-5678", tel: "1148217733" }];
 ---
 
 <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>Quem Somos</h3>
+      <p>
+        Somos uma plataforma de divulgaçãoespecializada em unir soluções rápidas e completas em fachadas de ACM,
+        fachadas em lonas impressas e comunicação visual, que abrangem
+        desde o projeto, montagem e instalação da fachada com letreiros simples,
+        luminosos ou em 3D.
+      </p>
+      <p>
+        Valorizamos sua marca para comunicar-se com impacto. Grave sua marca com
+        estratégia na mente do consumidor, transformando visitantes em clientes.
+      </p>
+      <p>
+        Atendemos empresas, escritórios, galpões, condomínios residenciais,
+        indústrias, lojas e comércio em geral.
+      </p>
+      <p>
+        Executamos serviços com preço justo, feitos para durar muito mais com o
+        retorno do seu investimento garantido.
+      </p>
 
-  <div class="overlay">
-    <div class="container">
+      <h3>Política de Privacidade</h3>
+      <p>
+        Para que você tenha uma boa experiência, este site utiliza cookies.
+        Consulte nossa{" "}
+        <a href="/politica-de-privacidade/">Política de Privacidade</a> e os{" "}
+        <a href="/termos-de-uso/">Termos de Uso</a> para saber mais sobre como
+        usamos, protegemos e cuidamos dos seus dados durante a navegação.
+      </p>
 
-      <!-- COLUNA 1 -->
-      <div class="col1">
-        <div class="logo">
-  <img src="/fachadas-de-acm-logo.png" alt="Fachadas em ACM" width="144" height="88" loading="eager" decoding="async"/>
-</div>
-
-        <p>
-          Somos especializados em soluções completas em fachadas de ACM, lonas impressas, banners e comunicação visual, que abrangem desde o projeto, montagem e instalação da fachada com letreiros simples, luminosos ou em 3D.
-        </p>
-
-        <p>
-          Valorizamos sua marca, comunicando-se com impacto. Grave sua marca com estratégia na mente do consumidor, transformando visitantes em clientes.
-        </p>
-
-        <p>
-          Atendemos empresas, escritórios, galpões, condomínios residenciais, indústrias, lojas e comércio em geral.
-        </p>
-
-        <p>
-          Executamos serviços com preço justo, feitos para durar muito mais com o retorno do seu investimento garantido.
-        </p>
-
-        <h4 class="t4">Política de Privacidade</h4>
-
-        <p>
-          Para que você tenha uma boa experiência, este site utiliza cookies. Consulte nossa Política de Privacidade e os Termos de Uso para saber mais sobre como usamos, protegemos e cuidamos dos seus dados durante a navegação.
-        </p>
-      </div>
-
-      <!-- COLUNA 2 -->
-      <div class="col2">
-        <h4>Mapa do Site</h4>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/empresa">Empresa</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li><a href="/contato">Contato</a></li>
-          <li><a href="/orcamento">Orçamento</a></li>
-          <li><a href="/trabalhe-conosco">Trabalhe Conosco</a></li>
-          <li><a href="/termos">Termos de Uso</a></li>
-          <li><a href="/privacidade">Política de Privacidade</a></li>
-        </ul>
-      </div>
-
-      <!-- COLUNA 3 -->
-      <div class="col3">
-        <h4>Contatos</h4>
-        <ul>
-          <li><a href="tel:+551131630383">São Paulo (11) 3163-0383</a></li>
-          <li><a href="tel:+551535008612">Sorocaba (15) 3500-8612</a></li>
-          <li><a href="tel:+551131630383">Jundiaí (11) 3163-0383</a></li>
-          <li><a href="tel:+551920420045">Campinas (19) 2042-0045</a></li>
-          <li class="location">Minas Gerais - Em breve</li>
-          <li class="location">Paraná - Em breve</li>
-          <li><a href="mailto:contato@fachadasemacm.com.br">contato@fachadasemacm</a></li>
-        </ul>
-      </div>
-
+      <img
+        class="footer-seal"
+        src="/images/site-fachadasdeacm.com.br-seguro-confiavel-google-safe-browsing.webp"
+        alt="Site seguro e confiável — Google Safe Browsing"
+        width="44"
+        height="142"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
+
+    <nav class="footer-nav" aria-label="Mapa do Site">
+      <h3>Mapa do Site</h3>
+      <ul>
+        <li>
+          <a href="/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="/empresa/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Empresa
+          </a>
+        </li>
+        <li>
+          <a href="/servicos/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Serviços
+          </a>
+        </li>
+        <li>
+          <a href="/blog/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Blog
+          </a>
+        </li>
+        <li>
+          <a href="/contato/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Contato
+          </a>
+        </li>
+        <li>
+          <a href="/orcamento/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Orçamento
+          </a>
+        </li>
+        <li>
+          <a href="/trabalhe-conosco/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Trabalhe Conosco
+          </a>
+        </li>
+        <li>
+          <a href="/termos-de-uso/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Termos de Uso
+          </a>
+        </li>
+        <li>
+          <a href="/politica-de-privacidade/">
+            <svg
+              class="map-icon"
+              aria-hidden="true"
+              viewBox="0 0 320 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"
+              />
+            </svg>
+            Política de Privacidade
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <address id="telefones" class="footer-contacts">
+      <h3>Contatos</h3>
+      <ul>
+        {phones.map((phone) => (
+          <li>
+            <a href={`tel:${phone.tel}`} class="phone">
+              <svg
+                class="phone-icon"
+                aria-hidden="true"
+                viewBox="0 0 448 512"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill="currentColor"
+                  d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48zm-16.39 307.37l-15 65A15 15 0 0 1 354 416C194 416 64 286.29 64 126a15.7 15.7 0 0 1 11.63-14.61l65-15A18.23 18.23 0 0 1 144 96a16.27 16.27 0 0 1 13.79 9.09l30 70A17.9 17.9 0 0 1 189 181a17 17 0 0 1-5.5 11.61l-37.89 31a231.91 231.91 0 0 0 110.78 110.78l31-37.89A17 17 0 0 1 299 291a17.85 17.85 0 0 1 5.91 1.21l70 30A16.25 16.25 0 0 1 384 336a17.41 17.41 0 0 1-.39 3.37z"
+                />
+              </svg>
+              {phone.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={`https://wa.me/${site.whatsapp}`}
+            class="whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Fale conosco no WhatsApp"
+          >
+            <svg class="wa-icon" viewBox="50 50 150 150" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M125.566 58.208C162.767 58.208 192.925 88.365 192.925 125.566C192.925 162.767 164.768 192.925 127.567 192.925C113.819 192.925 100.877 190.658 90.22 183.588L60.875 190.257L68.878 162.246C61.276 151.339 58.208 139.869 58.208 125.566C58.208 88.365 88.365 58.208 125.566 58.208Z"
+              ></path>
+              <path
+                class="wa-phone"
+                d="M86.792 105.818C86.792 112.212 87.033 114.587 90.01 120.539C92.37 125.257 92.944 125.452 95.513 129.373L98.506 133.547C104.121 140.382 102.418 138.543 108.691 144.864C116.811 153.046 125.062 156.933 135.722 160.797C144.652 164.034 152.681 165.452 160.854 159.37C164.726 156.488 166.717 153.688 167.209 148.511C167.354 146.987 167.5 146.038 167.365 145.176C166.957 142.574 163.315 141.931 159.599 140.049C155.324 137.884 148.004 133.165 145.558 135.756L139.256 143.781C138.173 145.101 137.04 145.59 135.207 144.832C127.618 141.692 119.617 136.676 114.429 130.488C112.514 128.204 111.05 126.193 109.388 123.701C107.114 120.291 106.187 119.485 109.404 116.322C110.927 114.825 113.963 111.226 113.963 108.689C113.963 107.477 113.311 106.706 112.901 105.813C112.483 104.903 112.183 103.992 111.775 102.99L108.192 94.383C105.634 88 105.499 89.238 101.472 88.921C96.618 88.539 94.885 88.971 91.131 94.017C89.088 96.764 86.792 101.126 86.792 105.818Z"
+              ></path>
+            </svg>
+            Whatsapp (11) 91234-5678
+          </a>
+        </li>
+
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            class="envelope"
+            aria-label="Enviar e-mail"
+          >
+            <svg
+              class="mail-icon"
+              aria-hidden="true"
+              viewBox="0 0 512 512"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"
+              />
+            </svg>
+            {site.email}
+          </a>
+        </li>
+      </ul>
+    </address>
   </div>
 
-  <!-- BARRA FINAL -->
-  <div class="bottom">
-    2007–2026 — Fachadas de ACM © Todos os direitos reservados
+  <div class="footer-bottom">
+    <p>
+      © {year}{" "}
+      <a href="https://fachadasdeacm.com.br">
+        <b>FA </b>Comunicação Visual
+      </a>{" "}
+      | Todos os direitos reservados e protegidos pela{" "}
+      <a
+        href="https://www.planalto.gov.br/legisla/lerreg.jsp?num=9610&data=19980312"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Lei 9610/98
+      </a>
+      .
+    </p>
   </div>
-
-  <!-- BOTÃO WHATSAPP -->
-  <a href="https://wa.me/5511999999999" class="whatsapp" target="_blank">
-    💬
-  </a>
-
 </footer>
+
+<style>
+  .footer {
+    position: relative;
+    background-color: var(--cor-escuro-2);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 3.5rem 0 0;
+  }
+  .footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/images/bg-footer-767x1081px.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .footer > * {
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 768px) {
+    .footer::before {
+      background-image: url("/images/bg-footer-1921x1081px.webp");
+    }
+  }
+
+  .footer-container {
+    max-width: var(--largura);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 640px) {
+    .footer-container {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .footer-container {
+      grid-template-columns: 1.5fr 0.9fr 1fr;
+      gap: 8rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer-container {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .footer h3 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: #fff;
+  }
+
+  .footer p {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.882);
+  }
+
+  .footer a {
+    color: rgb(255, 255, 255);
+    transition: color 0.15s ease;
+  }
+  .footer a:hover {
+    color: var(--cor-secundaria);
+  }
+
+  .footer-about .footer-seal {
+    display: block;
+    margin-top: 1.25rem;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-nav ul,
+  .footer-contacts ul {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-nav .map-icon {
+    width: 0.5rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .footer-contacts {
+    font-style: normal;
+  }
+  .footer-contacts .envelope {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(255, 255, 255);
+  }
+  .footer-contacts .envelope:hover {
+    color: var(--cor-secundaria);
+  }
+
+  .footer-contacts .phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-contacts .phone-icon {
+    width: 0.875rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .footer-contacts .mail-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .footer-contacts .whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-contacts .wa-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .footer-contacts .wa-phone {
+    fill: var(--cor-escuro-2);
+  }
+
+  .footer-bottom {
+    max-width: var(--largura);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    border-top: 1px solid var(--cor-secundaria);
+    padding-block: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  @media (min-width: 640px) {
+    .footer-bottom {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer-bottom {
+      padding-inline: 2.5rem;
+    }
+  }
+  .footer-bottom p {
+    margin: 0;
+    font-size: clamp(0.7rem, 1vw, 1.2rem);
+    letter-spacing: 0.75px;
+    text-align: left;
+    padding-right: 4rem;
+  }
+  @media (min-width: 640px) {
+    .footer-bottom p {
+      text-align: center;
+    }
+  }
+</style>

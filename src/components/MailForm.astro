@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  quote?: boolean;
+}
+
+const { quote = false } = Astro.props;
+---
+
+<form class="form js-mailform" data-quote={quote ? 'true' : 'false'} data-email={site.email}>
+  <div class="form-row">
+    <label class="form-field">
+      Nome
+      <input required name="Nome" autocomplete="name" class="form-input" />
+    </label>
+    <label class="form-field">
+      Empresa
+      <input name="Empresa" autocomplete="organization" class="form-input" />
+    </label>
+  </div>
+
+  <div class="form-row">
+    <label class="form-field">
+      E-mail
+      <input required type="email" name="E-mail" autocomplete="email" class="form-input" />
+    </label>
+    <label class="form-field">
+      WhatsApp
+      <input required type="tel" name="WhatsApp" autocomplete="tel" class="form-input" />
+    </label>
+  </div>
+
+  {
+    quote && (
+      <div class="form-row">
+        <label class="form-field">
+          Serviço
+          <select name="Serviço" class="form-input">
+            <option value="" disabled selected>Selecione</option>
+            <option>Criação de site</option>
+            <option>SEO</option>
+            <option>GEO</option>
+            <option>Perfil Google</option>
+            <option>Projeto completo</option>
+          </select>
+        </label>
+        <label class="form-field">
+          Investimento previsto
+          <select name="Investimento" class="form-input">
+            <option value="" disabled selected>Selecione</option>
+            <option>A definir</option>
+            <option>Até R$ 5 mil</option>
+            <option>De R$ 5 mil a R$ 10 mil</option>
+            <option>Acima de R$ 10 mil</option>
+          </select>
+        </label>
+      </div>
+    )
+  }
+
+  <label class="form-field">
+    {quote ? 'Conte sobre o projeto' : 'Como podemos ajudar?'}
+    <textarea required name="Mensagem" rows="5" class="form-input"></textarea>
+  </label>
+
+  <button type="submit" class="btn btn--primary btn--md">
+    {quote ? 'Enviar pedido por e-mail' : 'Enviar mensagem por e-mail'}
+    <Icon name="arrow" class="ico-sm" />
+  </button>
+
+  <p role="status" class="form-success js-form-status" hidden>
+    Seu aplicativo de e-mail foi aberto com as informações preenchidas. Revise
+    e envie a mensagem por lá.
+  </p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.js-mailform');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.js-form-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const fields = Array.from(data.entries())
+        .map(([key, value]) => `${key}: ${value}`)
+        .join('\n');
+      const quote = form.dataset.quote === 'true';
+      const email = form.dataset.email ?? 'contato@fachadasdeacm.com.br';
+      const subject = quote
+        ? 'Solicitação de orçamento — site'
+        : 'Contato pelo site';
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fields)}`;
+      if (status) status.hidden = false;
+    });
+  }
+</script>

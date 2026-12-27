@@ -1,0 +1,176 @@
+---
+import { blogCategories, BLOG_IMG, getCategoryLabel } from '../../data/blog-posts';
+import type { BlogPost } from '../../data/blog-posts';
+
+interface Props {
+  posts: BlogPost[];
+  /** slug da categoria ativa; null = "Todos" (/blog/) */
+  active?: string | null;
+}
+
+const { posts, active = null } = Astro.props;
+
+const dateFmt = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
+---
+
+<div class="blog-listing">
+  <nav class="blog-cats" aria-label="Categorias do blog">
+    <a
+      href="/blog/"
+      class:list={['cat-link', { 'is-active': active === null }]}
+      aria-current={active === null ? 'page' : undefined}
+    >
+      Todos
+    </a>
+    {
+      blogCategories.map((cat) => (
+        <a
+          href={`/blog/${cat.slug}/`}
+          class:list={['cat-link', { 'is-active': active === cat.slug }]}
+          aria-current={active === cat.slug ? 'page' : undefined}
+        >
+          {cat.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <ul class="post-list">
+    {
+      posts.map((post, i) => (
+        <li class="post">
+          <a class="post-link" href={post.href ?? `/blog/${post.slug}/`}>
+            <div class="post-media">
+              <picture>
+                {
+                  post.image && post.imageMobile && (
+                    <source
+                      media="(max-width: 768px)"
+                      srcset={post.imageMobile}
+                      type="image/webp"
+                    />
+                  )
+                }
+                {
+                  post.image && post.imageMobile && (
+                    <source
+                      media="(min-width: 769px)"
+                      srcset={post.image}
+                      type="image/webp"
+                    />
+                  )
+                }
+                <img
+                  src={post.image ?? BLOG_IMG.src}
+                  width={BLOG_IMG.width}
+                  height={BLOG_IMG.height}
+                  alt={post.title}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                />
+              </picture>
+            </div>
+            <div class="post-body">
+              <span class="post-cat">{getCategoryLabel(post.category)}</span>
+              <h2 class="post-title">{post.title}</h2>
+              <p class="post-excerpt">{post.excerpt}</p>
+              <div class="post-meta-row">
+                <span class="post-meta">
+                  <svg class="post-meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  {post.readTime} min de leitura
+                </span>
+                <span class="post-meta">
+                  <svg class="post-meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18" /><path d="M8 2v4" /><path d="M16 2v4" /></svg>
+                  Atualizado em {fmtDate(post.updated)}
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  /* Nav de categorias (links reais, com URL) */
+  .blog-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .cat-link {
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .cat-link:hover { border-color: var(--cor-secundaria); color: var(--cor-primaria); }
+  .cat-link.is-active {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: #fff;
+  }
+
+  /* Grid de artigos */
+  .post-list { display: grid; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 640px) { .post-list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .post-list { grid-template-columns: repeat(3, 1fr); } }
+
+  .post-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .post-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--cobre-claro);
+    box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.35);
+  }
+
+  .post-media { aspect-ratio: 1080 / 608; overflow: hidden; background: var(--areia); }
+  .post-media picture { display: block; width: 100%; height: 100%; }
+  .post-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .post-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; flex: 1; }
+  .post-cat {
+    align-self: flex-start;
+    border: 1px solid var(--cor-primaria);
+    border-radius: 999px;
+    background: var(--cor-primaria);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .post-title { font-size: 1.15rem; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; color: var(--cor-texto); }
+  .post-excerpt { flex: 1; font-size: 0.9375rem; line-height: 1.6; color: var(--cor-texto-suave); }
+  .post-meta-row { display: flex; align-items: center; gap: 1rem; }
+  .post-meta { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; font-weight: 400; color: var(--cor-texto-suave); }
+  .post-meta-icon { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
+  @media (max-width: 639px) {
+    .post-meta-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .post-meta { white-space: nowrap; }
+  }
+</style>

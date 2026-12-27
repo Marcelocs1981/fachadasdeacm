@@ -1,0 +1,541 @@
+﻿---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+const faqs = [
+  {
+    question: "Colocar meu site na primeira página do Google garante mais vendas?",
+    answer:
+      "Não exatamente. Ter seu site na primeira página do Google traz mais visitas, mais contatos por ligações e Whatsapp — mas a venda depende do que acontece depois do clique. Para converter visitantes em clientes, o site precisa de bom design, textos persuasivos (copywriting), depoimentos reais, autoridade, confiança e conteúdo relevante.",
+  },
+  {
+    question: "Quanto tempo leva para chegar à primeira página do Google sem pagar por anúncios?",
+    answer:
+      "Em geral, entre 3 e 6 meses para os primeiros resultados. Em mercados muito concorridos, pode levar de 6 a 12 meses ou mais, já em mercados pouco concorridos em semanas. O prazo depende da concorrência, da idade do site, da qualidade do conteúdo, da autoridade do domínio e se ele tem marcações de spam score. O SEO é um investimento de médio e longo prazo, e quem promete resultado em poucos dias ou semanas, merece atenção e investigação sobre seus resultados.",
+  },
+  {
+    question: "Quantas vezes por mês preciso atualizar as páginas do meu site para ranquear no Google?",
+    answer:
+      "Não existe um número mínimo exigido pelo Google. O que pesa é a qualidade, a relevância e a regularidade. Uma boa prática é revisar as páginas principais a cada 2 a 4 semanas, corrigindo informações desatualizadas, e publicar conteúdo novo com frequência constante. Um blog com um ou dois artigos bem escritos por semana, mantidos de forma consistente, tende a funcionar melhor do que um artigo raso por dia e nenhum nas semanas seguintes.",
+  },
+  {
+    question: "Quanto custa o serviço para colocar meu site na primeira página do Google?",
+    answer:
+      "O valor varia conforme o tamanho do site, a concorrência do seu segmento e o escopo do trabalho (técnico, conteúdo, links, SEO local). Como referência, serviços de SEO profissionais costumam ser contratados em planos mensais, e o investimento cresce com a competitividade das palavras-chave. Por isso, o ideal é fazer um diagnóstico e receber uma proposta personalizada. Desconfie de preços muito baixos e de promessas de garantia de posição.",
+  },
+  {
+    question: "Avaliações negativas no Perfil da Empresa no Google (antigo Google Meu Negócio) afetam minhas vendas e pedidos de orçamento?",
+    answer:
+      "Sim. As avaliações influenciam a confiança do cliente antes mesmo de ele entrar no seu site, e a nota também pesa no ranqueamento local. O ideal é responder todas as avaliações, inclusive as negativas, de forma educada e profissional, buscar resolver o problema e incentivar clientes satisfeitos a avaliar. Uma ou outra avaliação ruim, bem respondida, pode até aumentar a credibilidade.",
+  },
+  {
+    question: "Consigo chegar à primeira página do Google usando construtores de sites prontos (Wix, WordPress, Squarespace etc.)?",
+    answer:
+      "Sim, é possível. Hoje essas plataformas permitem configurar títulos, descrições, URLs e outros recursos de SEO. Os pontos de atenção são a velocidade de carregamento, a limitação de personalização técnica em algumas plataformas e a qualidade do conteúdo. O que mais pesa no resultado é a estratégia, e não a ferramenta.",
+  },
+  {
+    question: "É possível chegar à primeira página sem saber programação (HTML, CSS ou JavaScript)?",
+    answer:
+      "Depende: tudo vai depender do nível da sua concorrência atual. Código otimizado é importante sim, mas é só uma parte do SEO, além disso temos: pesquisa de palavras-chave, conteúdo de qualidade, estrutura das páginas, experiência do usuário e construção de autoridade. Os ajustes técnicos mais avançados podem ser feitos por um profissional.",
+  },
+  {
+    question: "Vale a pena contratar uma empresa especializada em SEO?",
+    answer:
+      "Na maioria dos casos, sim, principalmente se você não tem tempo ou conhecimento para executar a estratégia. Um time de especialistas experientes acelera o processo, evita erros que podem prejudicar o site, acompanha métricas e resultados. Antes de contratar, peça cases, relatórios de exemplo e explicações claras do que será feito, e fuja de quem garante o primeiro lugar.",
+  },
+  {
+    question: "Quantos artigos ou páginas preciso criar para posicionar meu site na primeira página do Google?",
+    answer:
+      "Não há número fixo. O que conta é a consistência de publicação e cobrir bem os assuntos que seu cliente busca. Uma boa base é ter uma página para cada serviço ou produto principal, além de artigos no blog que respondam às dúvidas do seu público. Em geral, um conteúdo completo e bem feito vale mais do que vários textos superficiais. O diagnóstico das palavras-chave e da concorrência indica a quantidade ideal para o seu caso.",
+  },
+  {
+    question: "Se o código do meu site não estiver otimizado, ainda assim ele consegue chegar à primeira página sem anúncios?",
+    answer:
+      "Pode conseguir mas não por muito tempo, principalmente em segmentos com pouca concorrência e com conteúdo muito bom. Mas problemas técnicos, como site lento, que não funciona bem no celular ou com páginas que o Google não consegue indexar, dificultam o ranqueamento e reduzem as chances em mercados competitivos. O ideal é corrigir a base técnica para o conteúdo render mais.",
+  },
+  {
+    question: "Para aparecer na primeira página como anúncio (Google Ads), também preciso fazer otimizações?",
+    answer:
+      "Sim. O anúncio aparece por meio de um leilão, mas o Google avalia a qualidade da campanha e da página de destino (relevância do anúncio, experiência na página e velocidade). Uma página bem otimizada melhora o Índice de Qualidade, o que pode reduzir o custo por clique e aumentar as conversões. Além disso, é preciso configurar bem as palavras-chave, a segmentação e o acompanhamento de resultados. A diferença é que por tratar de publicidade paga, o resultado deste tipo de otimização é imediato.",
+  },
+  {
+    question: "Qual a diferença de SEO e Google Ads?",
+    answer:
+      "A diferença é que SEO busca posicionar seu site nos resultados naturais (gratuitos), da pesquisa do Google por mérito e relevância, enquanto o Google Ads compra espaço nos resultados patrocinados (pagos), normalmente cobrando por clique. De um jeito bem prático: Google Ads é como alugar um espaço no topo (entra rápido, mas some se a verba acaba) e SEO é construir o próprio terreno (demora mais, mas sustenta visitas sem pagar por clique).",
+  },
+];
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Como Colocar Meu Site na Primeira Página do Google Passo a Passo",
+  description:
+    "Guia direto com 8 passos para colocar seu site na primeira página do Google e ser encontrado por quem procura seus produtos ou serviços.",
+  datePublished: "2026-12-17",
+  dateModified: "2026-12-17",
+  author: { "@type": "Organization", name: "CRIASITESEO" },
+  publisher: { "@type": "Organization", name: "CRIASITESEO" },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.criasiteseo.com.br/como-colocar-meu-site-primeira-pagina-google/",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
+const jsonLd = [articleJsonLd, faqJsonLd];
+const coverAlt = "Como colocar meu site na primeira página do Google";
+const coverDesktop = "/images/blog/como-colocar-meu-site-primeira-pagina-google-1200x630.webp";
+const coverMobile = "/images/blog/como-colocar-meu-site-primeira-pagina-google-640x336.webp";
+const ogImage = "/images/blog/como-colocar-meu-site-primeira-pagina-google-og-image.jpg";
+---
+
+<Layout
+  variant="blog"
+  title="Como Colocar Meu Site na Primeira Página do Google em 8 Passos"
+  description="Guia direto com 8 passos para colocar seu site na primeira página do Google e ser encontrado por quem procura seus produtos ou serviços."
+  image={ogImage}
+  {jsonLd}
+>
+  <section class="article-hero">
+    <div class="article-hero-lead">
+      <nav class="article-breadcrumb" aria-label="Navegação estrutural">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/seo/">SEO</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Como Colocar Meu Site na Primeira Página do Google</span>
+      </nav>
+      <h1>Como colocar meu site na primeira página do Google: 8 Passos para aparecer nas pesquisas do Google</h1>
+      <p>
+        Um guia direto para empresas que querem aparecer na primeira página do Google, ser encontrado por quem procura seus produtos ou serviços e aumentar pedidos de orçamento e contatos por telefone e WhatsApp.
+      </p>
+      <div class="article-time-date">
+        <span>
+          <Icon name="clock" class="ico-xs" /> 12 minutos de leitura
+        </span>
+        <span>
+          <svg
+            class="article-time-date-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M8 2v4" />
+            <path d="M16 2v4" />
+          </svg>{" "}
+          <time datetime="2026-12-17">17 de dezembro de 2026</time>
+        </span>
+      </div>
+      <figure class="article-cover">
+        <picture>
+          <!-- Mobile: entrega o arquivo leve de 640x336 -->
+          <source media="(max-width: 768px)" srcset={coverMobile} type="image/webp" />
+          <!-- Desktop: entrega o arquivo nítido de 1200x630 -->
+          <source media="(min-width: 769px)" srcset={coverDesktop} type="image/webp" />
+          <!-- Fallback e referência exata para o Google Imagens -->
+          <img
+            src={ogImage}
+            alt={coverAlt}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            style="width: 100%; height: auto;"
+          />
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <article class="article-content">
+    <p class="article-lead">
+      Estar na primeira página do Google, é essencial para qualquer empresa que queira aumentar as chances de ser encontrada por potenciais clientes que procuram seus produtos ou serviços. Se o seu site não aparece na primeira página, você está perdendo oportunidades valiosas de negócios e de vender todos os dias com segurança e previsibilidade.
+    </p>
+
+    <p>
+      Imagine o seguinte cenário: Um cliente com dinheiro no bolso e pressa para resolver um problema pega o celular e digita no Google exatamente o que você vende. Ele vê dez resultados. Clica em um, talvez dois ou três. E fecha a compra com um deles.
+    </p>
+    <p>
+      Se o seu site não apareceu nessa lista, para esse cliente sua empresa simplesmente não existe. E o pior: ele não vai até a segunda página procurar por você. Quase ninguém vai. A segunda página do Google é, na prática, o lugar onde os negócios vão para não ser encontrados.
+    </p>
+    <p>
+      A boa notícia? Chegar à primeira página não é mágica, não é sorte e não exige que você entenda de tecnologia. Exige fazer as coisas certas, na ordem certa. É isso que você vai ver agora.
+    </p>
+
+    <nav class="article-toc" aria-label="Sumário">
+      <details open>
+        <summary>O que veremos neste artigo</summary>
+        <ol>
+          <li>
+            <a href="#por-que-seu-site-ainda-nao-aparece-na-primeira-pagina-do-google-e-o-que-isso-custa">
+              1. Por que seu site ainda não aparece na primeira página do Google (e o que isso custa)
+            </a>
+          </li>
+          <li>
+            <a href="#as-14-formas-de-colocar-seu-site-na-primeira-pagina-do-google">
+              2. As 14 formas de colocar seu site na primeira página do Google
+            </a>
+          </li>
+          <li>
+            <a href="#passo-1-descubra-o-que-seu-cliente-realmente-digita">
+              3. Passo 1: Descubra o que seu cliente realmente digita
+            </a>
+          </li>
+          <li>
+            <a href="#passo-2-de-a-cada-servico-a-sua-propria-pagina">
+              4. Passo 2: Dê a cada serviço a sua própria página
+            </a>
+          </li>
+          <li>
+            <a href="#passo-3-responda-duvidas-antes-que-o-cliente-pergunte">
+              5. Passo 3: Responda dúvidas antes que o cliente pergunte
+            </a>
+          </li>
+          <li>
+            <a href="#passo-4-tenha-um-site-rapido-organizado-e-facil-de-navegar">
+              6. Passo 4: Tenha um site rápido, organizado e fácil de navegar em celulares, computadores e tablets
+            </a>
+          </li>
+          <li>
+            <a href="#passo-5-cuide-do-seu-perfil-de-empresa-no-google">
+              7. Passo 5: Cuide do seu perfil de empresa no Google
+            </a>
+          </li>
+          <li>
+            <a href="#passo-6-transforme-clientes-satisfeitos-em-avaliacoes">
+              8. Passo 6: Transforme clientes satisfeitos em avaliações
+            </a>
+          </li>
+          <li>
+            <a href="#passo-7-faca-outros-sites-falarem-bem-de-voce">
+              9. Passo 7: Faça outros sites falarem bem de você
+            </a>
+          </li>
+          <li>
+            <a href="#passo-8-otimize-seu-site-para-aparecer-nas-pesquisas-do-google">
+              10. Passo 8: Otimize seu site para aparecer nas pesquisas do Google
+            </a>
+          </li>
+          <li>
+            <a href="#bonus-acompanhe-os-resultados-e-identifique-oportunidades-de-melhoria">
+              11. Bônus: Acompanhe os resultados e identifique oportunidades de melhoria
+            </a>
+          </li>
+          <li>
+            <a href="#quanto-tempo-vai-levar-para-colocar-meu-site-na-primeira-pagina-do-google">
+              12. Quanto tempo vai levar para colocar meu site na primeira página do Google?
+            </a>
+          </li>
+          <li>
+            <a href="#e-se-eu-contratar-uma-pessoa-para-fazer-isso-pra-mim">
+              13. E se eu contratar uma pessoa para fazer isso pra mim?
+            </a>
+          </li>
+          <li>
+            <a href="#perguntas-frequentes">14. Perguntas frequentes</a>
+          </li>
+        </ol>
+      </details>
+    </nav>
+
+    <h2 id="por-que-seu-site-ainda-nao-aparece-na-primeira-pagina-do-google-e-o-que-isso-custa">
+      Por que seu site ainda não aparece na primeira página do Google (e o que isso custa)
+    </h2>
+    <p>
+      Muitos empresários investem em um site bonito, pagam por ele, publicam e esperam. Nada acontece. O telefone não toca, os pedidos não chegam, e a conclusão costuma ser: “site não funciona para o meu tipo de negócio”.
+    </p>
+    <p>
+      Na verdade, se seu site tem o design agradável, de fácil navegação e apresenta seus produtos e serviços da forma correta — o problema quase nunca é o site em si. É que o Google não tem motivos suficientes para mostrá-lo na frente dos concorrentes.
+    </p>
+    <p>
+      Pense no Google como um gerente de loja muito exigente. Quando alguém pergunta “onde posso comprar isso?”, ele só indica as lojas em que confia: as que respondem bem, atendem rápido, têm boa reputação e são fáceis de encontrar.
+    </p>
+    <p>
+      Então a pergunta certa não é “como enganar o Google?”. Mas sim “como me tornar a resposta mais confiável para o meu site aparecer na primeira página e ser encontrado pelo meu cliente na pesquisa do Google?”.
+    </p>
+
+    <h2 id="as-14-formas-de-colocar-seu-site-na-primeira-pagina-do-google">
+      As 14 formas de colocar seu site na primeira página do Google
+    </h2>
+    <ol>
+      <li><strong>Google Ads:</strong> anúncios pagos ou patrocinados, que aparecem no topo e no rodapé dos resultados da pesquisa do Google.</li>
+      <li><strong>Respostas de IA:</strong> AI Overviews e Modo IA do Google — resumos gerados por inteligência artificial, com links para as fontes consultadas.</li>
+      <li><strong>Perfil da Empresa no Google:</strong> ficha com endereço, horário, avaliações, fotos e postagens, exibida em buscas locais e no Google Maps.</li>
+      <li><strong>Google Imagens:</strong> fotos e ilustrações do seu site que aparecem em destaque nos resultados de busca.</li>
+      <li><strong>Vídeos:</strong> vídeos do YouTube e de outras plataformas exibidos em blocos ou carrosséis na página de resultados.</li>
+      <li><strong>Resultados orgânicos:</strong> lista de sites, os links tradicionais ranqueados pela relevância e qualidade do conteúdo.</li>
+      <li><strong>Google Shopping:</strong> vitrine de produtos com carrossel com fotos, preços e nomes de lojas quando a pessoa busca um produto para comprar. Pode ser paga (anúncios) ou gratuita (listagens).</li>
+      <li><strong>As pessoas também perguntam (People Also Ask):</strong> caixa com perguntas relacionadas ao tema que, ao serem clicadas, exibem uma resposta curta e o link da fonte.</li>
+      <li><strong>Principais notícias (Top Stories):</strong> blocos em destaque com manchetes recentes de portais jornalísticos quando o assunto está em alta.</li>
+      <li><strong>Painel de conhecimento (Knowledge Panel):</strong> caixa informativa que aparece à direita (no computador) ou no topo (no celular), com um resumo sobre uma personalidade, empresa, filme, livro ou cidade.</li>
+      <li><strong>Trechos em destaque (Featured Snippets):</strong> respostas diretas (parágrafo, lista ou tabela) extraídas de um site comum e exibidas no topo, sem depender da IA generativa.</li>
+      <li><strong>Respostas diretas e ferramentas interativas:</strong> calculadoras, conversores de moeda, previsão do tempo, placares ao vivo, tradutores e letras de músicas que funcionam dentro da própria página de resultados.</li>
+      <li><strong>Discussões e fóruns:</strong> bloco dedicado a debates recentes em plataformas como Reddit, Quora e fóruns especializados, comum quando o usuário busca opiniões reais.</li>
+      <li><strong>Vagas, voos e hotéis:</strong> agregadores que filtram vagas de emprego, passagens aéreas e hospedagens diretamente na tela de busca.</li>
+    </ol>
+    <p>
+      Dependendo do nicho e modelo do seu negócio, alguns itens não vão se encaixar ou fazer sentido para o site da sua empresa, mas estar em pelo menos nos quatro primeiros itens desta lista é fundamental para conseguir tráfego para seu site. Vamos aos passos práticos para colocar seu site na primeira página do Google.
+    </p>
+
+    <h2 id="passo-1-descubra-o-que-seu-cliente-realmente-digita">
+      Passo 1: Descubra o que seu cliente realmente digita
+    </h2>
+    <p>
+      É o erro mais comum e o mais caro: escrever no site as palavras que você usa, e não as que o cliente usa.
+    </p>
+    <p>
+      Você diz “soluções corporativas integradas de refrigeração”. Seu cliente digita “empresa de ar-condicionado para escritório em São Paulo”.
+    </p>
+    <ul>
+      <li>Liste as 10 perguntas que seus clientes mais fazem antes de comprar.</li>
+      <li>Anote as palavras exatas que eles usam ao ligar, mandar mensagem ou pedir orçamento.</li>
+      <li>Use essas mesmas palavras nos títulos e textos do seu site.</li>
+    </ul>
+    <p>Simples assim. Quem fala a língua do cliente é encontrado primeiro.</p>
+
+    <h2 id="passo-2-de-a-cada-servico-a-sua-propria-pagina">
+      Passo 2: Dê a cada serviço a sua própria página
+    </h2>
+    <p>
+      Um site com uma única página “Serviços” listando tudo de uma vez é como uma vitrine com todos os produtos empilhados. O Google não entende o que você faz de melhor, o cliente também não. Seja específico.
+    </p>
+    <ul>
+      <li>Crie uma página para cada serviço ou produto importante.</li>
+      <li>Em cada uma, explique: para quem é, que problema resolve, como funciona e quanto custa (ou como pedir orçamento).</li>
+      <li>Inclua a cidade ou região onde você atende, se o seu negócio é local.</li>
+    </ul>
+    <p>
+      Cada página bem feita leva tempo e dá trabalho de fazer — mas ao invés de uma, são várias portas de entrada para novos clientes.
+    </p>
+
+    <h2 id="passo-3-responda-duvidas-antes-que-o-cliente-pergunte">
+      Passo 3: Responda dúvidas antes que o cliente pergunte
+    </h2>
+    <p>
+      Cliente gosta de comprar mas não gosta que ninguém venda pra ele. Cliente em dúvida trava e não compra. Cliente que encontra a resposta no seu site, toma a decisão e compra de você.
+    </p>
+    <p>
+      É por isso que as empresas que mais aparecem no Google são as que mais ensinam. Elas publicam textos que respondem perguntas reais como:
+    </p>
+    <ul>
+      <li>“Como fazer…?”</li>
+      <li>“Quanto custa…?”</li>
+      <li>“Como escolher…?”</li>
+      <li>“Vale a pena…?”</li>
+      <li>“Qual a diferença entre… e…?”</li>
+    </ul>
+    <p>
+      Crie um blog, publique um conteúdo por semana (se puder duas ou três vezes por semana, melhor ainda), respondendo a uma dessas dúvidas de forma clara, objetiva e sem enrolação. Em poucos meses, você deixa de ser só mais um site e passa a ser a referência e autoridade no assunto.
+    </p>
+
+    <h2 id="passo-4-tenha-um-site-rapido-organizado-e-facil-de-navegar">
+      Passo 4: Tenha um site rápido, organizado e fácil de navegar em celulares, computadores e tablets
+    </h2>
+    <p>
+      Seu cliente está no celular, provavelmente com pressa. Se o site demora para abrir, ele sai. Se o texto fica pequeno demais e o botão não funciona, ele sai. E o Google percebe isso e passa a mostrar você menos.
+    </p>
+    <ul>
+      <li>Abra seu site agora, no seu celular, com a internet do dia a dia. Ele carrega em poucos segundos?</li>
+      <li>Consegue ler sem dar zoom e achar o botão de contato, telefone da empresa ou Whatsapp sem procurar?</li>
+    </ul>
+    <p>
+      Se a resposta for “não” para qualquer uma, essa é causa possível de abandono dos clientes ao acessarem seu site.
+    </p>
+    <p>
+      Imagine investir em divulgação, conquistar visitantes e, quando alguém acessa seu site, encontrar páginas demoradas, informações desorganizadas ou dificuldades para localizar seus serviços. A experiência ruim pode fazer o visitante desistir antes mesmo de conhecer sua empresa.
+    </p>
+    <p>
+      Um site profissional precisa transmitir confiança, apresentar informações com clareza e funcionar corretamente em computadores, tablets e celulares. Além de melhorar a experiência dos visitantes, esses cuidados ajudam a construir uma presença digital mais preparada para competir nos resultados de pesquisa.
+    </p>
+    <p>
+      Avalie seu site como se você fosse um comprador visitando a empresa pela primeira vez. Verifique se consegue encontrar rapidamente os serviços, entender os diferenciais e solicitar um orçamento sem dificuldades.
+    </p>
+
+    <h2 id="passo-5-cuide-do-seu-perfil-de-empresa-no-google">
+      Passo 5: Cuide do seu perfil de empresa no Google
+    </h2>
+    <p>
+      Se você atende clientes regionais, este passo vale ouro e costuma ser o mais rápido para dar resultados.
+    </p>
+    <p>
+      Sabe aquele quadro com endereço, telefone, horário de funcionamento, fotos e avaliações que aparecem ao lado do mapa? São perfis de empresas no Google, e é gratuito, não precisa pagar nada para aparecer.
+    </p>
+    <p>O que fazer:</p>
+    <ul>
+      <li>Preencha com todas as informações da sua empresa: Nome comercial, endereço, telefone, horários, serviços e fotos reais.</li>
+      <li>Mantenha as informações e publicações sempre atualizadas.</li>
+      <li>Publique novidades e fotos com frequência.</li>
+    </ul>
+    <p>
+      Perfil completo, ativo e atualizado passa mais confiança, tanto para o cliente quanto para o Google.
+      <a href="https://www.google.com/intl/pt-BR/business/" target="_blank" rel="noopener">Gerenciar Perfil da Empresa no Google</a>
+    </p>
+
+    <h2 id="passo-6-transforme-clientes-satisfeitos-em-avaliacoes">
+      Passo 6: Transforme clientes satisfeitos em avaliações
+    </h2>
+    <p>
+      Pergunte a si mesmo: você escolheria entre dois restaurantes, um com 3 comentários e outro com 120 avaliações elogiando o atendimento? Seu cliente pensa igual. O Google também.
+    </p>
+    <p>O que fazer:</p>
+    <ul>
+      <li>Peça avaliação logo depois de entregar um bom resultado, quando o cliente está mais satisfeito.</li>
+      <li>Facilite: envie o link direto por mensagem ou, se sua empresa tiver portas abertas ao público, coloque um QR-code na recepção para facilitar a avaliação.</li>
+      <li>Responda todas as avaliações, as boas e as ruins, com educação e profissionalismo.</li>
+    </ul>
+    <p>Avaliações são a sua prova social e reputação: elas vendem por você enquanto você dorme.</p>
+
+    <h2 id="passo-7-faca-outros-sites-falarem-bem-de-voce">
+      Passo 7: Faça outros sites falarem bem de você
+    </h2>
+    <p>
+      Quando sites respeitados citam ou indicam o seu, o Google entende: “essa empresa é séria, outras pessoas confiam nela”.
+    </p>
+    <p>O que fazer:</p>
+    <ul>
+      <li>Cadastre sua empresa em diretórios e associações do seu setor.</li>
+      <li>Busque parcerias com fornecedores, clientes e entidades que possam citar você.</li>
+      <li>Ofereça artigos ou entrevistas para portais e blogs do seu mercado.</li>
+    </ul>
+    <p>Pense nisso como indicação boca a boca, só que em escala.</p>
+
+    <h2 id="passo-8-otimize-seu-site-para-aparecer-nas-pesquisas-do-google">
+      Passo 8: Otimize seu site para aparecer nas pesquisas do Google
+    </h2>
+    <p>
+      Ter um site bonito e apresentar bons serviços não significa, automaticamente, que sua empresa será encontrada no Google.
+    </p>
+    <p>
+      É necessário trabalhar diversos aspectos para que o buscador compreenda o conteúdo das páginas e consiga identificar quando elas são relevantes para determinada pesquisa.
+    </p>
+    <p>
+      Esse trabalho envolve melhorar títulos, organizar informações, utilizar expressões relacionadas aos serviços oferecidos, estruturar as páginas e facilitar a navegação entre os conteúdos.
+    </p>
+    <p>
+      Por exemplo, uma página sobre criação de sites pode apresentar naturalmente informações sobre desenvolvimento profissional, sites institucionais, lojas virtuais, desempenho e soluções para empresas.
+    </p>
+    <p>
+      O objetivo não é repetir palavras incessantemente, mas apresentar informações relevantes que correspondam ao que os potenciais clientes procuram.
+    </p>
+    <p>
+      Esse conjunto de ações faz parte do SEO (Search Engine Optimization), conhecido como otimização para mecanismos de busca.
+    </p>
+    <p>
+      Trabalhe a otimização de cada página do seu site, considerando o assunto principal, as necessidades do público e as pesquisas relacionadas aos produtos e serviços da sua empresa.
+    </p>
+    <p>
+      Cadastre o site no <a href="https://search.google.com/search-console/" target="_blank" rel="noopener">Google Search Console</a> para enviar o sitemap, as URLs e acompanhar o desempenho do seu site.
+    </p>
+
+    <h2 id="bonus-acompanhe-os-resultados-e-identifique-oportunidades-de-melhoria">
+      Bônus: Acompanhe os resultados e identifique oportunidades de melhoria
+    </h2>
+    <p>
+      Colocar seu site na primeira página do Google não deve ser tratado como uma ação isolada com achismos. É um trabalho contínuo de análise, melhoria e acompanhamento.
+    </p>
+    <p>
+      A experiência e competência na hora de implementar tudo isso que falamos aqui ajuda na velocidade e a chegar mais perto de bons resultados — mas para que isso possa ser potencializado, só é possível através de monitoramento constante, testes A/B e otimizações de conversões (CRO).
+    </p>
+    <p>
+      Afinal, não basta conquistar visitantes: é necessário entender se eles estão chegando por pesquisas relevantes e se essas visitas estão gerando oportunidades comerciais.
+    </p>
+    <p>Alguns indicadores ajudam a avaliar o desempenho:</p>
+    <ul>
+      <li><strong>Visibilidade:</strong> quantas vezes seu site aparece nos resultados de pesquisa.</li>
+      <li><strong>Posicionamento:</strong> em quais posições suas páginas aparecem para determinadas pesquisas.</li>
+      <li><strong>Cliques:</strong> quantas pessoas acessam seu site pelos resultados do Google.</li>
+      <li><strong>Consultas:</strong> quais termos as pessoas utilizam para encontrar sua empresa.</li>
+      <li><strong>Conversões:</strong> quantos visitantes entram em contato, solicitam orçamentos ou realizam outras ações comerciais.</li>
+    </ul>
+    <p>
+      O <a href="https://search.google.com/search-console/" target="_blank" rel="noopener">Google Search Console</a> e o
+      <a href="https://analytics.google.com/" target="_blank" rel="noopener"> Google Analytics</a>, são ferramentas que ajudam a acompanhar essas informações do seu site em tempo real.
+    </p>
+    <p>
+      Com esses dados, é possível identificar páginas que precisam de melhorias, pesquisas que apresentam oportunidades e conteúdos que merecem ser ampliados. Acompanhe regularmente o desempenho do seu site e tome decisões com base nos resultados. Não dependa apenas da posição de uma palavra-chave para avaliar o sucesso da sua presença digital.
+    </p>
+
+    <h2 id="quanto-tempo-vai-levar-para-colocar-meu-site-na-primeira-pagina-do-google">
+      Quanto tempo vai levar para colocar meu site na primeira página do Google?
+    </h2>
+    <p>
+      Vou ser honesto com você, porque você merece uma resposta honesta.
+    </p>
+    <p>
+      Com anúncios pagos (Google Ads), o prazo é bem menor. Entre criar o site e colocar a campanha no ar, o processo leva em média de 2 a 7 dias. Este método recomendamos para empresas que não podem esperar semanas ou meses para o site ranquear nos resultados naturais da pesquisa do Google com SEO.
+    </p>
+    <p>
+      Com otimização de SEO no site (resultados orgânicos do Google sem pagar por anúncios), é totalmente possível chegar à primeira página do Google, mas não existe garantia de primeiro lugar de um dia para o outro, e você deve desconfiar de quem promete isso. O que existe é um trabalho consistente que, em geral, mostra os primeiros sinais em poucos meses e cresce com o tempo.
+    </p>
+    <p>
+      Existem sim, algum casos raros que conseguimos posicionar um site na primeira página do Google em semanas. Isso só é possível responder depois de analisar seu tipo de negócio, seus concorrentes e quais palavras-chave trazem resultado para seu negócio.
+    </p>
+    <p>
+      Há ainda uma diferença importante: o anúncio pago desaparece no minuto em que você para de pagar ou o saldo de crédito acaba. Já o SEO que você constrói, continua trabalhando a seu favor e traz uma economia significativa em comparação com o investimento contínuo em publicidade. É como comprar um imóvel em vez de pagar aluguel para sempre.
+    </p>
+
+    <h2 id="e-se-eu-contratar-uma-pessoa-para-fazer-isso-pra-mim">
+      E se eu contratar uma pessoa para fazer isso pra mim?
+    </h2>
+    <p>
+      Você arriscaria implementar uma estratégia complexa de SEO, que demanda vários profissionais experientes nas mãos de um estagiário, sem saber se realmente vai trazer resultados?
+    </p>
+    <p>
+      Você não precisa passar por nada disso ou tentar chegar à primeira página do Google por meses tentando sozinho.
+    </p>
+    <p>
+      Cuidamos de tudo isso por você, com método, transparência e relatórios claros, para que você acompanhe o resultado em linguagem de negócio: mais visitas, mais contatos, mais vendas.
+    </p>
+    <p>
+      Fale com a gente e receba uma análise gratuita de SEO do seu site. Vamos mostrar onde você está hoje, o que está te fazendo perder clientes, como os concorrentes estão levando seus clientes e qual é o caminho mais curto para chegar até a tão sonhada primeira página do Google.
+    </p>
+    <p>
+      Sem compromisso. Sem glossário de tecnologia. Só um plano de ação claro para seu negócio aparecer no Google quando o cliente procurar seus produtos ou serviços.
+    </p>
+
+    <div class="article-cta">
+      <h2>Quero minha análise de primeira página do Google gratuita</h2>
+      <p>
+        Descubra onde seu site está hoje e o caminho mais curto para a primeira página do Google.
+      </p>
+      <a href="/orcamento/" class="btn btn--primary btn--md">
+        Solicitar análise gratuita <Icon name="arrow" class="ico-sm" />
+      </a>
+    </div>
+
+    <p>
+      Seus concorrentes já estão aparecendo para os clientes que deveriam ser seus e cada semana de espera é mais um cliente fechando com outra empresa. Comece hoje.
+    </p>
+
+    <section id="faq" class="article-faq">
+      <h2 id="perguntas-frequentes">Perguntas frequentes sobre como colocar seu site na primeira página do Google</h2>
+      {faqs.map((faq, index) => (
+        <details class="toc-faq">
+          <summary>
+            {index + 1}. {faq.question}
+          </summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Layout>

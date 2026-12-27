@@ -1,0 +1,522 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import MailForm from '../components/MailForm.astro';
+import BlogList from '../components/BlogList.astro';
+import { pages, site } from '../data/site';
+
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const s = page.slug;
+
+const serviceList = [
+  {
+    icon: 'code',
+    title: 'Criação de sites',
+    description: 'Sites institucionais e landing pages rápidos, responsivos e pensados para transformar visitantes em contatos.',
+    items: ['Design estratégico', 'Copy focada em conversão', 'Performance e responsividade'],
+    href: '/servicos/criacao-sites/',
+  },
+  {
+    icon: 'search',
+    title: 'SEO',
+    description: 'Estratégia técnica e de conteúdo para sua empresa conquistar posições e atrair visitantes qualificados.',
+    items: ['Auditoria técnica', 'Pesquisa de palavras-chave', 'Conteúdo e SEO local'],
+    href: '/servicos/seo/',
+  },
+  {
+    icon: 'target',
+    title: 'GEO',
+    description: 'Estruturamos seu conteúdo para aumentar a presença da marca em respostas geradas por mecanismos de inteligência artificial.',
+    items: ['Conteúdo estruturado', 'Autoridade e relevância', 'Otimização para respostas de IA'],
+    href: '/servicos/geo/',
+  },
+  {
+    icon: 'sparkles',
+    title: 'AEO',
+    description: 'Organizamos o conteúdo para responder com clareza às perguntas do público e facilitar sua compreensão por mecanismos de resposta.',
+    items: ['Mapeamento de perguntas', 'Respostas objetivas', 'Conteúdo estruturado'],
+    href: '/servicos/aeo/',
+  },
+  {
+    icon: 'map',
+    title: 'Perfil da Empresa no Google',
+    description: 'Otimização completa para destacar sua empresa nas buscas locais, no Google Maps e nas avaliações.',
+    items: ['Configuração do perfil', 'Categorias e serviços', 'Estratégia de avaliações'],
+    href: '/servicos/perfil-empresa-google/',
+  },
+  {
+    icon: 'chart',
+    title: 'Painel de resultados',
+    description: 'Visibilidade sobre visitas orgânicas e ações de contato geradas pelo seu site.',
+    items: ['WhatsApp por dispositivo', 'Formulários enviados', 'Cliques no telefone'],
+    featured: true,
+  },
+];
+
+const companySteps = [
+  ['01', 'Clareza'],
+  ['02', 'Estratégia'],
+  ['03', 'Execução'],
+  ['04', 'Evolução'],
+];
+
+const principles = [
+  ['Sem promessas vazias', 'Trabalhamos com metas realistas, dados claros e comunicação transparente.'],
+  ['Design com intenção', 'Cada escolha visual deve orientar, informar ou ajudar o visitante a agir.'],
+  ['Parceria contínua', 'Um bom site evolui com o negócio. Estamos presentes além do lançamento.'],
+];
+
+const quoteSteps = [
+  ['1', 'Análise inicial', 'Lemos as informações e entendemos o momento da sua empresa.'],
+  ['2', 'Conversa de alinhamento', 'Marcamos uma conversa para aprofundar objetivos e prioridades.'],
+  ['3', 'Proposta personalizada', 'Você recebe escopo, prazo e investimento de forma clara.'],
+];
+
+const isDesigned = [
+  'servicos',
+  'empresa',
+  'contato',
+  'orcamento',
+  'politica-de-privacidade',
+  'termos-de-uso',
+  'blog',
+].includes(s);
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
+  month: 'long',
+  year: 'numeric',
+}).format(new Date());
+---
+
+<Layout
+  variant={
+    s === 'servicos' || s === 'blog' || s === 'orcamento' || s === 'contato'
+      ? 'home'
+      : 'internal'
+  }
+  title={page.title}
+  description={page.description}
+>
+  {
+    s === 'servicos' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Serviços"
+          title="Estratégia completa para sua empresa"
+          accent="crescer no digital."
+          text="Do primeiro acesso ao contato comercial: cuidamos de cada etapa para transformar seu site em um canal de aquisição."
+          image="/images/banner_servicos_1920x750px.webp"
+          imageMobile="/images/banner_servicos_768x1024px.webp"
+        />
+        <section class="section">
+          <div class="wrap-sm">
+            <div class="int-services-grid">
+              {serviceList.map((service) => (
+                <article class:list={['int-service', { 'is-featured': service.featured }]}>
+                  <span class="int-service-icon"><Icon name={service.icon} class="ico" /></span>
+                  <h2>
+                    {service.href ? <a href={service.href}>{service.title}</a> : service.title}
+                  </h2>
+                  <p>{service.description}</p>
+                  <ul class="int-service-items">
+                    {service.items.map((item) => (
+                      <li class="int-service-item">
+                        <Icon name="check" class="ico-sm" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <div class="int-cta-box">
+              <h2>Qual solução faz sentido para sua empresa?</h2>
+              <p>Conte seus objetivos e receba uma recomendação clara, sem compromisso.</p>
+              <a href="/orcamento/" class="btn btn--primary btn--md">
+                Solicitar orçamento <Icon name="arrow" class="ico-sm" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+  {
+    s === 'empresa' && (
+      <Fragment>
+        <PageHero
+          eyebrow="A empresa"
+          title="Estratégia antes do design."
+          accent="Resultados antes da vaidade."
+          text="Somos um parceiro digital para empresas que precisam de clareza, presença e crescimento mensurável."
+        />
+        <section class="section">
+          <div class="wrap-sm int-company">
+            <div>
+              <p class="int-kicker">Nossa forma de trabalhar</p>
+              <h2>Entendemos o negócio antes de abrir qualquer ferramenta.</h2>
+              <p>
+                Cada projeto começa com uma análise do seu mercado, público e
+                objetivos. Só então definimos a arquitetura, a mensagem e a
+                tecnologia que irão sustentar sua presença digital.
+              </p>
+              <p>
+                Você participa das decisões, acompanha a evolução e recebe uma
+                solução criada para a sua realidade — não um modelo pronto.
+              </p>
+            </div>
+            <div class="int-steps">
+              {companySteps.map(([number, label]) => (
+                <div class="int-step">
+                  <span>{number}</span>
+                  <strong>{label}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="int-principles">
+          <div class="wrap-sm">
+            <p class="int-kicker int-kicker--center">Nossos princípios</p>
+            <div class="int-principles-grid">
+              {principles.map(([title, text]) => (
+                <article class="int-principle">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+  {
+    s === 'contato' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Contato"
+          title="Vamos conversar sobre o"
+          accent="seu próximo passo."
+          text="Tire dúvidas, conte seu desafio ou marque uma conversa. Retornamos assim que possível."
+          image="/images/banner_contato_1920x750px.webp"
+          imageMobile="/images/banner_contato_768x1024px.webp"
+        />
+        <section class="section">
+          <div class="wrap-sm int-2col">
+            <aside class="int-aside">
+              <h2>Fale diretamente</h2>
+              <p>Prefere outro canal? Entre em contato por e-mail ou telefone.</p>
+              <div class="int-contact-list">
+                <a href={`mailto:${site.email}`} class="int-contact-item">
+                  <span class="int-contact-icon"><Icon name="mail" class="ico" /></span>
+                  {site.email}
+                </a>
+                <div class="int-contact-item is-static">
+                  <span class="int-contact-icon"><Icon name="phone" class="ico" /></span>
+                  Telefone a definir
+                </div>
+              </div>
+            </aside>
+
+            <div class="int-form-card">
+              <h2>Envie sua mensagem</h2>
+              <p>O formulário abrirá seu aplicativo de e-mail para concluir o envio.</p>
+              <MailForm />
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+  {
+    s === 'orcamento' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Orçamento"
+          title="Vamos transformar sua ideia em um"
+          accent="projeto que vende."
+          text="Conte o que sua empresa precisa. Analisaremos o cenário para recomendar o escopo mais adequado."
+          image="/images/banner_orcamento_1920x750px.webp"
+          imageMobile="/images/banner_orcamento_768x1024px.webp"
+        />
+        <section class="section">
+          <div class="wrap-sm int-2col">
+            <aside class="int-aside">
+              <p class="int-kicker">O que acontece depois?</p>
+              <div class="int-quote-steps">
+                {quoteSteps.map(([n, title, text]) => (
+                  <div class="int-quote-step">
+                    <span class="int-quote-num">{n}</span>
+                    <div>
+                      <h2>{title}</h2>
+                      <p>{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </aside>
+
+            <div class="int-form-card">
+              <h2>Conte sobre seu projeto</h2>
+              <p>O formulário abrirá seu aplicativo de e-mail para concluir o pedido.</p>
+              <MailForm quote />
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+  {
+    s === 'politica-de-privacidade' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Política de Privacidade"
+          title="Sua privacidade,"
+          accent="levada a sério."
+          text={page.intro ??
+            'Esta política descreve como tratamos os dados pessoais coletados neste site.'}
+        />
+        <section class="section">
+          <div class="wrap-sm int-policy">
+            <aside class="int-policy-aside">
+              <p class="int-kicker">Nesta página</p>
+              <nav class="int-policy-toc" aria-label="Seções da política">
+                {page.sections.map((section) => (
+                  <a href={`#${slugify(section.heading)}`}>{section.heading}</a>
+                ))}
+              </nav>
+              <p class="int-policy-updated">Última atualização: {policyUpdated}</p>
+            </aside>
+
+            <div class="int-policy-content">
+              {page.sections.map((section) => (
+                <article id={slugify(section.heading)} class="int-policy-section">
+                  <h2>{section.heading}</h2>
+                  {section.body.map((paragrafo) => (
+                    <p>{paragrafo}</p>
+                  ))}
+                </article>
+              ))}
+              <div class="int-policy-note">
+                <p>
+                  Em caso de dúvidas sobre esta política, entre em contato pelo
+                  e-mail <a href={`mailto:${site.email}`}>{site.email}</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+
+  {
+    s === 'termos-de-uso' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Termos de Uso"
+          title="Condições claras,"
+          accent="para usar nosso site."
+          text={page.intro ??
+            'Condições para uso do nosso site, propriedade intelectual e limitação de responsabilidade.'}
+        />
+        <section class="section">
+          <div class="wrap-sm int-policy">
+            <aside class="int-policy-aside">
+              <p class="int-kicker">Nesta página</p>
+              <nav class="int-policy-toc" aria-label="Seções dos termos">
+                {page.sections.map((section) => (
+                  <a href={`#${slugify(section.heading)}`}>{section.heading}</a>
+                ))}
+              </nav>
+              <p class="int-policy-updated">Última atualização: {policyUpdated}</p>
+            </aside>
+
+            <div class="int-policy-content">
+              {page.sections.map((section) => (
+                <article id={slugify(section.heading)} class="int-policy-section">
+                  <h2>{section.heading}</h2>
+                  {section.body.map((paragrafo) => (
+                    <p>{paragrafo}</p>
+                  ))}
+                </article>
+              ))}
+              <div class="int-policy-note">
+                <p>
+                  Ao utilizar este site, você concorda com estes termos. Em caso
+                  de dúvidas, fale com a gente pelo e-mail{' '}
+                  <a href={`mailto:${site.email}`}>{site.email}</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+
+  {
+    s === 'blog' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Blog"
+          title="Conteúdos que ajudam sua empresa a"
+          accent="vender todos os dias."
+          text="Dicas, estratégias e novidades sobre criação de sites, SEO e presença digital para o seu negócio."
+          image="/images/banner_blog_1920x750px.webp"
+          imageMobile="/images/banner_blog_768x1024px.webp"
+        />
+        <section class="section">
+          <div class="wrap-sm">
+            <BlogList />
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+
+  {
+    !isDesigned && (
+      <Fragment>
+        <PageHero eyebrow={page.title} title={page.heading} text={page.intro ?? ''} />
+        <article class="prose">
+          {page.sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.body.map((paragrafo) => (
+                <p>{paragrafo}</p>
+              ))}
+            </section>
+          ))}
+        </article>
+      </Fragment>
+    )
+  }
+</Layout>
+
+<style>
+/* --- Serviços (interna) --- */
+.int-services-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .int-services-grid { grid-template-columns: 1fr 1fr; } }
+
+.int-service { border-radius: 28px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; }
+@media (min-width: 640px) { .int-service { padding: 2.25rem; } }
+.int-service.is-featured { border-color: var(--cobre); background: var(--grad-cobre); color: #fff; }
+@media (min-width: 768px) { .int-service.is-featured { grid-column: span 2; } }
+
+.int-service-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--areia); color: var(--cobre-texto); }
+.int-service.is-featured .int-service-icon { background: rgba(255, 255, 255, 0.15); color: var(--areia-2); }
+
+.int-service h2 { margin-top: 1.75rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; }
+.int-service h2 a { color: inherit; text-decoration: none; }
+.int-service h2 a:hover { color: var(--cor-secundaria); }
+.int-service p { margin-top: 0.75rem; max-width: 42rem; line-height: 1.7; color: var(--texto-suave); }
+.int-service.is-featured p { color: rgba(255, 255, 255, 0.7); }
+
+.int-service-items { margin-top: 1.5rem; display: grid; gap: 0.75rem; list-style: none; padding: 0; }
+@media (min-width: 640px) { .int-service-items { grid-template-columns: repeat(3, 1fr); } }
+.int-service-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+.int-service-item .ico-sm { color: var(--cobre); }
+.int-service.is-featured .int-service-item .ico-sm { color: var(--areia-2); }
+
+.int-cta-box { margin-top: 4rem; border-radius: 30px; background: var(--areia); padding: 2rem; text-align: center; }
+@media (min-width: 640px) { .int-cta-box { padding: 3rem; } }
+.int-cta-box h2 { font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 700; letter-spacing: -0.02em; }
+.int-cta-box p { margin: 0.75rem auto 0; max-width: 36rem; color: var(--texto-suave); }
+.int-cta-box .btn { margin-top: 1.75rem; }
+
+/* --- Empresa --- */
+.int-company { display: grid; gap: 3.5rem; }
+@media (min-width: 1024px) { .int-company { grid-template-columns: 1fr 1fr; align-items: center; } }
+.int-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--cobre-texto); }
+.int-kicker--center { text-align: center; }
+.int-company h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; }
+.int-company p { margin-top: 1.5rem; line-height: 1.7; color: var(--texto-suave); }
+.int-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.int-step { border-radius: 1.5rem; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.5rem; }
+.int-step span { font-size: 0.875rem; font-weight: 700; color: var(--cobre); }
+.int-step strong { display: block; margin-top: 2.5rem; font-size: 1.25rem; font-weight: 700; }
+
+.int-principles { background: var(--areia-2); padding-block: 5rem; }
+@media (min-width: 640px) { .int-principles { padding-inline: 2rem; } }
+.int-principles-grid { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .int-principles-grid { grid-template-columns: repeat(3, 1fr); } }
+.int-principle { border-radius: 1.5rem; background: var(--branco); padding: 2rem; text-align: left; }
+.int-principle h3 { font-size: 1.25rem; font-weight: 700; }
+.int-principle p { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.6; color: var(--texto-suave); }
+
+/* --- Contato / Orçamento --- */
+.int-2col { display: grid; gap: 3rem; }
+@media (min-width: 1024px) { .int-2col { grid-template-columns: 0.7fr 1.3fr; } }
+.int-aside h2 { font-size: 1.5rem; font-weight: 700; }
+.int-aside p { margin-top: 0.75rem; color: var(--texto-suave); }
+.int-contact-list { margin-top: 2rem; display: grid; gap: 1rem; }
+.int-contact-item { display: flex; align-items: center; gap: 0.75rem; border-radius: 1rem; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1rem; font-weight: 600; color: var(--grafite); }
+.int-contact-item:hover { border-color: var(--cobre-claro); }
+.int-contact-item.is-static { color: var(--texto-suave); font-weight: 400; }
+.int-contact-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: var(--areia); color: var(--cobre-texto); }
+
+.int-form-card { border-radius: 28px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.5rem; }
+@media (min-width: 640px) { .int-form-card { padding: 2.25rem; } }
+.int-form-card > h2 { font-size: 1.5rem; font-weight: 700; }
+.int-form-card > p { margin: 0.5rem 0 2rem; font-size: 0.9375rem; color: var(--texto-suave); }
+
+.int-quote-steps { margin-top: 1.75rem; display: grid; gap: 1.5rem; }
+.int-quote-step { display: flex; gap: 1rem; }
+.int-quote-num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: 50%; background: var(--areia); font-size: 0.875rem; font-weight: 700; color: var(--cobre-texto); }
+.int-quote-step h2 { font-size: 1rem; font-weight: 700; }
+.int-quote-step p { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.6; color: var(--texto-suave); }
+
+/* --- Política de Privacidade --- */
+.int-policy { display: grid; gap: 3rem; }
+@media (min-width: 1024px) { .int-policy { grid-template-columns: 0.35fr 0.65fr; align-items: start; } }
+
+.int-policy-aside { }
+@media (min-width: 1024px) { .int-policy-aside { position: sticky; top: 6rem; } }
+
+.int-policy-toc { margin-top: 1.25rem; display: grid; gap: 0.25rem; }
+.int-policy-toc a {
+  padding: 0.375rem 0 0.375rem 0.75rem;
+  border-left: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.int-policy-toc a:hover { color: var(--cobre-texto); border-left-color: var(--cobre); }
+.int-policy-updated { margin-top: 1.5rem; font-size: 0.75rem; color: var(--claro-suave); }
+
+.int-policy-content { display: grid; gap: 1.25rem; }
+.int-policy-section {
+  scroll-margin-top: 6rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--linha-clara);
+  background: var(--branco);
+  padding: 1.75rem;
+}
+@media (min-width: 640px) { .int-policy-section { padding: 2.25rem; } }
+.int-policy-section h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.int-policy-section p { margin-top: 0.75rem; line-height: 1.7; color: var(--texto-suave); }
+
+.int-policy-note { border-radius: 1.5rem; background: var(--areia-2); padding: 1.75rem; }
+.int-policy-note p { margin: 0; line-height: 1.7; color: var(--texto-suave); }
+</style>
