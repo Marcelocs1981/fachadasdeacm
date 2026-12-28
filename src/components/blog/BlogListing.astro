@@ -45,7 +45,7 @@ const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
     {
       posts.map((post, i) => (
         <li class="post">
-          <a class="post-link" href={post.href ?? `/blog/${post.slug}/`}>
+          <a class="post-link" href={post.href ?? `/blog/${post.category}/${post.slug}/`}>
             <div class="post-media">
               <picture>
                 {

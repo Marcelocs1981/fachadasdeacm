@@ -19,7 +19,7 @@ const posts = postsByCategory(cat.slug).sort(
 );
 
 const pageTitle = `${cat.label} — Blog`;
-const pageDescription = `Artigos sobre ${cat.label} no blog da CriasiteSEO.`;
+const pageDescription = cat.description;
 
 const publishedDate = posts.length
   ? posts.map((p) => p.published).sort()[0]
@@ -33,7 +33,7 @@ const jsonLd = {
   '@type': 'CollectionPage',
   name: pageTitle,
   description: pageDescription,
-  url: `https://www.criasiteseo.com.br/blog/${cat.slug}/`,
+  url: new URL(`/blog/${cat.slug}/`, Astro.site).href,
   ...(publishedDate ? { datePublished: publishedDate } : {}),
   ...(modifiedDate ? { dateModified: modifiedDate } : {}),
 };
@@ -50,12 +50,20 @@ const jsonLd = {
   <PageHero
     eyebrow="Blog"
     title={cat.label}
-    text={`Todos os artigos sobre ${cat.label} para ajudar você a aplicar no seu negócio.`}
+    text={cat.description}
+    breadcrumbLabel={cat.label}
+    breadcrumbAncestors={[{ label: 'Blog', href: '/blog/' }]}
     image="/images/banner_blog_1920x750px.webp"
     imageMobile="/images/banner_blog_768x1024px.webp"
   />
   <section class="blog-page">
     <div class="wrap">
+      <nav class="category-services" aria-label="Páginas de serviços relacionadas">
+        <h2>Conheça também</h2>
+        <ul>
+          {cat.salesLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
       <BlogListing posts={posts} active={cat.slug} />
     </div>
   </section>
@@ -63,4 +71,8 @@ const jsonLd = {
 
 <style>
   .blog-page { padding-block: 3rem 6rem; }
+  .category-services { margin-bottom: 2rem; }
+  .category-services h2 { font-size: 1.25rem; }
+  .category-services ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .category-services a { font-weight: 600; }
 </style>

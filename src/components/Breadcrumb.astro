@@ -1,0 +1,70 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  current: string;
+  ancestors?: BreadcrumbItem[];
+}
+
+const { current, ancestors = [] } = Astro.props;
+const items = [{ label: 'Início', href: '/' }, ...ancestors];
+---
+
+<nav class="breadcrumb" aria-label="Navegação estrutural">
+  <div class="wrap">
+    <ol>
+      {items.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+      <li aria-current="page">{current}</li>
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .breadcrumb {
+    padding-block: 0.75rem;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    color: var(--claro-suave);
+    content: "/";
+  }
+
+  .breadcrumb a {
+    color: var(--cobre-texto);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--texto);
+    font-weight: 600;
+  }
+</style>

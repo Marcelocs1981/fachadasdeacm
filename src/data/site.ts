@@ -10,6 +10,7 @@
  */
 
 import { servicePages } from './service-pages';
+import { services } from './home';
 
 export interface NavLink {
   label: string;
@@ -40,8 +41,7 @@ export interface PageContent {
 /** Dados globais da marca / contato */
 export const site = {
   name: 'FA Comunicação Visual',
-  // TODO: domínio real (mantenha igual ao astro.config.mjs)
-  url: 'https://www.fachadasdeacm.com.br',
+  url: 'https://fachadasdeacm.com.br',
   description:
     'Criação de sites e SEO para empresas que querem vender todos os dias.',
   email: 'contato@fachadasdeacm.com.br',
@@ -140,31 +140,15 @@ export const pages: PageContent[] = [
   },
   {
     slug: 'servicos',
-    title: 'Serviços',
+    title: 'Serviços de fachadas e comunicação visual',
     description:
-      'Criação de sites, otimização para buscadores (SEO), manutenção e suporte. Conheça os serviços digitais que oferecemos.',
-    heading: 'Serviços digitais sob medida',
-    intro: 'Soluções completas para sua empresa aparecer e vender na internet.',
-    sections: [
-      {
-        heading: 'Criação de sites',
-        body: [
-          'Sites institucionais, landing pages e lojas virtuais com design responsivo e carregamento rápido.',
-        ],
-      },
-      {
-        heading: 'SEO — otimização para buscadores',
-        body: [
-          'Estrutura técnica, conteúdo e performance pensados para posicionar sua empresa no Google.',
-        ],
-      },
-      {
-        heading: 'Manutenção e suporte',
-        body: [
-          'Atualizações, correções e acompanhamento contínuo para o seu site estar sempre no ar e seguro.',
-        ],
-      },
-    ],
+      'Conheça nossos serviços de fachadas em ACM, totens iluminados, letreiros e lonas para fachadas.',
+    heading: 'Soluções de comunicação visual para sua marca',
+    intro: 'Projeto, fabricação e instalação de soluções para fachadas comerciais.',
+    sections: services.map((service) => ({
+      heading: service.title,
+      body: [service.text],
+    })),
   },
   {
     slug: 'contato',

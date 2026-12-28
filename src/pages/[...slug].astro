@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import MailForm from '../components/MailForm.astro';
 import BlogList from '../components/BlogList.astro';
+import { services } from '../data/home';
 import { pages, site } from '../data/site';
 
 export function getStaticPaths() {
@@ -15,51 +16,6 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const s = page.slug;
-
-const serviceList = [
-  {
-    icon: 'code',
-    title: 'Criação de sites',
-    description: 'Sites institucionais e landing pages rápidos, responsivos e pensados para transformar visitantes em contatos.',
-    items: ['Design estratégico', 'Copy focada em conversão', 'Performance e responsividade'],
-    href: '/servicos/criacao-sites/',
-  },
-  {
-    icon: 'search',
-    title: 'SEO',
-    description: 'Estratégia técnica e de conteúdo para sua empresa conquistar posições e atrair visitantes qualificados.',
-    items: ['Auditoria técnica', 'Pesquisa de palavras-chave', 'Conteúdo e SEO local'],
-    href: '/servicos/seo/',
-  },
-  {
-    icon: 'target',
-    title: 'GEO',
-    description: 'Estruturamos seu conteúdo para aumentar a presença da marca em respostas geradas por mecanismos de inteligência artificial.',
-    items: ['Conteúdo estruturado', 'Autoridade e relevância', 'Otimização para respostas de IA'],
-    href: '/servicos/geo/',
-  },
-  {
-    icon: 'sparkles',
-    title: 'AEO',
-    description: 'Organizamos o conteúdo para responder com clareza às perguntas do público e facilitar sua compreensão por mecanismos de resposta.',
-    items: ['Mapeamento de perguntas', 'Respostas objetivas', 'Conteúdo estruturado'],
-    href: '/servicos/aeo/',
-  },
-  {
-    icon: 'map',
-    title: 'Perfil da Empresa no Google',
-    description: 'Otimização completa para destacar sua empresa nas buscas locais, no Google Maps e nas avaliações.',
-    items: ['Configuração do perfil', 'Categorias e serviços', 'Estratégia de avaliações'],
-    href: '/servicos/perfil-empresa-google/',
-  },
-  {
-    icon: 'chart',
-    title: 'Painel de resultados',
-    description: 'Visibilidade sobre visitas orgânicas e ações de contato geradas pelo seu site.',
-    items: ['WhatsApp por dispositivo', 'Formulários enviados', 'Cliques no telefone'],
-    featured: true,
-  },
-];
 
 const companySteps = [
   ['01', 'Clareza'],
@@ -106,7 +62,13 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
 
 <Layout
   variant={
-    s === 'servicos' || s === 'blog' || s === 'orcamento' || s === 'contato'
+    s === 'servicos' ||
+    s === 'blog' ||
+    s === 'orcamento' ||
+    s === 'contato' ||
+    s === 'empresa' ||
+    s === 'politica-de-privacidade' ||
+    s === 'termos-de-uso'
       ? 'home'
       : 'internal'
   }
@@ -118,39 +80,41 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
       <Fragment>
         <PageHero
           eyebrow="Serviços"
-          title="Estratégia completa para sua empresa"
-          accent="crescer no digital."
-          text="Do primeiro acesso ao contato comercial: cuidamos de cada etapa para transformar seu site em um canal de aquisição."
+          title="Soluções para destacar"
+          accent="a sua marca."
+          text="Conheça nossos serviços de fachadas em ACM, totens, letreiros iluminados e lonas para fachadas."
           image="/images/banner_servicos_1920x750px.webp"
           imageMobile="/images/banner_servicos_768x1024px.webp"
         />
         <section class="section">
           <div class="wrap-sm">
             <div class="int-services-grid">
-              {serviceList.map((service) => (
-                <article class:list={['int-service', { 'is-featured': service.featured }]}>
-                  <span class="int-service-icon"><Icon name={service.icon} class="ico" /></span>
-                  <h2>
-                    {service.href ? <a href={service.href}>{service.title}</a> : service.title}
-                  </h2>
-                  <p>{service.description}</p>
-                  <ul class="int-service-items">
-                    {service.items.map((item) => (
-                      <li class="int-service-item">
-                        <Icon name="check" class="ico-sm" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+              {services.map((service) => (
+                <article class="int-service">
+                  <div class="int-service-media">
+                    <img
+                      src={service.image}
+                      alt={service.alt}
+                      width="720"
+                      height="540"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="int-service-body">
+                    <span class="int-service-badge">{service.badge}</span>
+                    <h2>{service.title}</h2>
+                    <p>{service.text}</p>
+                  </div>
                 </article>
               ))}
             </div>
 
             <div class="int-cta-box">
-              <h2>Qual solução faz sentido para sua empresa?</h2>
-              <p>Conte seus objetivos e receba uma recomendação clara, sem compromisso.</p>
+              <h2>Qual solução combina com a sua fachada?</h2>
+              <p>Conte o que você precisa e receba orientação para escolher o serviço ideal para o seu projeto.</p>
               <a href="/orcamento/" class="btn btn--primary btn--md">
-                Solicitar orçamento <Icon name="arrow" class="ico-sm" />
+                Solicitar orçamento da minha fachada <Icon name="arrow" class="ico-sm" />
               </a>
             </div>
           </div>
@@ -166,6 +130,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Estratégia antes do design."
           accent="Resultados antes da vaidade."
           text="Somos um parceiro digital para empresas que precisam de clareza, presença e crescimento mensurável."
+          image="/images/banner_empresa_1920x750px.webp"
+          imageMobile="/images/banner_empresa_768x1024px.webp"
         />
         <section class="section">
           <div class="wrap-sm int-company">
@@ -251,9 +217,10 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
     s === 'orcamento' && (
       <Fragment>
         <PageHero
+          className="page-hero--orcamento"
           eyebrow="Orçamento"
-          title="Vamos transformar sua ideia em um"
-          accent="projeto que vende."
+          title="Vamos transformar sua fachada em um"
+          accent="imã de clientes."
           text="Conte o que sua empresa precisa. Analisaremos o cenário para recomendar o escopo mais adequado."
           image="/images/banner_orcamento_1920x750px.webp"
           imageMobile="/images/banner_orcamento_768x1024px.webp"
@@ -290,10 +257,12 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
       <Fragment>
         <PageHero
           eyebrow="Política de Privacidade"
-          title="Sua privacidade,"
-          accent="levada a sério."
+          title="Sua privacidade, levada a"
+          accent="sério."
           text={page.intro ??
             'Esta política descreve como tratamos os dados pessoais coletados neste site.'}
+          image="/images/banner_politica_privacidade_1920x750px.webp"
+          imageMobile="/images/banner_politica_privacidade_768x1024px.webp"
         />
         <section class="section">
           <div class="wrap-sm int-policy">
@@ -338,6 +307,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           accent="para usar nosso site."
           text={page.intro ??
             'Condições para uso do nosso site, propriedade intelectual e limitação de responsabilidade.'}
+          image="/images/banner_termos_condicoes_uso_1920x750px.webp"
+          imageMobile="/images/banner_termos_condicoes_uso_768x1024px.webp"
         />
         <section class="section">
           <div class="wrap-sm int-policy">
@@ -416,27 +387,17 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
 <style>
 /* --- Serviços (interna) --- */
 .int-services-grid { display: grid; gap: 1.25rem; }
-@media (min-width: 768px) { .int-services-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .int-services-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .int-services-grid { grid-template-columns: repeat(4, 1fr); } }
 
-.int-service { border-radius: 28px; border: 1px solid var(--linha-clara); background: var(--branco); padding: 1.75rem; }
-@media (min-width: 640px) { .int-service { padding: 2.25rem; } }
-.int-service.is-featured { border-color: var(--cobre); background: var(--grad-cobre); color: #fff; }
-@media (min-width: 768px) { .int-service.is-featured { grid-column: span 2; } }
-
-.int-service-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--areia); color: var(--cobre-texto); }
-.int-service.is-featured .int-service-icon { background: rgba(255, 255, 255, 0.15); color: var(--areia-2); }
-
-.int-service h2 { margin-top: 1.75rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; }
-.int-service h2 a { color: inherit; text-decoration: none; }
-.int-service h2 a:hover { color: var(--cor-secundaria); }
-.int-service p { margin-top: 0.75rem; max-width: 42rem; line-height: 1.7; color: var(--texto-suave); }
-.int-service.is-featured p { color: rgba(255, 255, 255, 0.7); }
-
-.int-service-items { margin-top: 1.5rem; display: grid; gap: 0.75rem; list-style: none; padding: 0; }
-@media (min-width: 640px) { .int-service-items { grid-template-columns: repeat(3, 1fr); } }
-.int-service-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
-.int-service-item .ico-sm { color: var(--cobre); }
-.int-service.is-featured .int-service-item .ico-sm { color: var(--areia-2); }
+.int-service { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; border: 1px solid var(--linha-clara); background: var(--branco); box-shadow: var(--sombra); transition: transform 0.3s ease; }
+.int-service:hover { transform: translateY(-6px); }
+.int-service-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--grafite-3); }
+.int-service-media img { width: 100%; height: 100%; object-fit: cover; }
+.int-service-body { display: flex; flex: 1; flex-direction: column; padding: 1.5rem; }
+.int-service-badge { display: inline-block; align-self: flex-start; border-radius: 999px; background: var(--grad-cobre); color: #fff; padding: 0.3rem 0.75rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.int-service h2 { margin-top: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.int-service p { margin: 0.75rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
 
 .int-cta-box { margin-top: 4rem; border-radius: 30px; background: var(--areia); padding: 2rem; text-align: center; }
 @media (min-width: 640px) { .int-cta-box { padding: 3rem; } }

@@ -90,22 +90,22 @@ export const services: Service[] = [
   },
 ];
 
-export const gains: string[] = [
-  'Fachada percebida como premium — você cobra mais sem desconto',
-  'Movimento espontâneo aumenta em até 40% nos primeiros 60 dias',
-  'Letreiro iluminado faz seu ponto trabalhar 24h, mesmo fechado',
-  'Material ACM dura 15+ anos sem desbotar, sem oxidar, sem manutenção',
-  'Garantia técnica com ART, NF e equipe certificada para altura (NR-35)',
-  'Identidade visual padronizada em todas as unidades da rede',
+export const todayPoints: string[] = [
+  'Um visual que já não mostra a qualidade do seu serviço',
+  'Um ponto que passa despercebido na rua',
+  'Pouca visibilidade depois que escurece',
+  'Repinturas, trocas de lona e pequenos reparos frequentes',
+  'Dúvidas sobre a segurança da instalação',
+  'Um visual diferente em cada ponto',
 ];
 
-export const losses: string[] = [
-  'Concorrente com fachada nova rouba clientes que passariam por você',
-  'Aluguel caro pagando por um ponto invisível à noite e nos finais de semana',
-  'Manutenção constante de pintura, banner e gambiarra de iluminação',
-  'Ponto comercial parece descuidado — clientes assumem que o serviço também é',
-  'Risco de acidente e processo trabalhista por instalação amadora',
-  'Imagem de marca enfraquecida toda vez que alguém posta foto da fachada',
+export const afterPoints: string[] = [
+  'Aparência premium, que valoriza o seu preço',
+  'Mais destaque para atrair quem passa pela sua porta',
+  'Letreiro iluminado que divulga seu ponto mesmo com a loja fechada',
+  'Acabamento em ACM, durável e de fácil limpeza',
+  'Instalação com ART, nota fiscal e equipe treinada em NR-35',
+  'Identidade padronizada, em uma loja ou em toda a rede',
 ];
 
 export const advantages: Advantage[] = [
@@ -132,10 +132,10 @@ export const advantages: Advantage[] = [
 ];
 
 export const steps: [string, string, string][] = [
-  ['01', 'Visita técnica', 'Vamos até seu ponto, medimos, fotografamos e entendemos sua marca.'],
-  ['02', 'Projeto 3D', 'Você aprova o desenho realista antes de qualquer corte de material.'],
-  ['03', 'Fabricação', 'Painéis, letras e estruturas produzidos em fábrica própria com controle total.'],
-  ['04', 'Instalação', 'Equipe NR-35, andaimes próprios, obra limpa e sem fechar seu negócio.'],
+  ['01', 'Visita e medição', 'Avaliamos o local, o acesso e o que sua marca precisa comunicar.'],
+  ['02', 'Projeto e orçamento', 'Você vê a simulação da fachada antes de aprovar.'],
+  ['03', 'Fabricação', 'Cortamos, dobramos, imprimimos e montamos as peças.'],
+  ['04', 'Instalação', 'Nossa equipe instala e entrega o local limpo.'],
 ];
 
 export const testimonials: Testimonial[] = [

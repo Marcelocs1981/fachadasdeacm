@@ -16,7 +16,7 @@
   --areia: #E9E2D5;
   --areia-2: #F3EFE7;
   --branco: #FFFFFF;
-  --texto: #181818;
+  --texto: #371300;
   --texto-suave: #55504a;
   --claro: #F3EFE7;
   --claro-suave: #b9b2a6;
@@ -473,7 +473,7 @@ svg {
   color: #fff;
 }
 .page-hero h1 .accent { font-weight: 700; color: var(--cor-secundaria); }
-.page-hero-lead { margin-top: 1.75rem; max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.65); }
+.page-hero-lead { margin-top: 1.75rem; max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.899); }
 
 /* Hero com banner de fundo (ex.: /servicos) + header overlay por cima,
    no mesmo estilo do hero da home */
@@ -483,6 +483,7 @@ svg {
 }
 @media (min-width: 1024px) {
   .page-hero--overlay { padding-top: 10rem; }
+  .page-hero--orcamento h1 { max-width: 70rem; }
 }
 
 .page-hero-bg {
@@ -586,19 +587,6 @@ textarea.form-input { padding-block: 0.75rem; resize: vertical; }
   font-size: clamp(1.8rem, 5vw, 3rem);
   font-weight: 500;
   line-height: 1;
-}
-.article-breadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-bottom: 1rem;
-  color: var(--cor-texto-suave);
-  font-size: clamp(0.8rem, 3vw, 1rem);
-  font-weight: 500;
-}
-.article-breadcrumb a {
-  color: var(--cor-primaria);
 }
 .article-category {
   display: inline-block;

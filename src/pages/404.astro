@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import Icon from '../components/Icon.astro';
 ---
 
@@ -9,6 +10,7 @@ import Icon from '../components/Icon.astro';
   description="O endereço pode ter mudado ou sido digitado incorretamente."
 >
   <section class="notfound">
+    <Breadcrumb current="Página não encontrada" />
     <p class="notfound-code">ERRO 404</p>
     <h1>Esta página não existe.</h1>
     <p class="notfound-text">

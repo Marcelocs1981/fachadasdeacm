@@ -5,8 +5,8 @@ import { site } from '../data/site';
 import {
   problems,
   services,
-  gains,
-  losses,
+  todayPoints,
+  afterPoints,
   advantages,
   steps,
   testimonials,
@@ -88,7 +88,19 @@ const jsonLd = {
         {
           problems.map((p, i) => (
             <article class="problem-card">
-              <span class="problem-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="problem-num">
+                {i === 0 ? (
+                  <Icon name="eyeOff" class="ico-lg" />
+                ) : i === 1 ? (
+                  <Icon name="trendingDown" class="ico-lg" />
+                ) : i === 2 ? (
+                  <Icon name="banknote" class="ico-lg" />
+                ) : i === 3 ? (
+                  <Icon name="triangleAlert" class="ico-lg" />
+                ) : (
+                  String(i + 1).padStart(2, '0')
+                )}
+              </span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </article>
@@ -102,7 +114,7 @@ const jsonLd = {
       <div class="solution-head">
         <p class="eyebrow">A solução</p>
         <h2>
-          Uma fachada que vende por você <span class="text-blue">24h por dia.</span>
+          Fachadas que ajudam sua empresa a vender <span class="text-blue">24h por dia.</span>
         </h2>
         <p class="solution-lead">
           Projeto técnico, fabricação própria e equipe certificada para instalação
@@ -155,41 +167,41 @@ const jsonLd = {
   <section class="section choice" id="escolha">
     <div class="wrap">
       <div class="choice-head">
-        <p class="eyebrow eyebrow--center">A escolha é sua</p>
-        <h2>
-          O que você <span class="text-blue">ganha.</span> O que você
-          <span class="text-blue"> perde.</span>
-        </h2>
+        <h2>Sua fachada pode trabalhar mais por você</h2>
+        <p>Veja o que muda com um projeto profissional.</p>
       </div>
       <div class="choice-grid">
-        <div class="choice-card choice-card--gain">
-          <p class="choice-kicker">Contratando especialistas</p>
-          <h3>Você ganha</h3>
+        <article class="choice-card choice-card--today">
+          <h3>Sua fachada hoje</h3>
+          <h4>O que pode melhorar</h4>
           <ul>
             {
-              gains.map((g) => (
+              todayPoints.map((point) => (
                 <li>
-                  <span class="choice-icon choice-icon--gain"><Icon name="check" class="ico-sm" /></span>
-                  <span>{g}</span>
+                  <span class="choice-icon choice-icon--today"><Icon name="x" class="ico-sm" /></span>
+                  <span>{point}</span>
                 </li>
               ))
             }
           </ul>
-        </div>
-        <div class="choice-card choice-card--loss">
-          <p class="choice-kicker">Adiando a decisão</p>
-          <h3>Você perde</h3>
+        </article>
+        <article class="choice-card choice-card--after">
+          <h3>Com um projeto especializado</h3>
+          <h4>Como pode ficar</h4>
           <ul>
             {
-              losses.map((l) => (
+              afterPoints.map((point) => (
                 <li>
-                  <span class="choice-icon choice-icon--loss"><Icon name="x" class="ico-sm" /></span>
-                  <span>{l}</span>
+                  <span class="choice-icon choice-icon--after"><Icon name="check" class="ico-sm" /></span>
+                  <span>{point}</span>
                 </li>
               ))
             }
           </ul>
-        </div>
+        </article>
+      </div>
+      <div class="choice-action">
+        <a href="#orcamento" class="btn btn--primary btn--lg">Quero renovar minha fachada</a>
       </div>
     </div>
   </section>
@@ -218,21 +230,20 @@ const jsonLd = {
   <section class="section how" id="como-funciona">
     <div class="wrap">
       <div class="how-head">
-        <p class="eyebrow eyebrow--center">Como funciona</p>
-        <h2>Do primeiro contato à <span class="text-blue">entrega final.</span></h2>
+        <p class="eyebrow eyebrow--center">Etapas do projeto</p>
+        <h2>Como seu projeto <span class="text-blue">acontece.</span></h2>
       </div>
-      <div class="how-steps">
-        <div class="how-line"></div>
+      <ol class="how-steps">
         {
           steps.map(([num, title, text]) => (
-            <div class="how-step">
-              <span class="how-num">{num}</span>
+            <li class="how-step">
+              <span class="how-num" aria-hidden="true">{num}</span>
               <h3>{title}</h3>
               <p>{text}</p>
-            </div>
+            </li>
           ))
         }
-      </div>
+      </ol>
     </div>
   </section>
   <section class="section testimonials" id="depoimentos">
@@ -539,23 +550,25 @@ const jsonLd = {
 /* --- Escolha --- */
 .choice { background: var(--areia); }
 .choice-head { text-align: center; }
-.choice-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
-.choice-grid { margin-top: 3rem; display: grid; gap: 1.25rem; }
+.choice-head h2 { margin-top: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
+.choice-head p { margin: 0.75rem 0 0; font-size: 1.2rem; line-height: 1.7; color: var(--texto-suave); }
+.choice-grid { margin-top: 3rem; display: grid; gap: 5rem; }
 @media (min-width: 768px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
 .choice-card { border-radius: 26px; padding: 2rem; border: 1px solid var(--linha-clara); }
-.choice-card--gain { background: var(--branco); }
-.choice-card--loss { background: var(--grafite-2); color: #fff; border-color: var(--grafite-2); }
-.choice-kicker { margin: 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
-.choice-card--gain .choice-kicker { color: var(--cobre-texto); }
-.choice-card--loss .choice-kicker { color: var(--cobre-claro); }
-.choice-card h3 { margin-top: 1rem; font-size: 1.6rem; font-weight: 700; }
+.choice-card--today { background: var(--branco); }
+.choice-card--after { background: var(--grafite-2); color: #fff; border-color: var(--grafite-2); }
+.choice-card h3 { margin: 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+.choice-card--today h3 { color: var(--cobre-texto); }
+.choice-card--after h3 { color: var(--cobre-claro); }
+.choice-card h4 { margin-top: 1rem; font-size: 1.6rem; font-weight: 700; }
 .choice-card ul { margin: 1.75rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
 .choice-card li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.98rem; line-height: 1.5; }
-.choice-card--gain li { color: var(--texto-suave); }
-.choice-card--loss li { color: rgba(255, 255, 255, 0.78); }
+.choice-card--today li { color: var(--texto-suave); }
+.choice-card--after li { color: rgba(255, 255, 255, 0.78); }
 .choice-icon { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; flex-shrink: 0; margin-top: 0.125rem; }
-.choice-icon--gain { background: var(--areia); color: var(--cobre-texto); }
-.choice-icon--loss { background: rgba(255, 255, 255, 0.12); color: #ff8f8f; }
+.choice-icon--today { background: var(--areia); color: #9b3327; }
+.choice-icon--after { background: rgba(255, 255, 255, 0.12); color: var(--cobre-claro); }
+.choice-action { margin-top: 2rem; display: flex; justify-content: center; }
 
 /* --- Por que nos escolher --- */
 .why-head { text-align: center; max-width: 60rem; margin-inline: auto; }
@@ -572,16 +585,17 @@ const jsonLd = {
 .why-card:hover p { color: rgba(255, 255, 255, 0.7); }
 
 /* --- Como funciona --- */
+.how { background: var(--areia); }
 .how-head { text-align: center; }
 .how-head h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; }
-.how-steps { position: relative; margin-top: 4rem; display: grid; gap: 1.75rem; }
-@media (min-width: 768px) { .how-steps { grid-template-columns: repeat(4, 1fr); } }
-.how-line { position: absolute; left: 12.5%; right: 12.5%; top: 1.5rem; display: none; border-top: 1px dashed var(--claro-suave); }
-@media (min-width: 768px) { .how-line { display: block; } }
-.how-step { position: relative; text-align: center; }
-.how-num { position: relative; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; margin-inline: auto; border-radius: 50%; border: 1px solid var(--linha-clara); background: var(--grafite-4); color: #fff; font-size: 0.75rem; font-weight: 700; }
-.how-step h3 { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 700; }
-.how-step p { margin: 0.75rem auto 0; max-width: 250px; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
+.how-steps { margin: 3rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+@media (min-width: 640px) { .how-steps { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+@media (min-width: 1024px) { .how-steps { grid-template-columns: repeat(4, 1fr); } }
+.how-step { min-height: 100%; border: 1px solid var(--linha-clara); border-radius: 24px; background: var(--branco); padding: 1.75rem; box-shadow: var(--sombra); transition: transform 0.3s ease; }
+.how-step:hover { transform: translateY(-4px); }
+.how-num { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.9rem; background: var(--grad-cobre); color: #fff; font-size: 0.85rem; font-weight: 700; }
+.how-step h3 { margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; }
+.how-step p { margin: 0.75rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
 /* --- Depoimentos --- */
 .testimonials { background: var(--areia); }
 .testimonials-head { text-align: center; max-width: 56rem; margin-inline: auto; }

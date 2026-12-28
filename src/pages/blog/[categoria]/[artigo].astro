@@ -1,0 +1,114 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Icon from '../../../components/Icon.astro';
+import { BLOG_IMG, blogCategories, blogPosts } from '../../../data/blog-posts';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { categoria: post.category, artigo: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const category = blogCategories.find((item) => item.slug === post.category);
+if (!category) {
+  throw new Error(`Categoria não encontrada para o artigo "${post.slug}".`);
+}
+
+const dateFmt = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatDate = (iso: string) => dateFmt.format(new Date(iso));
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.published,
+  dateModified: post.updated,
+  author: { '@type': 'Organization', name: 'FA Comunicação Visual' },
+  publisher: { '@type': 'Organization', name: 'FA Comunicação Visual' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+};
+---
+
+<Layout
+  variant="blog"
+  title={post.title}
+  description={post.excerpt}
+  publishedTime={`${post.published}T00:00:00Z`}
+  modifiedTime={`${post.updated}T00:00:00Z`}
+  jsonLd={jsonLd}
+>
+  <section class="article-hero">
+    <div class="article-hero-lead">
+      <h1>{post.title}</h1>
+      <p>{post.excerpt}</p>
+      <div class="article-time-date">
+        <span><Icon name="clock" class="ico-xs" /> {post.readTime} min de leitura</span>
+        <span>
+          <time datetime={post.published}>
+            Publicado em {formatDate(post.published)}
+          </time>
+        </span>
+      </div>
+    </div>
+  </section>
+  <Breadcrumb
+    current={post.title}
+    ancestors={[
+      { label: 'Blog', href: '/blog/' },
+      { label: category.label, href: `/blog/${category.slug}/` },
+    ]}
+  />
+
+  <figure class="article-cover">
+    <img
+      src={BLOG_IMG.src}
+      alt={post.title}
+      width={BLOG_IMG.width}
+      height={BLOG_IMG.height}
+      fetchpriority="high"
+    />
+  </figure>
+
+  <div class="article-content">
+    <p class="article-lead">{post.excerpt}</p>
+    <nav class="article-toc" aria-label="Sumário do artigo">
+      <details>
+        <summary>Sumário do artigo</summary>
+        <ol>
+          {post.sections.map((section) => (
+            <li><a href={`#${slugify(section.heading)}`}>{section.heading}</a></li>
+          ))}
+          <li><a href="#links-relacionados">Conheça também</a></li>
+        </ol>
+      </details>
+    </nav>
+    {post.sections.map((section) => (
+      <section>
+        <h2 id={slugify(section.heading)}>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+    ))}
+    <section id="links-relacionados" class="article-related">
+      <h2>Conheça também</h2>
+      <ul>
+        {category.salesLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Layout>

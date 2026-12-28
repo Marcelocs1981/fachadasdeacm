@@ -12,7 +12,7 @@ const { post, categoryLabel } = Astro.props;
 <article class="blog-card" data-category={post.category}>
   <span class="blog-card-cat">{categoryLabel}</span>
   <h3 class="blog-card-title">
-    <a href={`/blog/${post.id}/`}>{post.title}</a>
+    <a href={`/blog/${post.category}/${post.id}/`}>{post.title}</a>
   </h3>
   <p class="blog-card-excerpt">{post.excerpt}</p>
 

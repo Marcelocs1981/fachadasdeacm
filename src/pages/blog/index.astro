@@ -15,16 +15,7 @@ const posts = [...blogPosts].sort((a, b) => +new Date(b.published) - +new Date(a
 
 const pageTitle = 'Blog';
 const pageDescription =
-  'Artigos sobre criação de sites, SEO, GEO, AEO e marketing digital para empresas que querem crescer na internet.';
-
-// Datas do conteúdo (para <head> e JSON-LD)
-const dateFmt = new Intl.DateTimeFormat('pt-BR', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-const fmtDate = (iso) => dateFmt.format(new Date(iso));
+  'Dicas sobre ACM, lonas e impressão, iluminação, acabamentos, projetos e normas para fachadas comerciais.';
 
 const publishedDate = blogPosts.map((p) => p.published).sort()[0]; // mais antiga
 const modifiedDate = blogPosts.map((p) => p.updated).sort().slice(-1)[0]; // mais recente
@@ -32,9 +23,9 @@ const modifiedDate = blogPosts.map((p) => p.updated).sort().slice(-1)[0]; // mai
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Blog CriasiteSEO',
+  name: 'Blog FA Comunicação Visual',
   description: pageDescription,
-  url: 'https://www.criasiteseo.com.br/blog/',
+  url: new URL('/blog/', Astro.site).href,
   datePublished: publishedDate,
   dateModified: modifiedDate,
 };
@@ -49,9 +40,9 @@ const blogJsonLd = {
 >
   <PageHero
     eyebrow="Blog"
-    title="Conteúdos que ajudam sua empresa a"
-    accent="vender todos os dias."
-    text="Dicas, estratégias e novidades sobre criação de sites, SEO e presença digital para o seu negócio."
+    title="Blog FA Comunicação Visual: Fachadas e Projetos"
+    accent=""
+    text="Conteúdos ricos que ajudam sua empresa a vender todos os dias e a gerar confiança e credibilidade antes mesmo do primeiro contato."
     image="/images/banner_blog_1920x750px.webp"
     imageMobile="/images/banner_blog_768x1024px.webp"
   />

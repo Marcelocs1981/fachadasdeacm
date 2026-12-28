@@ -25,6 +25,8 @@ const { service } = Astro.props;
     title={service.heroTitle}
     accent={service.heroAccent}
     text={service.intro}
+    breadcrumbLabel={service.title}
+    breadcrumbAncestors={[{ label: 'Serviços', href: '/servicos/' }]}
   />
 
   <section class="section">
