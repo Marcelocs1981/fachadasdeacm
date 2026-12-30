@@ -9,7 +9,6 @@
  * ============================================================
  */
 
-import { servicePages } from './service-pages';
 import { services } from './home';
 
 export interface NavLink {
@@ -59,7 +58,7 @@ export const nav: NavLink[] = [
   {
     label: 'Serviços',
     href: '/servicos/',
-    children: servicePages.map((service) => ({
+    children: services.map((service) => ({
       label: service.title,
       href: `/servicos/${service.slug}/`,
     })),
@@ -81,7 +80,6 @@ export const nav: NavLink[] = [
       { label: 'Enviar Email', href: 'mailto:contato@fachadasdeacm.com.br' },
     ],
   },
-  { label: 'Orçamento', href: '/orcamento/' },
 ];
 
 /** Blocos de links do rodapé */
@@ -93,7 +91,7 @@ export const footerLinks: { title: string; links: NavLink[] }[] = [
       { label: 'Empresa', href: '/empresa/' },
       { label: 'Serviços', href: '/servicos/' },
       { label: 'Contato', href: '/contato/' },
-      { label: 'Orçamento', href: '/orcamento/' },
+      { label: 'Anuncie', href: '/anuncie/' },
     ],
   },
   {
@@ -192,6 +190,31 @@ export const pages: PageContent[] = [
         heading: 'O que está incluso',
         body: [
           'Planejamento, desenvolvimento, otimização para buscadores e suporte após a entrega.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'anuncie',
+    title: 'Anuncie | Divulgue sua empresa de comunicação visual',
+    description:
+      'Apresente sua empresa de comunicação visual a quem procura fachadas, ACM e soluções para valorizar marcas. Conheça como anunciar no site.',
+    heading: 'Anuncie sua empresa de comunicação visual',
+    intro:
+      'Divulgue seus serviços neste site e facilite o contato com pessoas que procuram soluções para fachadas e comunicação visual.',
+    sections: [
+      {
+        heading: 'Mais visibilidade para sua empresa',
+        body: [
+          'Apresente sua marca, seus serviços e os diferenciais do seu trabalho em um espaço dedicado à comunicação visual.',
+          'Uma presença bem apresentada ajuda potenciais clientes a conhecerem sua empresa e a encontrarem um caminho para conversar com você.',
+        ],
+      },
+      {
+        heading: 'Anúncios pensados para gerar oportunidades',
+        body: [
+          'Conte para nós quais serviços você oferece, em quais regiões atende e que tipo de cliente deseja alcançar.',
+          'Vamos conversar sobre uma divulgação adequada aos objetivos e ao perfil da sua empresa, sem promessas de resultados garantidos.',
         ],
       },
     ],

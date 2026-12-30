@@ -14,183 +14,147 @@ export interface ServicePage {
 
 export const servicePages: ServicePage[] = [
   {
-    slug: 'criacao-sites',
-    title: 'Criação de sites',
+    slug: 'montagem-de-fachadas-em-acm',
+    title: 'Fachadas em ACM',
     description:
-      'Criação de sites profissionais, rápidos e responsivos para apresentar sua empresa e transformar visitas em oportunidades.',
-    heroTitle: 'Um site pensado para',
-    heroAccent: 'atrair e converter.',
+      'Projeto e instalação de fachadas em ACM para valorizar a identidade visual de lojas e empresas.',
+    heroTitle: 'A fachada de ACM que comunica',
+    heroAccent: 'a força da sua marca.',
     intro:
-      'Criamos sites institucionais e landing pages alinhados aos objetivos da sua empresa, com conteúdo claro, boa experiência em qualquer dispositivo e estrutura preparada para crescer.',
-    summaryHeading: 'Uma presença digital construída para o seu negócio',
+      'Planejamos fachadas em ACM de acordo com o espaço, a identidade da empresa e as necessidades de cada projeto.',
+    summaryHeading: 'Uma nova presença para o seu ponto comercial',
     summary:
-      'Cada projeto parte do que sua empresa oferece, de quem deseja alcançar e da ação que espera do visitante. O resultado é uma experiência própria para a sua marca, não um modelo genérico.',
+      'A fachada é parte importante da forma como clientes reconhecem um negócio. Com planejamento de materiais, cores, medidas e instalação, sua empresa pode apresentar uma imagem mais consistente e profissional.',
     features: [
       {
-        title: 'Estratégia e conteúdo',
+        title: 'Projeto alinhado à sua marca',
         description:
-          'Organizamos páginas e mensagens para que as pessoas encontrem as informações importantes e entendam como entrar em contato.',
+          'Consideramos identidade visual, dimensões do local e objetivos do negócio para definir a composição da fachada.',
       },
       {
-        title: 'Design responsivo',
+        title: 'Painéis em ACM',
         description:
-          'Planejamos a navegação para funcionar bem em celulares, tablets e computadores, sem perder clareza ou facilidade de uso.',
+          'Utilizamos painéis de alumínio composto para criar uma superfície uniforme e integrar diferentes elementos visuais.',
       },
       {
-        title: 'Base técnica sólida',
+        title: 'Instalação planejada',
         description:
-          'Desenvolvemos com atenção a desempenho, acessibilidade, segurança e fundamentos técnicos de SEO.',
+          'Avaliamos medidas, estrutura e condições do local para organizar a execução e a montagem do projeto.',
       },
     ],
     steps: [
-      'Entendemos os objetivos, o público e as necessidades do projeto.',
-      'Definimos a estrutura, o conteúdo e a direção visual do site.',
-      'Desenvolvemos, revisamos e publicamos o projeto com você.',
+      'Conversamos sobre sua empresa, o local e o resultado que deseja alcançar.',
+      'Definimos medidas, materiais e proposta visual para a fachada.',
+      'Planejamos a fabricação e a instalação de acordo com o projeto aprovado.',
     ],
-    ctaHeading: 'Vamos planejar o site da sua empresa?',
+    ctaHeading: 'Vamos planejar a fachada da sua empresa?',
   },
   {
-    slug: 'seo',
-    title: 'SEO',
+    slug: 'totens-iluminados',
+    title: 'Totens iluminados',
     description:
-      'SEO técnico e de conteúdo para melhorar a presença orgânica da sua empresa e atrair visitas relevantes dos mecanismos de busca.',
-    heroTitle: 'SEO estratégico para',
-    heroAccent: 'atrair clientes pela busca.',
+      'Totens iluminados personalizados para destacar marcas e orientar clientes em ambientes internos e externos.',
+    heroTitle: 'Destaque sua marca',
+    heroAccent: 'com um totem iluminado.',
     intro:
-      'Planejamos melhorias para que seu site seja rastreável, útil para o público e alinhado às buscas relevantes para o negócio. O trabalho é contínuo e não envolve promessas de posições garantidas.',
-    summaryHeading: 'Mais relevância para as buscas certas',
+      'Criamos totens internos e externos para apresentar sua marca com boa visibilidade em fachadas, acessos e áreas comerciais.',
+    summaryHeading: 'Visibilidade para sua marca e seu espaço',
     summary:
-      'Uma estratégia de SEO combina análise técnica, intenção de busca, conteúdo e acompanhamento de resultados. Priorizamos ações adequadas ao seu site, mercado e objetivos.',
+      'Um totem pode identificar seu negócio, apoiar a orientação de visitantes e dar destaque à marca. O formato e a iluminação são definidos conforme o local e a finalidade do projeto.',
     features: [
       {
-        title: 'Diagnóstico técnico',
+        title: 'Aplicação sob medida',
         description:
-          'Analisamos rastreamento, indexação, desempenho, experiência mobile e a estrutura das páginas para identificar prioridades.',
+          'Planejamos o totem para o ambiente e para a função desejada, seja identificação, orientação ou divulgação.',
       },
       {
-        title: 'Palavras-chave e conteúdo',
+        title: 'Estrutura e acabamento',
         description:
-          'Mapeamos temas e intenções de busca para orientar páginas e conteúdos que respondam às dúvidas do seu público.',
+          'Definimos dimensões, materiais e acabamento considerando o local de instalação e a apresentação da marca.',
       },
       {
-        title: 'Otimização contínua',
+        title: 'Iluminação integrada',
         description:
-          'Acompanhamos indicadores orgânicos e recomendamos ajustes com base na evolução do site e nas oportunidades encontradas.',
+          'A iluminação LED pode ser incorporada ao projeto para ajudar a destacar a comunicação visual.',
       },
     ],
     steps: [
-      'Auditamos o site e entendemos o cenário de busca e a concorrência.',
-      'Priorizamos melhorias técnicas, páginas e conteúdos.',
-      'Implementamos e acompanhamos os resultados para orientar os próximos passos.',
+      'Entendemos o local, a distância de leitura e a função do totem.',
+      'Definimos formato, estrutura, comunicação visual e iluminação.',
+      'Organizamos a fabricação e a instalação conforme o projeto aprovado.',
     ],
-    ctaHeading: 'Quer entender as oportunidades de SEO do seu site?',
+    ctaHeading: 'Quer destacar sua empresa com um totem?',
   },
   {
-    slug: 'geo',
-    title: 'GEO',
+    slug: 'letreiros-iluminados',
+    title: 'Letreiros iluminados',
     description:
-      'Estratégia de GEO para organizar conteúdos e fortalecer a presença da marca em mecanismos de busca generativos e respostas de IA.',
-    heroTitle: 'Prepare sua marca para',
-    heroAccent: 'as buscas com IA.',
+      'Letreiros iluminados e letras caixa em diferentes materiais para destacar a identidade da sua empresa.',
+    heroTitle: 'Sua marca em evidência',
+    heroAccent: 'de dia e à noite.',
     intro:
-      'GEO — Generative Engine Optimization — reúne práticas para tornar as informações da sua marca claras, confiáveis e fáceis de interpretar por mecanismos que geram respostas.',
-    summaryHeading: 'Informações claras e confiáveis sobre sua marca',
+      'Desenvolvemos letreiros iluminados para fachadas e ambientes comerciais, combinando a identidade da sua marca com materiais e iluminação adequados.',
+    summaryHeading: 'Comunicação visual que chama atenção',
     summary:
-      'A presença em respostas geradas por IA depende de diversos fatores e não pode ser garantida. Trabalhamos nos fundamentos que ajudam usuários e mecanismos a compreenderem melhor sua empresa e seus conteúdos.',
+      'Letras caixa e letreiros iluminados ajudam a identificar seu negócio e reforçar sua marca no espaço. Cada solução considera o local, o estilo visual e a leitura desejada.',
     features: [
       {
-        title: 'Entidades e autoridade',
+        title: 'Letras caixa personalizadas',
         description:
-          'Ajudamos a manter informações coerentes sobre a empresa, seus serviços, especialistas e fontes de referência.',
+          'Trabalhamos com opções como PVC, acrílico ou galvanizado, conforme o projeto e a aplicação.',
       },
       {
-        title: 'Conteúdo útil e direto',
+        title: 'Iluminação LED',
         description:
-          'Estruturamos conteúdos para explicar conceitos, responder dúvidas e apresentar evidências com clareza.',
+          'A iluminação é definida para valorizar a leitura do letreiro e combinar com a apresentação da marca.',
       },
       {
-        title: 'Estrutura compreensível',
+        title: 'Composição para sua fachada',
         description:
-          'Organizamos páginas, links e dados estruturados para explicitar relações e contexto semântico.',
+          'Planejamos tamanho, posicionamento e acabamento em relação à fachada e aos outros elementos visuais.',
       },
     ],
     steps: [
-      'Analisamos a presença digital, as fontes e os conteúdos atuais da marca.',
-      'Definimos prioridades de conteúdo, autoridade e estrutura.',
-      'Aplicamos as melhorias e revisamos a consistência das informações.',
+      'Analisamos sua marca, o local e como o letreiro será visualizado.',
+      'Escolhemos formato, materiais, acabamento e solução de iluminação.',
+      'Produzimos e instalamos o letreiro conforme o projeto aprovado.',
     ],
-    ctaHeading: 'Vamos fortalecer a presença digital da sua marca?',
+    ctaHeading: 'Vamos criar um letreiro para sua marca?',
   },
   {
-    slug: 'aeo',
-    title: 'AEO',
+    slug: 'lonas-para-fachadas',
+    title: 'Lonas para fachadas',
     description:
-      'AEO para estruturar conteúdos que respondem com clareza às perguntas do público em mecanismos de resposta e experiências de busca.',
-    heroTitle: 'Respostas úteis para',
-    heroAccent: 'as perguntas do seu público.',
+      'Lonas impressas para fachadas, campanhas e comunicação visual de lojas e empresas.',
+    heroTitle: 'Divulgue sua mensagem',
+    heroAccent: 'com lonas para fachadas.',
     intro:
-      'AEO — Answer Engine Optimization — é o trabalho de organizar conteúdos para responder às dúvidas das pessoas de forma objetiva, completa e fácil de localizar.',
-    summaryHeading: 'Conteúdo que começa pela dúvida do usuário',
+      'Produzimos e instalamos lonas impressas para comunicar sua marca, divulgar campanhas ou renovar a apresentação da fachada.',
+    summaryHeading: 'Uma solução versátil para sua comunicação',
     summary:
-      'Compreendemos as perguntas do público e criamos respostas diretas, apoiadas por contexto e fontes adequadas. AEO melhora a clareza do conteúdo, mas não garante destaque em recursos específicos dos buscadores.',
+      'Lonas para fachadas podem atender a diferentes necessidades, de uma divulgação temporária a uma comunicação visual permanente. A impressão e a instalação são planejadas para o espaço e a finalidade.',
     features: [
       {
-        title: 'Mapeamento de perguntas',
+        title: 'Impressão personalizada',
         description:
-          'Identificamos dúvidas frequentes e necessidades de informação ao longo da jornada do cliente.',
+          'Aplicamos a arte da sua empresa ou campanha em lona impressa, respeitando o formato e as dimensões do espaço.',
       },
       {
-        title: 'Respostas estruturadas',
+        title: 'Planejamento da instalação',
         description:
-          'Organizamos páginas com títulos descritivos, linguagem objetiva e informações suficientes para cada pergunta.',
+          'Consideramos medidas, pontos de fixação e condições do local para definir como a lona será instalada.',
       },
       {
-        title: 'Contexto e confiança',
+        title: 'Usos variados',
         description:
-          'Completamos as respostas com explicações, autoria e referências que ajudam a demonstrar credibilidade.',
+          'A solução pode ser usada em fachadas comerciais, campanhas, identificação de espaços e obras em andamento.',
       },
     ],
     steps: [
-      'Levantamos as perguntas prioritárias e analisamos como são respondidas hoje.',
-      'Planejamos a estrutura e produzimos ou revisamos os conteúdos.',
-      'Publicamos, monitoramos a visibilidade e atualizamos conforme necessário.',
+      'Definimos a mensagem, as medidas e o local de aplicação.',
+      'Preparamos a arte e especificamos a lona e os acabamentos.',
+      'Produzimos e instalamos a lona conforme as condições do local.',
     ],
-    ctaHeading: 'Quer responder melhor às dúvidas dos seus clientes?',
-  },
-  {
-    slug: 'perfil-empresa-google',
-    title: 'Perfil da Empresa no Google',
-    description:
-      'Configuração e otimização do Perfil da Empresa no Google para melhorar a apresentação do negócio nas buscas locais e no Google Maps.',
-    heroTitle: 'Mais clareza para sua empresa',
-    heroAccent: 'nas buscas locais.',
-    intro:
-      'Organizamos o Perfil da Empresa no Google para que clientes encontrem informações confiáveis sobre seus serviços, localização, horários e formas de contato.',
-    summaryHeading: 'Informações locais completas e consistentes',
-    summary:
-      'Um perfil bem cuidado facilita a descoberta da empresa em buscas locais. A configuração deve refletir fielmente o negócio e seguir as diretrizes do Google.',
-    features: [
-      {
-        title: 'Configuração do perfil',
-        description:
-          'Revisamos categorias, descrição, endereço ou área de atendimento, horários, serviços e canais de contato.',
-      },
-      {
-        title: 'Relevância local',
-        description:
-          'Alinhamos as informações do perfil às páginas do site e aos dados da empresa em outros canais.',
-      },
-      {
-        title: 'Avaliações e atualizações',
-        description:
-          'Orientamos boas práticas para acompanhar avaliações e manter as informações do perfil atualizadas.',
-      },
-    ],
-    steps: [
-      'Verificamos a elegibilidade e as informações atuais do negócio.',
-      'Configuramos ou otimizamos o perfil conforme os dados fornecidos.',
-      'Orientamos a manutenção das informações, publicações e avaliações.',
-    ],
-    ctaHeading: 'Sua empresa atende clientes em uma região específica?',
+    ctaHeading: 'Precisa renovar ou divulgar sua fachada?',
   },
 ];

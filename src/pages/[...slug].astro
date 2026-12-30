@@ -36,11 +36,34 @@ const quoteSteps = [
   ['3', 'Proposta personalizada', 'Você recebe escopo, prazo e investimento de forma clara.'],
 ];
 
+const advertiseBenefits = [
+  {
+    title: 'Apresente sua marca',
+    text: 'Mostre quem está por trás da empresa e destaque o que torna seu trabalho especial.',
+  },
+  {
+    title: 'Divulgue seus serviços',
+    text: 'Explique suas soluções em fachadas, ACM e comunicação visual com clareza.',
+  },
+  {
+    title: 'Abra um canal de contato',
+    text: 'Ajude pessoas interessadas a conhecer seu trabalho e dar o próximo passo.',
+  },
+];
+
+const advertiseSteps = [
+  ['01', 'Conte sobre sua empresa'],
+  ['02', 'Defina o que deseja divulgar'],
+  ['03', 'Converse com a nossa equipe'],
+  ['04', 'Planeje sua divulgação'],
+];
+
 const isDesigned = [
   'servicos',
   'empresa',
   'contato',
   'orcamento',
+  'anuncie',
   'politica-de-privacidade',
   'termos-de-uso',
   'blog',
@@ -65,10 +88,12 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
     s === 'servicos' ||
     s === 'blog' ||
     s === 'orcamento' ||
+    s === 'anuncie' ||
     s === 'contato' ||
     s === 'empresa' ||
     s === 'politica-de-privacidade' ||
-    s === 'termos-de-uso'
+    s === 'termos-de-uso' ||
+    s === 'trabalhe-conosco'
       ? 'home'
       : 'internal'
   }
@@ -83,27 +108,75 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Soluções para destacar"
           accent="a sua marca."
           text="Conheça nossos serviços de fachadas em ACM, totens, letreiros iluminados e lonas para fachadas."
-          image="/images/banner_servicos_1920x750px.webp"
-          imageMobile="/images/banner_servicos_768x1024px.webp"
+          image="/images/banner-servicos-1920x750.webp"
+          imageMobile="/images/banner-servicos-768x1024.webp"
+          imageAlt="Projetos de comunicação visual com fachadas em ACM, totens e letras-caixa instalados"
         />
         <section class="section">
           <div class="wrap-sm">
             <div class="int-services-grid">
               {services.map((service) => (
-                <article class="int-service">
-                  <div class="int-service-media">
-                    <img
-                      src={service.image}
-                      alt={service.alt}
-                      width="720"
-                      height="540"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                <article id={service.slug} class="int-service">
+                  <div
+                    class:list={[
+                      'int-service-media',
+                      { 'int-service-media--acm': service.slug === 'montagem-de-fachadas-em-acm' },
+                    ]}
+                    data-show-night="false"
+                  >
+                    {service.slug === 'montagem-de-fachadas-em-acm' ? (
+                      <Fragment>
+                        <img
+                          class="int-service-image int-service-image--day"
+                          src="/images/servicos/fachada-em-acm-com-letra-caixa-dia-640x480.webp"
+                          alt="Fachada comercial revestida em ACM preto fosco com letras-caixa em acrílico durante o dia"
+                          width="640"
+                          height="480"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <img
+                          class="int-service-image int-service-image--night"
+                          src="/images/servicos/fachada-em-acm-iluminada-led-noite-640x480.webp"
+                          alt="Fachada em ACM iluminada com fita de LED branca e letreiro luminoso à noite"
+                          width="640"
+                          height="480"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <button
+                          class="int-service-theme-toggle"
+                          type="button"
+                          aria-label="Exibir fachada à noite"
+                          aria-pressed="false"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />
+                          </svg>
+                        </button>
+                      </Fragment>
+                    ) : (
+                      <img
+                        src={service.image}
+                        alt={service.alt}
+                        width="720"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </div>
                   <div class="int-service-body">
                     <span class="int-service-badge">{service.badge}</span>
-                    <h2>{service.title}</h2>
+                    <h2><a href={`/servicos/${service.slug}/`}>{service.title}</a></h2>
                     <p>{service.text}</p>
                   </div>
                 </article>
@@ -130,8 +203,9 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Estratégia antes do design."
           accent="Resultados antes da vaidade."
           text="Somos um parceiro digital para empresas que precisam de clareza, presença e crescimento mensurável."
-          image="/images/banner_empresa_1920x750px.webp"
-          imageMobile="/images/banner_empresa_768x1024px.webp"
+          image="/images/banner-empresa-1920x750.webp"
+          imageMobile="/images/banner-empresa-768x1024.webp"
+          imageAlt="Fachada comercial em ACM instalada pela equipe da FA Comunicação Visual"
         />
         <section class="section">
           <div class="wrap-sm int-company">
@@ -183,8 +257,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Vamos conversar sobre o"
           accent="seu próximo passo."
           text="Tire dúvidas, conte seu desafio ou marque uma conversa. Retornamos assim que possível."
-          image="/images/banner_contato_1920x750px.webp"
-          imageMobile="/images/banner_contato_768x1024px.webp"
+          image="/images/banner-contato-1920x750.webp"
+          imageMobile="/images/banner-contato-768x1024.webp"
         />
         <section class="section">
           <div class="wrap-sm int-2col">
@@ -222,8 +296,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Vamos transformar sua fachada em um"
           accent="imã de clientes."
           text="Conte o que sua empresa precisa. Analisaremos o cenário para recomendar o escopo mais adequado."
-          image="/images/banner_orcamento_1920x750px.webp"
-          imageMobile="/images/banner_orcamento_768x1024px.webp"
+          image="/images/banner-orcamento-1920x750.webp"
+          imageMobile="/images/banner-orcamento-768x1024.webp"
         />
         <section class="section">
           <div class="wrap-sm int-2col">
@@ -253,6 +327,74 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
     )
   }
   {
+    s === 'anuncie' && (
+      <Fragment>
+        <PageHero
+          eyebrow="Anuncie"
+          title="Sua empresa pode chegar a"
+          accent="mais clientes."
+          text="Divulgue sua empresa de comunicação visual e apresente seus serviços a quem busca soluções para fachadas e marcas."
+          image="/images/banner-contato-1920x750.webp"
+          imageMobile="/images/banner-contato-768x1024.webp"
+        />
+        <section class="section">
+          <div class="wrap-sm int-company">
+            <div>
+              <p class="int-kicker">Espaço para sua empresa</p>
+              <h2>Mais oportunidades para mostrar o valor do seu trabalho.</h2>
+              <p>
+                Empresas de comunicação visual têm muito a oferecer. Anunciando
+                aqui, você pode apresentar sua marca, explicar seus serviços e
+                facilitar o contato com potenciais clientes.
+              </p>
+              <p>
+                Conte para nós sobre sua empresa e vamos conversar sobre uma
+                divulgação alinhada aos seus objetivos.
+              </p>
+            </div>
+            <div class="int-steps">
+              {advertiseSteps.map(([number, label]) => (
+                <div class="int-step">
+                  <span>{number}</span>
+                  <strong>{label}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="int-principles">
+          <div class="wrap-sm">
+            <p class="int-kicker int-kicker--center">Sua empresa em destaque</p>
+            <div class="int-principles-grid">
+              {advertiseBenefits.map(({ title, text }) => (
+                <article class="int-principle">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap-sm">
+            <div class="int-cta-box">
+              <h2>Vamos conversar sobre como anunciar?</h2>
+              <p>
+                Fale sobre sua empresa, os serviços que oferece e como gostaria
+                de ampliar sua divulgação.
+              </p>
+              <a href="/contato/" class="btn btn--primary btn--md">
+                Quero anunciar <Icon name="arrow" class="ico-sm" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </Fragment>
+    )
+  }
+  {
     s === 'politica-de-privacidade' && (
       <Fragment>
         <PageHero
@@ -261,8 +403,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           accent="sério."
           text={page.intro ??
             'Esta política descreve como tratamos os dados pessoais coletados neste site.'}
-          image="/images/banner_politica_privacidade_1920x750px.webp"
-          imageMobile="/images/banner_politica_privacidade_768x1024px.webp"
+          image="/images/banner-politica-privacidade-1920x750.webp"
+          imageMobile="/images/banner-politica-privacidade-768x1024.webp"
         />
         <section class="section">
           <div class="wrap-sm int-policy">
@@ -307,8 +449,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           accent="para usar nosso site."
           text={page.intro ??
             'Condições para uso do nosso site, propriedade intelectual e limitação de responsabilidade.'}
-          image="/images/banner_termos_condicoes_uso_1920x750px.webp"
-          imageMobile="/images/banner_termos_condicoes_uso_768x1024px.webp"
+          image="/images/banner-termos-condicoes-uso-1920x750.webp"
+          imageMobile="/images/banner-termos-condicoes-uso-768x1024.webp"
         />
         <section class="section">
           <div class="wrap-sm int-policy">
@@ -353,8 +495,8 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
           title="Conteúdos que ajudam sua empresa a"
           accent="vender todos os dias."
           text="Dicas, estratégias e novidades sobre criação de sites, SEO e presença digital para o seu negócio."
-          image="/images/banner_blog_1920x750px.webp"
-          imageMobile="/images/banner_blog_768x1024px.webp"
+          image="/images/banner-blog-1920x750.webp"
+          imageMobile="/images/banner-blog-768x1024.webp"
         />
         <section class="section">
           <div class="wrap-sm">
@@ -368,7 +510,21 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
   {
     !isDesigned && (
       <Fragment>
-        <PageHero eyebrow={page.title} title={page.heading} text={page.intro ?? ''} />
+        <PageHero
+          eyebrow={page.title}
+          title={page.heading}
+          text={page.intro ?? ''}
+          image={
+            s === 'trabalhe-conosco'
+              ? '/images/banner-trabalhe-conosco-1920x750.webp'
+              : undefined
+          }
+          imageMobile={
+            s === 'trabalhe-conosco'
+              ? '/images/banner-trabalhe-conosco-768x1024.webp'
+              : undefined
+          }
+        />
         <article class="prose">
           {page.sections.map((section) => (
             <section>
@@ -384,6 +540,23 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
   }
 </Layout>
 
+<script>
+  const acmMedia = document.querySelector<HTMLElement>('.int-service-media--acm');
+  const themeToggle = acmMedia?.querySelector<HTMLButtonElement>('.int-service-theme-toggle');
+
+  if (acmMedia && themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const showNight = acmMedia.dataset.showNight !== 'true';
+      acmMedia.dataset.showNight = String(showNight);
+      themeToggle.setAttribute('aria-pressed', String(showNight));
+      themeToggle.setAttribute(
+        'aria-label',
+        showNight ? 'Exibir fachada durante o dia' : 'Exibir fachada à noite',
+      );
+    });
+  }
+</script>
+
 <style>
 /* --- Serviços (interna) --- */
 .int-services-grid { display: grid; gap: 1.25rem; }
@@ -394,9 +567,23 @@ const policyUpdated = new Intl.DateTimeFormat('pt-BR', {
 .int-service:hover { transform: translateY(-6px); }
 .int-service-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--grafite-3); }
 .int-service-media img { width: 100%; height: 100%; object-fit: cover; }
+.int-service-media--acm { position: relative; }
+.int-service-media--acm .int-service-image { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.35s ease; }
+.int-service-media--acm .int-service-image--day { opacity: 1; }
+.int-service-media--acm[data-show-night="true"] .int-service-image--day { opacity: 0; }
+.int-service-media--acm[data-show-night="true"] .int-service-image--night { opacity: 1; }
+.int-service-theme-toggle { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(24,24,24,.75); color: #fff; cursor: pointer; }
+.int-service-theme-toggle svg { width: 1.4rem; height: 1.4rem; }
+@media (hover: hover) and (pointer: fine) {
+  .int-service-media--acm:hover .int-service-image--day { opacity: 0; }
+  .int-service-media--acm:hover .int-service-image--night { opacity: 1; }
+}
+@media (min-width: 768px) { .int-service-theme-toggle { display: none; } }
 .int-service-body { display: flex; flex: 1; flex-direction: column; padding: 1.5rem; }
 .int-service-badge { display: inline-block; align-self: flex-start; border-radius: 999px; background: var(--grad-cobre); color: #fff; padding: 0.3rem 0.75rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .int-service h2 { margin-top: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.int-service h2 a { color: inherit; }
+.int-service h2 a:hover { color: var(--cobre-texto); }
 .int-service p { margin: 0.75rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
 
 .int-cta-box { margin-top: 4rem; border-radius: 30px; background: var(--areia); padding: 2rem; text-align: center; }

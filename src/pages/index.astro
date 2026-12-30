@@ -125,12 +125,68 @@ const jsonLd = {
         {
           services.map((s) => (
             <article class="solution-card">
-              <div class="solution-media">
-                <img src={s.image} alt={s.alt} width="720" height="540" loading="lazy" decoding="async" />
+              <div
+                class:list={[
+                  'solution-media',
+                  { 'solution-media--acm': s.slug === 'montagem-de-fachadas-em-acm' },
+                ]}
+                data-show-night="false"
+              >
+                {s.slug === 'montagem-de-fachadas-em-acm' ? (
+                  <Fragment>
+                    <picture class="solution-image solution-image--day">
+                      <img
+                        src="/images/servicos/fachada-em-acm-com-letra-caixa-dia-640x480.webp"
+                        alt="Fachada comercial revestida em ACM preto fosco com letras-caixa em acrílico durante o dia"
+                        width="640"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture class="solution-image solution-image--night">
+                      <img
+                        src="/images/servicos/fachada-em-acm-iluminada-led-noite-640x480.webp"
+                        alt="Fachada em ACM iluminada com fita de LED branca e letreiro luminoso à noite"
+                        width="640"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <button
+                      class="solution-theme-toggle js-acm-theme-toggle"
+                      type="button"
+                      aria-label="Exibir fachada à noite"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />
+                      </svg>
+                    </button>
+                  </Fragment>
+                ) : (
+                  <img
+                    src={s.image}
+                    alt={s.alt}
+                    width="720"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </div>
               <div class="solution-body">
                 <span class="solution-badge">{s.badge}</span>
-                <h3>{s.title}</h3>
+                <h3><a href={`/servicos/${s.slug}/`}>{s.title}</a></h3>
                 <p>{s.text}</p>
               </div>
             </article>
@@ -381,6 +437,20 @@ const jsonLd = {
       update();
     }
   }
+
+  const acmThemeToggle = document.querySelector<HTMLButtonElement>('.js-acm-theme-toggle');
+  const acmMedia = document.querySelector<HTMLElement>('.solution-media--acm');
+  if (acmThemeToggle && acmMedia) {
+    acmThemeToggle.addEventListener('click', () => {
+      const showNight = acmMedia.dataset.showNight !== 'true';
+      acmMedia.dataset.showNight = String(showNight);
+      acmThemeToggle.setAttribute('aria-pressed', String(showNight));
+      acmThemeToggle.setAttribute(
+        'aria-label',
+        showNight ? 'Exibir fachada durante o dia' : 'Exibir fachada à noite',
+      );
+    });
+  }
 </script>
 <style>
 /* --- Hero --- */
@@ -505,9 +575,24 @@ const jsonLd = {
 .solution-card:hover { transform: translateY(-6px); }
 .solution-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--grafite-3); }
 .solution-media img { width: 100%; height: 100%; object-fit: cover; }
+.solution-media--acm { position: relative; aspect-ratio: 4 / 3; }
+.solution-media--acm .solution-image { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.35s ease; }
+.solution-media--acm .solution-image--day { opacity: 1; }
+.solution-media--acm .solution-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.solution-media--acm[data-show-night="true"] .solution-image--day { opacity: 0; }
+.solution-media--acm[data-show-night="true"] .solution-image--night { opacity: 1; }
+.solution-theme-toggle { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(24,24,24,.75); color: #fff; cursor: pointer; }
+.solution-theme-toggle svg { width: 1.4rem; height: 1.4rem; }
+@media (hover: hover) and (pointer: fine) {
+  .solution-media--acm:hover .solution-image--day { opacity: 0; }
+  .solution-media--acm:hover .solution-image--night { opacity: 1; }
+}
+@media (min-width: 768px) { .solution-theme-toggle { display: none; } }
 .solution-body { padding: 1.5rem; }
 .solution-badge { display: inline-block; border-radius: 999px; background: var(--grad-cobre); color: #fff; padding: 0.3rem 0.75rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .solution-body h3 { margin-top: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.solution-body h3 a { color: inherit; }
+.solution-body h3 a:hover { color: var(--cobre-texto); }
 .solution-body p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: var(--texto-suave); }
 /* --- Transformação (antes/depois) --- */
 .transform-head { max-width: 56rem; margin-inline: auto; text-align: center; }

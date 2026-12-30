@@ -61,7 +61,7 @@ export const blogCategories: BlogCategory[] = [
 ];
 
 export const BLOG_IMG = {
-  src: '/images/banner_blog_1920x750px.webp',
+  src: '/images/banner-blog-1920x750.webp',
   width: 1080,
   height: 608,
 };

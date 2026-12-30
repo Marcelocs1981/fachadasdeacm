@@ -12,6 +12,7 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   variant?: 'home' | 'internal' | 'blog';
+  headerVariant?: 'overlay' | 'light' | 'blue' | 'dark' | 'dark-acm';
   /** Data de publicação (ISO) → <meta property="article:published_time"> */
   publishedTime?: string;
   /** Data de modificação (ISO) → <meta property="article:modified_time"> */
@@ -26,6 +27,7 @@ const {
   image,
   jsonLd,
   variant = 'internal',
+  headerVariant,
   publishedTime,
   modifiedTime,
   titleSuffix = true,
@@ -80,7 +82,12 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <Header variant={variant === 'home' ? 'overlay' : variant === 'blog' ? 'blue' : 'light'} />
+    <Header
+      variant={
+        headerVariant ??
+        (variant === 'home' ? 'overlay' : variant === 'blog' ? 'blue' : 'light')
+      }
+    />
     <main id="conteudo">
       <slot />
     </main>

@@ -17,17 +17,93 @@ export function getStaticPaths() {
 }
 
 const { service } = Astro.props;
+const heroImage =
+  service.slug === 'montagem-de-fachadas-em-acm'
+    ? '/images/servicos/fachada-em-acm-com-letra-caixa-dia.-1200x900.webp'
+    : undefined;
 ---
 
-<Layout variant="internal" title={service.title} description={service.description}>
+<Layout
+  variant="internal"
+  headerVariant={heroImage ? 'dark-acm' : 'dark'}
+  title={service.title}
+  description={service.description}
+  image={heroImage}
+>
   <PageHero
+    className={
+      service.slug === 'montagem-de-fachadas-em-acm'
+        ? 'page-hero--service-detail page-hero--acm'
+        : 'page-hero--service-detail'
+    }
     eyebrow={`Serviços · ${service.title}`}
     title={service.heroTitle}
     accent={service.heroAccent}
     text={service.intro}
+    sideImage={heroImage}
+    sideImageAlt="Fachada comercial revestida em ACM preto fosco com letras-caixa em acrílico durante o dia"
+    trustBadge={
+      service.slug === 'montagem-de-fachadas-em-acm'
+        ? '5 Anos de Garantia'
+        : undefined
+    }
+    experienceBadge={
+      service.slug === 'montagem-de-fachadas-em-acm'
+        ? 'Profissionais com mais de 20 anos de experiência em fachadas de acm'
+        : undefined
+    }
+    projectsBadge={
+      service.slug === 'montagem-de-fachadas-em-acm'
+        ? 'Mais de 900 fachadas de acm montadas'
+        : undefined
+    }
+    action={
+      service.slug === 'montagem-de-fachadas-em-acm'
+        ? {
+            href: '#fachadas-instaladas',
+            label: 'Ver Fachadas de ACM Instaladas',
+          }
+        : undefined
+    }
     breadcrumbLabel={service.title}
     breadcrumbAncestors={[{ label: 'Serviços', href: '/servicos/' }]}
   />
+
+  {heroImage && (
+    <section
+      class="section service-gallery"
+      id="fachadas-instaladas"
+      aria-labelledby="service-gallery-title"
+    >
+      <div class="wrap-sm">
+        <h2 id="service-gallery-title">Fachada em ACM: dia e noite</h2>
+        <div class="service-gallery-grid">
+          <figure>
+            <img
+              src="/images/servicos/fachada-em-acm-com-letra-caixa-dia.-1200x900.webp"
+              alt="Fachada comercial revestida em ACM preto durante o dia"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Fachada em ACM durante o dia</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/images/servicos/fachada-em-acm-iluminada-led-noite-1200x630.webp"
+              alt="Fachada comercial em ACM com letreiro iluminado à noite"
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Fachada em ACM iluminada à noite</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="wrap-sm service-page">
@@ -74,6 +150,42 @@ const { service } = Astro.props;
 </Layout>
 
 <style>
+  .service-gallery {
+    scroll-margin-top: calc(var(--altura-cabecalho) + 1.5rem);
+  }
+
+  .service-gallery h2 {
+    color: var(--cor-texto);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .service-gallery-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .service-gallery-grid figure {
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: 1.25rem;
+    background: #fff;
+  }
+
+  .service-gallery-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .service-gallery-grid figcaption {
+    padding: 1rem 1.25rem;
+    color: var(--cor-texto);
+    font-weight: 600;
+  }
+
   .service-page {
     color: var(--cor-texto);
   }
@@ -195,6 +307,10 @@ const { service } = Astro.props;
   }
 
   @media (min-width: 640px) {
+    .service-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .service-feature-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

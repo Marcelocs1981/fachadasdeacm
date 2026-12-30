@@ -107,7 +107,7 @@ h1, h2, h3 {
   font-family: var(--fonte-titulo) !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
-  line-height: 1.15 !important;
+  line-height: 1 !important;
 }
 
 p {
@@ -436,6 +436,26 @@ svg {
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
+.page-hero-content { min-width: 0; }
+.page-hero--side-image .page-hero-inner {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem;
+}
+.page-hero-side-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+@media (min-width: 768px) {
+  .page-hero--side-image .page-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
 @media (min-width: 640px) { .page-hero-inner { padding-inline: 2rem; } }
 @media (min-width: 1024px) { .page-hero-inner { padding-inline: 2.5rem; } }
 .page-hero-eyebrow {
@@ -472,8 +492,44 @@ svg {
   letter-spacing: -0.04em;
   color: #fff;
 }
+.page-hero--service-detail h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); }
 .page-hero h1 .accent { font-weight: 700; color: var(--cor-secundaria); }
 .page-hero-lead { margin-top: 1.75rem; max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.899); }
+
+.page-hero--acm {
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+}
+.page-hero--acm .hero-grid { display: none; }
+.page-hero--acm::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: calc(0px - var(--altura-cabecalho)) 0 0;
+  background:
+    radial-gradient(ellipse at 12% 100%, rgba(214, 106, 44, 0.18), transparent 36rem),
+    radial-gradient(ellipse at 95% 0%, rgba(236, 138, 79, 0.1), transparent 25rem),
+    var(--cor-escuro-2);
+  pointer-events: none;
+}
+.page-hero--acm::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(50% - 2.5rem);
+  right: -12rem;
+  width: clamp(24rem, 42vw, 42rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid rgba(236, 138, 79, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2rem rgba(236, 138, 79, 0.025),
+    0 0 0 5rem rgba(236, 138, 79, 0.02);
+  pointer-events: none;
+}
+.page-hero--acm .page-hero-inner { z-index: 1; }
 
 /* Hero com banner de fundo (ex.: /servicos) + header overlay por cima,
    no mesmo estilo do hero da home */

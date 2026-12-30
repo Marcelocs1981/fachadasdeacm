@@ -13,6 +13,7 @@ export interface Problem {
 }
 
 export interface Service {
+  slug: string;
   badge: string;
   title: string;
   text: string;
@@ -61,13 +62,15 @@ export const problems: Problem[] = [
 
 export const services: Service[] = [
   {
+    slug: 'montagem-de-fachadas-em-acm',
     badge: 'Carro-chefe',
     title: 'Fachadas em ACM',
     text: 'Montagem e instalação de painéis em alumínio composto com acabamento premium, juntas perfeitas e estrutura calculada para durar 15+ anos.',
-    image: `${ASSETS}/instalacao-C3WuRNP9.jpg`,
-    alt: 'Fachadas em ACM',
+    image: '/images/servicos/fachada-em-acm-com-letra-caixa-dia.-1200x630.webp',
+    alt: 'Fachada comercial revestida em ACM preto fosco com letras-caixa em acrílico durante o dia',
   },
   {
+    slug: 'totens-iluminados',
     badge: 'Visibilidade',
     title: 'Totens iluminados',
     text: 'Totens internos e externos para postos, shoppings e centros comerciais. Estrutura metálica reforçada e iluminação LED uniforme.',
@@ -75,6 +78,7 @@ export const services: Service[] = [
     alt: 'Totens iluminados',
   },
   {
+    slug: 'letreiros-iluminados',
     badge: 'Brilho à noite',
     title: 'Letreiros iluminados',
     text: 'Letras caixa em PVC, acrílico ou galvanizado com LED de alta performance. Sua marca brilhando 24h, sem oscilar e sem queimar.',
@@ -82,6 +86,7 @@ export const services: Service[] = [
     alt: 'Letreiros iluminados',
   },
   {
+    slug: 'lonas-para-fachadas',
     badge: 'Impacto rápido',
     title: 'Lonas para fachadas',
     text: 'Impressão digital em alta resolução, tensionamento técnico e fixação reforçada. Solução ideal para campanhas e obras em andamento.',
