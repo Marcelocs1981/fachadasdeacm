@@ -428,7 +428,7 @@ svg {
   padding: 5rem 0;
 }
 
-@media (min-width: 1024px) { .page-hero { padding-block: 7rem; } }
+@media (min-width: 1024px) { .page-hero { padding-block: 5rem; } }
 
 .page-hero-inner {
   position: relative;
@@ -440,16 +440,20 @@ svg {
 .page-hero--side-image .page-hero-inner {
   display: grid;
   align-items: center;
-  gap: 0.5rem;
+  gap: 3rem;
 }
 .page-hero-side-image {
   display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
   border-radius: var(--raio);
   box-shadow: var(--sombra);
+}
+.page-hero-side-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 @media (min-width: 768px) {
   .page-hero--side-image .page-hero-inner {
@@ -462,7 +466,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0;
+  
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 999px;
@@ -494,7 +498,7 @@ svg {
 }
 .page-hero--service-detail h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); }
 .page-hero h1 .accent { font-weight: 700; color: var(--cor-secundaria); }
-.page-hero-lead { margin-top: 1.75rem; max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.899); }
+.page-hero-lead { max-width: 42rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.899); }
 
 .page-hero--acm {
   isolation: isolate;

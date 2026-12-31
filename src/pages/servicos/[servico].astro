@@ -19,7 +19,11 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const heroImage =
   service.slug === 'montagem-de-fachadas-em-acm'
-    ? '/images/servicos/fachada-em-acm-com-letra-caixa-dia.-1200x900.webp'
+    ? '/images/servicos/fachada-em-acm-com-letra-caixa-dia-1200x900.webp'
+    : undefined;
+const heroImageMobile =
+  service.slug === 'montagem-de-fachadas-em-acm'
+    ? '/images/servicos/fachada-em-acm-com-letra-caixa-dia-640x480.webp'
     : undefined;
 ---
 
@@ -41,6 +45,7 @@ const heroImage =
     accent={service.heroAccent}
     text={service.intro}
     sideImage={heroImage}
+    sideImageMobile={heroImageMobile}
     sideImageAlt="Fachada comercial revestida em ACM preto fosco com letras-caixa em acrílico durante o dia"
     trustBadge={
       service.slug === 'montagem-de-fachadas-em-acm'
